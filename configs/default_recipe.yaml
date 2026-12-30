@@ -1,0 +1,68 @@
+# MeshForge Default 3D Data Curation & Synthesis Recipe
+# Inspired by Data-Juicer declarative YAML recipes, built natively for 3D assets.
+
+project: meshforge-default
+output_dir: ./outputs/run_default
+num_gpus: 4
+workers_per_gpu: 2
+blender_op_fusion: true
+
+pipeline:
+  - op: mesh_audit
+    config:
+      max_non_manifold_ratio: 0.02
+      max_self_intersection_ratio: 0.05
+      min_faces: 100
+      max_faces: 500000
+
+  - op: mesh_repair_l1
+    config:
+      preserve_textures: true
+      remove_tiny_islands_ratio: 0.01
+      canonicalize_unit_sphere: true
+      auto_uv_if_missing: true
+
+  - op: blender_render_fused
+    config:
+      num_views: 6
+      resolution: [512, 512]
+      samples: 32
+      backend: OPTIX
+      export_depth: true
+      export_normal: true
+      export_mask: true
+      save_contact_sheet: true
+
+  - op: vlm_annotate
+    config:
+      endpoint: "http://127.0.0.1:8000/v1"
+      model: "Qwen/Qwen2.5-VL-7B-Instruct"
+      include_geometry_metadata: true
+
+  - op: align_and_dedup
+    config:
+      clip_model: "ViT-SO400M-14-SigLIP-384"
+      dinov2_model: "dinov2_vitb14"
+      dedup_cosine_threshold: 0.96
+
+  - op: l2_agent_salvage
+    config:
+      enabled: true
+      max_rounds: 2
+      target_defects: ["wrong_orientation", "clutter_floor", "missing_material", "floating_parts"]
+
+  - op: quality_score
+    config:
+      min_overall_score: 0.65
+      weights:
+        geometry: 0.30
+        texture_material: 0.20
+        aesthetic_render: 0.20
+        alignment: 0.30
+
+gap_synthesis:
+  enabled: true
+  min_samples_per_category: 50
+  max_synth_assets: 300
+  hdri_dir: ./assets/hdri
+  enable_isp_postprocess: true

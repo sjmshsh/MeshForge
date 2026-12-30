@@ -1,0 +1,19 @@
+# Example multi-node cluster configuration (copy to configs/cluster.local.yaml; gitignored)
+shared_root: /path/to/shared_storage/meshforge
+blender_bin: /path/to/blender
+python_bin: /path/to/venv/bin/python
+ssh_options: "-o BatchMode=yes -o ConnectTimeout=10"
+
+nodes:
+  - host: worker-node-0
+    role: render_repair
+    gpus: [0, 1, 2, 3]
+    workers_per_gpu: 2
+  - host: worker-node-1
+    role: render_repair
+    gpus: [0, 1, 2, 3]
+    workers_per_gpu: 2
+  - host: worker-node-2
+    role: vlm_eval
+    gpus: [0, 1, 2, 3]
+    vlm_port: 8000

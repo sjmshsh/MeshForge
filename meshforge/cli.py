@@ -1,0 +1,245 @@
+"""MeshForge command-line interface."""
+
+from __future__ import annotations
+
+import importlib.metadata
+import json
+import os
+import subprocess
+import sys
+from collections import Counter
+from contextlib import contextmanager
+from pathlib import Path
+from typing import Annotated
+
+import typer
+import yaml
+
+from meshforge.cluster import launch_shards, load_cluster_config
+from meshforge.contracts import AssetRecord
+from meshforge.ops import list_ops
+from meshforge.recipe import (
+    Recipe,
+    RecipeRunner,
+    RecipeStep,
+    load_builtin_operators,
+    load_recipe,
+    read_manifest,
+    run_recipe,
+)
+
+app = typer.Typer(no_args_is_help=True, help="Declarative 3D asset curation.")
+
+_CORE = ("pydantic", "pyyaml", "numpy", "pillow", "trimesh", "scipy", "typer", "rich")
+_OPTIONAL = (
+    "pymeshlab",
+    "manifold3d",
+    "open3d",
+    "pyarrow",
+    "objaverse",
+    "huggingface_hub",
+    "torch",
+    "transformers",
+)
+_MESH_EXTENSIONS = {".glb", ".gltf", ".obj", ".fbx", ".ply", ".stl"}
+
+
+@contextmanager
+def _command_errors():
+    try:
+        yield
+    except (OSError, KeyError, RuntimeError, ValueError, ImportError, yaml.YAMLError) as error:
+        typer.echo(f"Error: {error}", err=True)
+        raise typer.Exit(1) from error
+
+
+def _emit_json(result: dict) -> None:
+    typer.echo(json.dumps(result, indent=2, ensure_ascii=False))
+
+
+def _probe(args: list[str]) -> str | None:
+    try:
+        result = subprocess.run(args, capture_output=True, text=True, timeout=10, check=True)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return result.stdout.strip() or result.stderr.strip() or None
+
+
+@app.command()
+def doctor(
+    blender_bin: Annotated[str | None, typer.Option(help="Blender executable path.")] = None,
+) -> None:
+    """Check the runtime, GPU visibility and registered operators."""
+    with _command_errors():
+        versions = {}
+        for name in (*_CORE, *_OPTIONAL):
+            try:
+                versions[name] = importlib.metadata.version(name)
+            except importlib.metadata.PackageNotFoundError:
+                versions[name] = None
+        executable = blender_bin or os.environ.get("BLENDER_EXECUTABLE") or "blender"
+        blender = _probe([executable, "--version"])
+        gpus = _probe(["nvidia-smi", "-L"])
+        load_builtin_operators()
+        _emit_json(
+            {
+                "python": sys.version.split()[0],
+                "blender": blender.splitlines()[0] if blender else None,
+                "gpus": gpus.splitlines() if gpus else [],
+                "dependencies": versions,
+                "operators": list_ops(),
+            }
+        )
+        if blender is None or any(versions[name] is None for name in _CORE):
+            raise typer.Exit(1)
+
+
+@app.command()
+def plan(
+    recipe: Annotated[Path, typer.Option("--recipe", "-r", help="YAML recipe.")],
+) -> None:
+    """Validate and display recipe topology and Blender fusion groups."""
+    with _command_errors():
+        _emit_json(RecipeRunner(load_recipe(recipe)).dry_run())
+
+
+@app.command()
+def run(
+    recipe: Annotated[Path, typer.Option("--recipe", "-r", help="YAML recipe.")],
+    manifest: Annotated[Path, typer.Option("--manifest", "-m", help="Input asset JSONL.")],
+    output_dir: Annotated[Path | None, typer.Option("--output-dir", "-o")] = None,
+    resume: Annotated[bool, typer.Option("--resume/--no-resume")] = True,
+    blender_bin: Annotated[str | None, typer.Option()] = None,
+    gpu: Annotated[list[int] | None, typer.Option("--gpu", min=0, help="Physical GPU ID.")] = None,
+    cpu: Annotated[bool, typer.Option(help="Use CPU for Blender operations.")] = False,
+    workers_per_gpu: Annotated[int | None, typer.Option(min=1)] = None,
+    vlm_port: Annotated[int | None, typer.Option(min=1, max=65535)] = None,
+) -> None:
+    """Execute a recipe and write a report, resuming from completed stages."""
+    with _command_errors():
+        if cpu and gpu:
+            raise ValueError("--cpu and --gpu cannot be combined")
+        if gpu and len(gpu) != len(set(gpu)):
+            raise ValueError("--gpu values must be unique")
+        spec = load_recipe(recipe)
+        records = RecipeRunner(spec).run(
+            read_manifest(manifest),
+            output_dir=output_dir,
+            resume=resume,
+            blender_bin=blender_bin,
+            gpu_ids=[] if cpu else (gpu or None),
+            workers_per_gpu=workers_per_gpu,
+            vlm_port=vlm_port,
+        )
+        _emit_json(
+            {
+                "assets": len(records),
+                "report": str((output_dir or spec.output_dir).resolve() / "report.jsonl"),
+            }
+        )
+
+
+def _audit_inputs(source: Path) -> list[AssetRecord]:
+    if source.suffix.lower() == ".jsonl" and not source.is_dir():
+        return read_manifest(source)
+    if not source.exists():
+        raise FileNotFoundError(source)
+    if source.is_dir():
+        paths = sorted(
+            path
+            for path in source.rglob("*")
+            if path.is_file() and path.suffix.lower() in _MESH_EXTENSIONS
+        )
+    else:
+        paths = [source] if source.suffix.lower() in _MESH_EXTENSIONS else []
+    if not paths:
+        raise ValueError(f"no supported meshes in {source}")
+    base = source if source.is_dir() else source.parent
+    return [
+        AssetRecord(asset_id=path.relative_to(base).as_posix(), mesh_path=str(path.resolve()))
+        for path in paths
+    ]
+
+
+@app.command()
+def audit(
+    source: Annotated[Path, typer.Argument(help="Mesh, mesh directory or input JSONL manifest.")],
+    output_dir: Annotated[Path, typer.Option("--output-dir", "-o")] = Path("outputs/audit"),
+    blender_bin: Annotated[str | None, typer.Option()] = None,
+    resume: Annotated[bool, typer.Option("--resume/--no-resume")] = True,
+) -> None:
+    """Run a standalone geometry and material audit."""
+    with _command_errors():
+        spec = Recipe(project="meshforge-audit", pipeline=[RecipeStep(op="mesh_audit")])
+        records = run_recipe(
+            spec,
+            _audit_inputs(source),
+            output_dir=output_dir,
+            blender_bin=blender_bin,
+            resume=resume,
+        )
+        _emit_json({"assets": len(records), "report": str(output_dir.resolve() / "report.jsonl")})
+
+
+def summarize_records(records: list[AssetRecord]) -> dict:
+    audited = [record.audit for record in records if record.audit is not None]
+    scored = [record.score for record in records if record.score is not None]
+    return {
+        "assets": len(records),
+        "sources": dict(Counter(record.source.value for record in records)),
+        "licenses": dict(Counter(record.license or "unknown" for record in records)),
+        "audited": len(audited),
+        "loadable": sum(report.loadable for report in audited),
+        "recommended_tiers": dict(Counter(report.recommended_tier.value for report in audited)),
+        "defects": dict(Counter(defect for report in audited for defect in report.defects)),
+        "repaired": sum(
+            bool(record.repair and record.repair.salvage_success) for record in records
+        ),
+        "rendered": sum(record.render is not None for record in records),
+        "annotated": sum(record.annotation is not None for record in records),
+        "duplicates": sum(
+            bool(record.alignment and record.alignment.is_duplicate) for record in records
+        ),
+        "scored": len(scored),
+        "accepted": sum(score.accepted for score in scored),
+        "mean_quality": sum(score.overall_score for score in scored) / len(scored)
+        if scored
+        else None,
+    }
+
+
+@app.command()
+def stats(
+    manifest: Annotated[Path, typer.Argument(help="Input manifest or JSONL report.")],
+) -> None:
+    """Summarize licenses, audit defects, processing outcomes and quality scores."""
+    with _command_errors():
+        _emit_json(summarize_records(read_manifest(manifest)))
+
+
+@app.command("shard-launch")
+def shard_launch(
+    recipe: Annotated[Path, typer.Option("--recipe", "-r", help="YAML recipe.")],
+    manifest: Annotated[Path, typer.Option("--manifest", "-m", help="Input asset JSONL.")],
+    cluster: Annotated[Path, typer.Option("--cluster", "-c")] = Path("configs/cluster.local.yaml"),
+    output_dir: Annotated[Path | None, typer.Option("--output-dir", "-o")] = None,
+    role: Annotated[str | None, typer.Option(help="Use nodes with the specified role.")] = None,
+    resume: Annotated[bool, typer.Option("--resume/--no-resume")] = True,
+    parquet: Annotated[bool, typer.Option("--parquet/--no-parquet")] = True,
+) -> None:
+    """Dispatch manifest shards and aggregate JSONL and Parquet reports."""
+    with _command_errors():
+        paths = launch_shards(
+            load_cluster_config(cluster),
+            load_recipe(recipe),
+            manifest,
+            output_dir=output_dir,
+            role=role,
+            resume=resume,
+            parquet=parquet,
+        )
+        _emit_json({"jsonl": str(paths[0]), "parquet": str(paths[1]) if paths[1] else None})
+
+
+if __name__ == "__main__":
+    app()

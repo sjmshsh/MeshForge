@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Local environment & private cluster configs (NEVER commit)
+.env
+.env.*
+configs/cluster.local.yaml
+configs/*.local.yaml
+*.local.json
+
+# Large binary artifacts & datasets
+/data/
+outputs/
+work/
+runs/
+*.glb
+*.gltf
+*.obj
+*.fbx
+*.blend
+*.blend1
+*.exr
+*.npy
+*.npz
+*.parquet
+*.tar.xz
+*.zip
+.DS_Store
+._*
