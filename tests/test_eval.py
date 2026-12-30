@@ -23,7 +23,12 @@ from meshforge.contracts import (
     SalvageTier,
 )
 from meshforge.eval import GROUPS, Example
-from meshforge.eval.geometry_ablation import GeometryMetrics, _camera_rotations, _read_view
+from meshforge.eval.geometry_ablation import (
+    GeometryAblation,
+    GeometryMetrics,
+    _camera_rotations,
+    _read_view,
+)
 from meshforge.eval.retrieval_ablation import retrieval_metrics
 from meshforge.eval.run_ablation import (
     _load_originals,
@@ -201,6 +206,20 @@ def test_camera_conversion_preserves_metric_depth(tmp_path):
     assert depth[16, 16].item() == pytest.approx(1.16)
     assert normal[:, 16, 16].tolist() == pytest.approx([0, 1, 0])
     assert depth[0, 0] == 0 and not normal[:, 0, 0].any()
+
+
+def test_geometry_uses_another_view_before_excluding_empty_supervision(tmp_path):
+    partial = _bundle(tmp_path, "partial", 0)
+    empty = _bundle(tmp_path, "empty", 1)
+    for path in [partial.depth_paths[0], *empty.depth_paths]:
+        np.save(path, np.zeros((32, 32), dtype=np.float32))
+    partial_example = Example("partial", partial, "")
+    empty_example = Example("empty", empty, "")
+    geometry = GeometryAblation(
+        torch.device("cpu"), image_size=32, target_size=16, views=1, encoder=SmokeGeometry()
+    )
+    assert geometry.prepare([partial_example, empty_example]) == {empty_example.cache_key}
+    assert len(geometry.cache[partial_example.cache_key]) == 1
 
 
 def test_retrieval_ranks_and_duplicate_captions():

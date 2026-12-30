@@ -480,6 +480,7 @@ class BlenderFallback:
         size: int | None = None,
         gpu_ids: list[int] | None = None,
         workers_per_gpu: int = 1,
+        timeout: int = 600,
     ) -> None:
         self.output_dir = output_dir
         self.stack = stack
@@ -488,6 +489,7 @@ class BlenderFallback:
         self.samples = samples
         self.min_views = min_views
         self.size = size
+        self.timeout = timeout
         self.threads = local()
         self.lock = Lock()
         self.slots = SimpleQueue()
@@ -596,7 +598,7 @@ class BlenderFallback:
                 check=False,
                 capture_output=True,
                 text=True,
-                timeout=600,
+                timeout=self.timeout,
                 env=dict(os.environ, MESHFORGE_GPU_PCI_BUS_ID=pci) if pci else None,
             )
             if completed.returncode or not metadata.is_file():
@@ -605,8 +607,11 @@ class BlenderFallback:
                     f"{(completed.stdout + completed.stderr)[-2000:]}"
                 )
             return RenderBundle.model_validate_json(metadata.read_text(encoding="utf-8"))
-        if not hasattr(self.threads, "worker"):
-            self.threads.worker = _BlenderWorker({"blender_path": self.blender}, pci)
+        worker = getattr(self.threads, "worker", None)
+        if worker is None or worker.process.poll() is not None:
+            self.threads.worker = _BlenderWorker(
+                {"blender_path": self.blender, "timeout_sec": self.timeout}, pci
+            )
             with self.lock:
                 self.stack.callback(self.threads.worker.close)
         result = self.threads.worker.request(
@@ -663,7 +668,7 @@ def prepare_cohorts(
         if not _has_dense(dense):
             try:
                 dense = render_missing(record.asset_id, mesh, bundle or record.render)
-            except (ValueError, RuntimeError) as error:
+            except (ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
                 if not raw or not skip_unrenderable_raw:
                     raise
                 print(f"Skipping raw {record.asset_id!r}: {error}", flush=True)
@@ -806,6 +811,7 @@ def run_ablation(
             args.retrieval_views,
             args.feature_batch_size,
             args.render_workers,
+            args.render_timeout,
         )
         < 1
     ):
@@ -844,6 +850,7 @@ def run_ablation(
             size=args.render_size,
             gpu_ids=args.render_gpus,
             workers_per_gpu=args.render_workers,
+            timeout=args.render_timeout,
         )
         groups, test = prepare_cohorts(
             split,
@@ -886,15 +893,32 @@ def run_ablation(
         local_files_only=args.local_files_only,
         encoder=retrieval_encoder,
     )
-    geom.prepare(
+    empty = geom.prepare(
         [*test.geometry, *(sample for group in groups.values() for sample in group.geometry)]
     )
+    for name, group in [*groups.items(), ("clean_test", test)]:
+        excluded = [example.asset_id for example in group.geometry if example.cache_key in empty]
+        if not excluded:
+            continue
+        if name not in ("raw", "drop_only") or not args.skip_unrenderable_raw:
+            raise ValueError(f"{name} assets lack valid dense supervision: {', '.join(excluded)}")
+        kept = [example for example in group.geometry if example.cache_key not in empty]
+        if not kept:
+            raise ValueError(f"{name} has no remaining dense supervision")
+        groups[name] = replace(
+            group,
+            geometry=kept,
+            omissions={**group.omissions, "missing_valid_dense_supervision": len(excluded)},
+        )
+        print(f"Skipped empty geometry in {name}: {', '.join(excluded)}", flush=True)
+    print(f"Prepared geometry features in {time.perf_counter() - start:.1f}s", flush=True)
     retrieval.prepare(
         [
             *test.retrieval,
             *(sample for group in groups.values() for sample in group.retrieval),
         ]
     )
+    print(f"Prepared retrieval features in {time.perf_counter() - start:.1f}s", flush=True)
     result = {
         "schema_version": 1,
         "training": {
@@ -1004,6 +1028,7 @@ def parser() -> argparse.ArgumentParser:
     cli.add_argument("--render-size", type=int, help="Render fallback passes at this square size")
     cli.add_argument("--render-gpus", type=int, nargs="+", help="Physical GPU IDs for Blender")
     cli.add_argument("--render-workers", type=int, default=1, help="Blender workers per GPU")
+    cli.add_argument("--render-timeout", type=int, default=600, help="Timeout per fallback render")
     cli.add_argument("--skip-unrenderable-raw", action="store_true")
     return cli
 

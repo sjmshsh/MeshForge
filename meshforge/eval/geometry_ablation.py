@@ -245,33 +245,47 @@ class GeometryAblation:
         self.cache: dict[tuple, list[DenseView]] = {}
 
     @torch.no_grad()
-    def prepare(self, examples: list[Example]) -> None:
+    def prepare(self, examples: list[Example]) -> set[tuple]:
         pending = []
         seen = set(self.cache)
+        empty = set()
         for example in examples:
             key, bundle = example.cache_key, example.render
             if key in seen:
                 continue
             seen.add(key)
             rotations = _camera_rotations(bundle.cameras_json_path, bundle.rgb_paths)
-            for index in view_indices(len(bundle.rgb_paths), self.views):
+            preferred = view_indices(len(bundle.rgb_paths), self.views)
+            remaining = [index for index in range(len(bundle.rgb_paths)) if index not in preferred]
+            count = 0
+            for index in [*preferred, *remaining]:
                 rotation = rotations[index] if rotations else None
-                view = _read_view(example, index, self.image_size, self.target_size, rotation)
-                pending.append((key, example.asset_id, *view))
+                image, depth, normal = _read_view(
+                    example,
+                    index,
+                    self.image_size,
+                    self.target_size,
+                    rotation,
+                )
+                if not ((depth > 0).any() and (normal.norm(dim=0) > 0).any()):
+                    continue
+                pending.append((key, image, depth, normal))
+                count += 1
                 if len(pending) == self.feature_batch_size:
                     self._encode(pending)
                     pending.clear()
+                if count == len(preferred):
+                    break
+            if not count:
+                empty.add(key)
         if pending:
             self._encode(pending)
+        return empty
 
     def _encode(self, pending: list) -> None:
-        image = torch.stack([row[2] for row in pending]).to(self.device)
+        image = torch.stack([row[1] for row in pending]).to(self.device)
         features = [stage.to(device="cpu", dtype=torch.float16) for stage in self.encoder(image)]
-        for index, (key, asset_id, _, depth, normal) in enumerate(pending):
-            if not ((depth > 0).any() and (normal.norm(dim=0) > 0).any()):
-                raise ValueError(
-                    f"Selected view for {asset_id!r} has empty depth or normal supervision"
-                )
+        for index, (key, _, depth, normal) in enumerate(pending):
             view = DenseView(tuple(stage[index] for stage in features), depth, normal)
             self.cache.setdefault(key, []).append(view)
 
