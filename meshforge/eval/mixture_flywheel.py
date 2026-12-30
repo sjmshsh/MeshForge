@@ -339,7 +339,8 @@ def slice_metrics(table: Sequence[dict], slices: Mapping[str, Sequence[str]]) ->
             ("normal_mean_angular_error_deg", "normal_pixels"),
             ("normal_below_11_25_deg", "normal_pixels"),
         ):
-            metrics[field] = fmean([r[field] for r in rows], weights=[r[weight] for r in rows])
+            weighted = math.fsum(r[field] * r[weight] for r in rows)
+            metrics[field] = weighted / math.fsum(r[weight] for r in rows)
         for direction in ("text_to_3d", "3d_to_text"):
             ranks = [r[f"{direction}_rank"] for r in rows]
             metrics[f"{direction}_mean_rank"] = fmean(ranks)

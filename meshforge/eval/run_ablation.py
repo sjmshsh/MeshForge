@@ -30,6 +30,7 @@ from queue import SimpleQueue
 from tempfile import mkdtemp
 from threading import Lock, local
 
+from meshforge._digest import file_hexdigest
 from meshforge.contracts import AssetRecord, AssetSource, QualityScore, RenderBundle, SalvageTier
 from meshforge.recipe import atomic_output, read_manifest, validate_asset_ids
 
@@ -223,7 +224,7 @@ def _file_digest(path: str, cache: dict[Path, str]) -> str | None:
         return None
     if mesh not in cache:
         with mesh.open("rb") as stream:
-            cache[mesh] = hashlib.file_digest(stream, "sha256").hexdigest()
+            cache[mesh] = file_hexdigest(stream)
     return cache[mesh]
 
 

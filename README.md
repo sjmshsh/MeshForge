@@ -2,263 +2,232 @@
 
 # MeshForge
 
-**Declarative Agentic 3D Data Factory for 3D Foundation Models & World Models**
+**3D training data from source mesh to held-out evaluation**
 
-*Salvage, Don't Discard · Blender In-Process Op Fusion · Gap-Driven PCG Synthesis*
+[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.0.0)
+[![CI](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)](pyproject.toml)
+[![Blender 4.5 LTS](https://img.shields.io/badge/Blender-4.5_LTS-c65d24)](docs/production_v1.md)
+[![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-525a9e)](LICENSE)
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
-[![Blender 4.5 / 5.2 LTS](https://img.shields.io/badge/Blender-4.5%20%7C%205.2%20LTS-EA7600.svg)](docs/QUICKSTART.md)
-[![CI](https://img.shields.io/badge/Tests-77%20passed-10b981.svg)](.github/workflows/ci.yml)
-
-**English** · [简体中文](README_CN.md) · [Architecture](docs/ARCHITECTURE.md) · [Quickstart](docs/QUICKSTART.md) · [Production v1](docs/production_v1.md)
+**English** · [简体中文](README_CN.md) · [Quickstart](#quickstart) · [Technical report](docs/TECHNICAL_REPORT_V1.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
 
 </div>
 
----
+MeshForge turns heterogeneous 3D collections into traceable training sets. It checks mesh defects, repairs textured surfaces in Blender, projects image masks onto faces and tests whether each curation choice helps a downstream model. A single asset ID links the original file to its selected geometry, camera views, labels and rejection reasons.
 
-## Why MeshForge?
+**In one four-node run**, 16 GPUs processed 3,048 real inputs and 352 generation prompts in **36m 50s**. The verified snapshot holds **3,364 unique records**, including **546 accepted for training**. On a fixed test set, the best mixture depended on the task. Real-only training led on depth, 15% generated data led on retrieval and targeted hard-example replacement lost to the real baseline.
 
-Training high-ceiling 3D foundation models and world models hits a hard data bottleneck: real-world 3D repositories (such as Objaverse) are heavily corrupted (in our 500-asset Objaverse audit, **98.8%** have non-canonical bounds, **79.4%** have open boundaries, **74.5%** carry tiny floating islands, and **52.5%** have flipped normals).
+![Source meshes, untextured proxies and L1B exports with measured appearance fidelity and seven aligned passes](docs/assets/v1/l1b_watertight_bake.png)
 
-Existing open-source tools either **discard 60–80% of messy assets**, **destroy original UV textures via blind voxel remeshing**, or **separate cleaning from synthetic data generation**. MeshForge bridges all three gaps in one declarative, GPU-accelerated pipeline:
+*Selected Objaverse examples. The dark artifacts on the rebaked sneakers show why a passing full-frame score still warrants inspection. [Figure credits and inputs](docs/benchmarks/v1/README.md)*
 
-| Project | Published Focus | Key Limitation | **MeshForge Differentiation** |
-| :--- | :--- | :--- | :--- |
-| **[Data-Juicer](https://github.com/datajuicer/data-juicer)** | Declarative YAML recipes & operator fusion for text/image/audio/video | No native 3D mesh repair or multi-view Blender render operators | Brings **Data-Juicer-style YAML recipes + op fusion** natively to 3D meshes & Blender |
-| **[TRELLIS](https://github.com/microsoft/TRELLIS) / [Objaverse++](https://arxiv.org/abs/2504.07334) / [Cap3D](https://github.com/crockwell/Cap3D)** | Rendering scripts, filtering, aesthetic scoring, multi-view captioning | **Drop-only filtering** (discards most messy assets); cold-starts Blender per asset | **Tiered Salvage (`L0 → L1 → L2`)** rescues dirty assets instead of discarding them |
-| **[MeshProcess](https://github.com/JYChen18/MeshProcess)** | OpenVDB watertight remeshing & grasp preprocessing | Blind voxel remeshing **destroys original UVs, textures, and part structure** | **L1 Texture-Preserving Repair** (100% UV/texture retention on exported textured meshes) + **L2 Agentic Visual Repair** |
-| **[3DCodeVerse](https://github.com/gaoypeng/3dcodeverse) / [BlenderProc](https://github.com/DLR-RM/BlenderProc)** | Code-based 3D generation & procedural rendering | Decoupled from real-world corpus distribution & curation | **Gap-Driven Synthesis**: measures real corpus deficits (`category × complexity × material`) and generates targeted PCG + HDRI + ISP assets |
+## Quickstart
 
----
+Use a POSIX host with Python 3.10 or newer. The first example needs neither model weights nor Blender. It creates a local GLB, checks the execution plan and verifies a Parquet snapshot against the source bytes.
 
-## Architecture
+```sh
+git clone --branch v1.0.0 https://github.com/sjmshsh/MeshForge.git
+cd MeshForge
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[data]'
+mkdir -p outputs/demo
+python - <<'PY'
+import json
+from pathlib import Path
+import trimesh
+root = Path("outputs/demo")
+trimesh.creation.icosphere(subdivisions=2).export(root / "sphere.glb")
+row = {"asset_id": "sphere", "mesh_path": "sphere.glb", "license": "CC0-1.0"}
+(root / "input.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+PY
+meshforge plan -r configs/quickstart.yaml
+meshforge stats outputs/demo/input.jsonl
+meshforge lakehouse outputs/demo/lake --manifest outputs/demo/input.jsonl --verify-content
+```
+
+Look for `"fused": true` and `"rows": 1`. Relative mesh paths resolve against the manifest. For the render step, put Blender on `PATH` or set `BLENDER_EXECUTABLE` to its executable. The measured runs used Blender 4.5.18 LTS.
+
+```sh
+meshforge doctor
+meshforge run -r configs/quickstart.yaml -m outputs/demo/input.jsonl --cpu
+meshforge stats outputs/demo/run/report.jsonl
+```
+
+Inspect `render.rgb_paths` and `render.contact_sheet_path` in the report. On an OptiX host, replace `--cpu` with `--gpu 0`. Use `--no-resume` to rerun a recipe. The [full recipe](configs/default_recipe.yaml) also needs a VLM endpoint and local encoders. For the distributed pipeline see the [stage configuration and launch guide](docs/production_v1.md).
+
+| Optional workload | Dependencies |
+| :--- | :--- |
+| Repair and distance fields | `python -m pip install -e '.[repair]'` plus Blender for mesh jobs |
+| Annotation and probes | `python -m pip install -e '.[annotate]'` plus compatible model weights. The annotation pilot used Transformers 4.57.6. |
+| Generation | Hunyuan3D `hy3dgen`, Diffusers, ONNX Runtime and U²-Netp for bootstrap. Linux, Bubblewrap and Blender for generated code. |
+| Tests and figures | `python -m pip install -e '.[dev,data]'`. Add PyTorch for probe tests and Blender for integration tests. |
+
+## Where MeshForge fits
+
+| Project | Published focus | MeshForge workflow |
+| :--- | :--- | :--- |
+| [Data-Juicer](https://github.com/datajuicer/data-juicer) | Multimodal data processing operators | A YAML planner fuses compatible mesh audit, repair and rendering steps into a single Blender import. |
+| [Objaverse++](https://arxiv.org/abs/2504.07334) | Curated Objaverse subset with expert attributes and learned quality labels | Compare the original mesh, repaired candidates and selection decisions under one identity. |
+| [TRELLIS](https://microsoft.github.io/TRELLIS/) | Text- and image-conditioned 3D generation with structured latents | Audit generated and real meshes together, then test controlled mixtures of the two. |
+| [MeshProcess](https://github.com/JYChen18/MeshProcess) | Mesh preparation and partial point clouds for grasp workflows | Transfer materials after remeshing and verify appearance on the reimported GLB. |
+
+These are differences in scope. The benchmarks below compare MeshForge data policies.
+
+## Six-layer architecture
 
 ```mermaid
-flowchart LR
-    A["Raw Dirty 3D Assets<br/>Objaverse / GLB / OBJ"] --> B["L0 Audit<br/>8 Geometry & Material Probes"]
-    B -->|Repairable| C["L1 Texture-Preserving Repair<br/>Normals / Islands / Bounds / UVs"]
-    B -->|Clean| D["Fused Multi-GPU Blender Pool<br/>6-View RGB · Depth · Normal · Mask · Pose"]
-    C --> D
-    D --> E["Local VLM + SigLIP + DINOv2<br/>Parts · Materials · Alignment · Dedup"]
-    E -->|Gray-Zone Semantic Defect| F["L2 Agentic Visual Salvage<br/>Constrained bpy Patch + Re-Audit"]
-    F --> G["Composite Quality Score<br/>& Distribution Gap Analyzer"]
-    E --> G
-    G -->|Sparse Long-Tail Bins| H["Gap-Driven PCG Synthesis<br/>Gated bpy + CC0 HDRI + Camera ISP"]
-    H --> D
-    G --> I["Curated Dataset<br/>Parquet · HF Card · Downstream Eval"]
+flowchart TD
+    A["1 · Acquisition and provenance<br/>Source bytes, licenses, asset IDs"] --> B["2 · Geometry<br/>L0 audit, L1A repair, L1B rebake"]
+    B --> C["3 · Rendering and representations<br/>Calibrated views, G-buffer, points, SDF"]
+    C --> D["4 · Annotation and curation<br/>SAM2, VLM, alignment, quality, deduplication"]
+    D -->|Gaps or repair candidates| E["5 · Synthesis and L2 editing<br/>Blender agent, Gen3D, simulation"]
+    E -->|New or edited meshes| B
+    D -->|Scored records| F["6 · Publication and evaluation<br/>Parquet, lineage splits, frozen probes"]
+    F -. Validation profiles .-> E
 ```
 
-### Three Core Differentiators
+Layer numbers describe responsibilities. L0, L1A, L1B and L2 describe repair choices. Generated candidates return through the same checks. The [architecture guide](docs/ARCHITECTURE.md) covers worker lifetimes, retry boundaries and the distinction between source and effective geometry.
 
-1. **Salvage, Don't Discard (`L0 → L1 → L2`)**:
-   - **L0 (`mesh_audit`)**: Fast deterministic probes for topology, non-manifold edges, flipped normals, tiny islands, self-intersections, UVs, textures, and bounds.
-   - **L1 (`mesh_repair_l1`)**: Texture-preserving deterministic fixes (weld vertices, orient normals, strip tiny debris islands, canonicalize unit-sphere & `z=0` grounding, smart UV unwrap when missing).
-   - **L2 (`l2_agent_salvage`)**: Routes gray-zone semantic defects—inverted/sideways orientation, stray floor slabs, floating sub-parts, missing materials—to a constrained `bpy` patch loop backed by multi-view visual verification.
-2. **Declarative YAML Recipes + Blender In-Process Op Fusion (`FusionPlanner` + `blender_render_fused`)**:
-   - Compose operators via `configs/default_recipe.yaml` with atomic stage checkpointing and resume.
-   - Adjacent Blender-compatible stages (`mesh_audit → mesh_repair_l1 → blender_render_fused`) fuse into a **single persistent multi-GPU Blender worker**: each `.glb` loads once for audit, repair, clean export, and 6-view Cycles OptiX rendering (`RGB + Metric Depth + World Normal + Instance Mask + OpenCV cameras.json + Contact Sheet`).
-3. **Distribution Gap-Driven Closed-Loop Synthesis (`DistributionGapAnalyzer` + `gap_driven_synth`)**:
-   - Computes `category × complexity × material` histograms over accepted real assets, identifies underrepresented long-tail cells, and drives gated procedural `bpy` generation with CC0 HDRI lighting and toggleable physical Camera ISP post-processing (`_isp_postprocess.py`).
+## What the pipeline measures
 
----
+### Geometry and appearance
 
-## Measured Multi-GPU Production Benchmarks
+A 20-object stress test made all 20 exports watertight. **17 passed** the visual and topology gate. The original and exported meshes were compared in four matched views, including review cases in the means of **33.593729 dB PSNR** and **0.94589199 SSIM**.
 
-All numbers below are **real, end-to-end measurements** on **NVIDIA RTX PRO 5000 72GB Blackwell** GPUs (Blender 4.5.18 LTS Cycles OptiX, 6 views × 512×512 × 32 spp per asset, plus local `Qwen2.5-VL-7B-Instruct` + `SigLIP-SO400M` + `DINOv2-base` with zero external API cost):
+The larger production cohort had **352 attempts**, **351 measurable pairs**, **341 watertight exports** and **298 passing bakes**. Only **58** passed all subsequent global gates. The six-view G-buffer yielded **14,742 files**. Check `is_watertight_sdf` before using signed supervision. Of 351 distance fields, 17 were unsigned.
 
-<p align="center">
-  <img src="docs/assets/throughput_and_savings.png" alt="Multi-GPU Throughput and VLM Token Savings" width="96%">
-</p>
+### Multi-view part annotation
 
-### 1. Throughput & Efficiency (500 Real Objaverse CC Assets + 150 Gap-Synth Assets = 650 Total)
+SAM2 masks vote on first-hit triangles across six calibrated cameras. MeshForge groups adjacent faces, reprojects the IDs and asks Qwen2.5-VL for part names and materials. In production, 280 of 288 candidates passed the silhouette check. The pipeline produced **279 complete hierarchies** with **1,305 named parts**. Mean mask agreement was **0.6591**. The masks also informed the segmentation, so this score measures consistency.
 
-| Stage / Benchmark | Hardware | Workload | Wall Time | Throughput | Key Engineering Metric |
-| :--- | :--- | ---: | ---: | ---: | :--- |
-| **Cold Serial Baseline** | 1 GPU (1 proc) | 28 assets | 129.2s | 780 assets/hr | 28 cold Blender starts |
-| **Fused Persistent Pool (4-GPU)** | 4 GPUs (8 workers) | 28 assets | **22.5s** | **4,471 assets/hr** | **5.73× speedup**, 4.94 GiB peak VRAM/GPU |
-| **Stage A: Audit + L1 + 6-View Render** | 12 GPUs (3 nodes) | 500 real Objaverse | **397.0s** | **4,534 assets/hr** | 492 complete 6-view RGBD/Normal/Mask bundles |
-| **Stage B: Local VLM + SigLIP + DINOv2** | 4 GPUs (1 node) | 500 assets (492 rendered) | **239.5s** | **7,515 assets/hr** | **0 errors**, **-79.2% prompt tokens** (1.54M saved) |
-| **Stage C: Gap-Driven PCG Synthesis** | 12 GPUs (3 nodes) | 150 long-tail assets | **81.0s** | **6,669 assets/hr** | **150/150 (100%)** geometry & visual gate pass |
+![SAM2 masks and numbered mesh parts for a chair and hammer, plus projections across views of a microscope and parasol](docs/assets/v1/sam2_3d_part_seg.png)
 
-### 2. Real Objaverse L0 Defect Prevalence & Tiered Salvage Funnel
+### Synthetic candidates and agent edits
 
-<p align="center">
-  <img src="docs/assets/objaverse_audit_and_funnel.png" alt="Objaverse L0 Defect Prevalence and Salvage Funnel" width="96%">
-</p>
+SDXL-Turbo supplies a reference for Hunyuan3D-2mini. Decimation, projected appearance and surface checks admitted **159/224** locally and **62/224** globally. A coding agent separately generated Blender programs for **128** prompts. A blind visual judge selected **122** winners, of which **30** survived global curation. The two luggage carts below tied despite their different supports.
 
-- **Real-world dirtiness confirmed**: Across 499 audited Objaverse CC `.glb` files, **98.8%** lacked canonical bounds, **79.4%** had open boundaries, **74.5%** contained tiny debris islands, **61.7%** had self-intersections, and **52.5%** had flipped normals.
-- **L1 deterministic repair**: **76.8%** repair rate on L0-routed assets (`86` total repaired); **155/155 (100%)** of exported textured meshes preserved identical original texture bindings and UV coordinates.
-- **L2 visual salvage**: **5/5 (100%)** on controlled gray-zone defect suites (inverted, sideways, floor slab, missing material, floating sub-part) and **4/78** strictly verified visual rescues on wild Objaverse gray-zone assets using local 7B VLM proposals.
-- **Gap-Driven PCG Synthesis**: **150/150** passed deterministic structural & render gates, contributing **+36 strictly accepted long-tail assets** (`+28.8%` expansion over the 125 accepted real assets, `161` accepted total).
+![Reference images, raw and purified meshes beside two rounds of open-vocabulary procedural generation](docs/assets/v1/gen3d_and_agent_pcg.png)
 
----
+### Sim2Real rendering study
 
-## Visual Showcase
+In the 30-object pilot, SigLIP CMMD fell through all tiers while DINOv2-FID reached its minimum at Tier 1. In production, the last step **lowered FID and raised CMMD**. The reference images are renders from real asset libraries. Transfer to photographs remains untested.
 
-### L1 Texture-Preserving Repair (Normals + Floating Debris + Canonical Grounding)
-<p align="center">
-  <img src="docs/assets/l1_repair_before_after.png" alt="L1 Texture-Preserving Repair Before and After" width="92%">
-</p>
+![Matched unlit, PBR and camera-processed views with separate pilot and production distance curves](docs/assets/v1/sim2real_tiers_chart.png)
 
-### L2 Agentic Visual Salvage (Orientation Flip & Floor Clutter Removal)
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/assets/l2_salvage_inverted.png" alt="L2 Salvage Inverted Orientation" width="100%"><br/>
-      <sub><b>Inverted Asset Rescue</b>: 180° X-axis correction + z=0 grounding (textures preserved)</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/assets/l2_salvage_floor.png" alt="L2 Salvage Floor Removal" width="100%"><br/>
-      <sub><b>Floor Clutter Removal</b>: stray ground slab stripped (6 → 5 components)</sub>
-    </td>
-  </tr>
-</table>
+## Four nodes and 16 GPUs
 
-### Gap-Driven PCG Synthesis (CC0 HDRI + PBR + Camera ISP Toggle)
-<p align="center">
-  <img src="docs/assets/gap_synth_examples.png" alt="Gap-Driven PCG Synthesis with ISP Toggle" width="94%">
-</p>
+Four RTX PRO 5000 72 GB GPUs per host ran 32 persistent Blender workers across the cluster. The measured interval runs from the first geometry launch through verified publication. Stages overlap. Adding their times double-counts concurrent work.
 
----
+![Production funnel by source and overlapping stage intervals from the 2,210.018-second run](docs/assets/v1/prod_16gpu_funnel.png)
 
-## Quickstart (Single GPU in 5 Minutes)
+Nine retries recovered real inputs. Six point-only files and one degenerate surface remained in quarantine. The **3,041** real successes and **346** generated candidates produced **3,387** scored records. Removing **23** duplicates left **3,364** rows. The training projection contains **454 real + 92 generated** examples. The snapshot also retains **2,818 rejects** for analysis.
 
-### 1. Install
-```bash
-git clone https://github.com/sjmshsh/MeshForge.git
-cd MeshForge
-uv venv --python 3.12 && source .venv/bin/activate
-uv pip install -e ".[dev,repair]"
-# Optional: local VLM / SigLIP / DINOv2 annotation & Objaverse fetching
-uv pip install -e ".[annotate,data]"
+## Downstream benchmarks
+
+Each arm used **180 distinct assets**, four views per asset and **360 AdamW steps per head**. Frozen DINOv2 features feed a depth and normal decoder. Frozen SigLIP features feed text and pooled-view retrieval adapters. Values are **mean ± sample SD** across optimization seeds **17, 42, 73** on one split. T means text. Depth AbsRel is a ratio, normal error is in degrees and recall is in percent. Arrows show the preferred direction.
+
+![Five-way data policies, generated-share sweep and hard-profile replacement with three-seed error bars](docs/assets/v1/downstream_ablation_mixture_flywheel.png)
+
+### Five data policies · 100 test assets
+
+| Arm | AbsRel ↓ | δ < 1.25 (%) ↑ | Normal (°) ↓ | T→3D R@1 (%) ↑ | 3D→T R@1 (%) ↑ |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| Raw | 0.07701 ± 0.00770 | 97.97 ± 0.37 | 20.55 ± 0.25 | 35.00 ± 3.61 | 35.67 ± 4.62 |
+| Drop only | 0.06922 ± 0.00267 | 98.46 ± 0.15 | 19.42 ± 0.39 | 37.00 ± 5.57 | **40.33 ± 0.58** |
+| L1A | 0.07281 ± 0.00792 | **98.71 ± 0.29** | 19.46 ± 0.11 | **45.33 ± 7.23** | **40.33 ± 2.52** |
+| L1B | 0.07533 ± 0.00227 | 97.56 ± 0.79 | 21.32 ± 0.80 | 26.33 ± 1.53 | 26.67 ± 7.02 |
+| Full | **0.06545 ± 0.00518** | 98.68 ± 0.12 | **19.30 ± 0.09** | 34.00 ± 9.85 | 37.00 ± 10.44 |
+
+The fixed full recipe reduced mean AbsRel by **15.0%** relative to raw. L1A led text-to-3D R@1. Full used 30% generated data and scored **34.00%** on that metric, one percentage point below raw.
+
+### Equal-budget mixture sweep · 100 test assets
+
+| Generated | AbsRel ↓ | δ < 1.25 (%) ↑ | Normal (°) ↓ | T→3D R@1 (%) ↑ | 3D→T R@1 (%) ↑ |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 0% | **0.06349 ± 0.00133** | **98.83 ± 0.08** | 19.48 ± 0.09 | 42.33 ± 3.79 | 38.67 ± 5.51 |
+| 15% | 0.06688 ± 0.00505 | 98.63 ± 0.12 | 19.65 ± 0.44 | **45.33 ± 4.04** | **43.33 ± 7.77** |
+| 30% | 0.06545 ± 0.00518 | 98.68 ± 0.12 | 19.30 ± 0.09 | 34.00 ± 9.85 | 37.00 ± 10.44 |
+| 50% | 0.06392 ± 0.00084 | 98.32 ± 0.30 | **19.15 ± 0.05** | 36.00 ± 10.00 | 31.00 ± 7.81 |
+
+**0%** led on both overall depth metrics. **15%** led both retrieval directions at R@1 and R@5 overall and on the 65 long-tail queries. **50%** gave the lowest mean normal error. Each additional generated example displaced one real example.
+
+### Two-round hard-example mining · 39 hard-profile queries
+
+| Arm | AbsRel ↓ | δ < 1.25 (%) ↑ | Normal (°) ↓ | T→3D R@1 (%) ↑ | 3D→T R@1 (%) ↑ |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| R1 real | **0.06453 ± 0.00266** | **98.72 ± 0.25** | 20.48 ± 0.08 | **49.57 ± 7.83** | **39.32 ± 7.83** |
+| R2 random | 0.06756 ± 0.00270 | 98.69 ± 0.07 | **20.41 ± 0.34** | 39.32 ± 5.34 | 30.77 ± 6.78 |
+| R2 targeted | 0.07107 ± 0.00513 | 98.35 ± 0.41 | 20.64 ± 0.05 | 31.62 ± 10.36 | 33.33 ± 6.78 |
+
+Validation errors identified three profiles. Both second-round arms replaced the same 40 slots with 36 bootstrap and four coded assets. All 100 gallery items remained available. Targeting underperformed round one on **all seven** headline means. Against random replacement it lost **7.69 ± 7.69 percentage points** on text-to-3D R@1 and gained **2.56 ± 13.57** in the reverse direction. See the [technical report](docs/TECHNICAL_REPORT_V1.md) for R@5, paired differences, split controls and failure analysis.
+
+## Honest findings & limitations
+
+- **L2 rescue is local.** Of 80 surgery candidates, 48 had a valid scored pair, two passed locally and neither cleared global curation. Both had orientation flags.
+- **The bake comparison changes membership.** The L1B arm samples from a screened, dirty, textured population. Only 58 promoted bakes passed the global gates, too few for an all-baked arm of 180. Drop-only uses loader-normalized bounds.
+- **Rendering metrics disagree.** A different camera reversed the pilot FID gain over flat shading. In production, Tier 2 increased CMMD by 31.15% over Tier 1.
+- **Mining showed no general benefit.** The hardest profile had only five validation examples. The control matched generators and slot positions, while prompt sets and face budgets differed.
+- **The probes have limited scope.** Seed variation measures optimization noise on one split. Captions and material labels are model predictions. Depth uses canonical object radii. Neither physical scale nor foundation-model pretraining gains were evaluated.
+
+## CLI reference
+
+Run `meshforge COMMAND --help` for defaults. `JOB` is a [production YAML](docs/production_v1.md), `R` is a recipe and `M` is a JSONL manifest.
+
+| Command | Effect |
+| :--- | :--- |
+| `doctor [--blender-bin PATH]` | Print dependencies, devices and operators. Missing Blender gives a nonzero exit. |
+| `plan -r R` | Validate a recipe and show fusion groups. |
+| `run -r R -m M [-o DIR]` | Run or resume. Choose `--cpu` or repeat `--gpu ID`. |
+| `audit SOURCE [-o DIR]` | Audit a mesh, directory or manifest. |
+| `stats M` | Summarize licenses, defects and decisions. |
+| `shard-launch -r R -m M -c CLUSTER` | Distribute recipe shards and aggregate outputs. |
+| `ingest MESH -o DIR` | Convert OBJ, FBX, glTF/GLB, PLY, STL or USD family inputs to GLB. |
+| `watertight-bake MESH -o DIR` | Run cage baking and appearance checks. `--backend` defaults to OptiX. |
+| `prod-v1 JOB STAGE --node-rank N` | Launch a stage per host. Run `prod-v1 JOB STAGE --merge` once after all hosts exit. |
+| `annotate-v1 JOB [--parts]` | Run global annotation or part labeling. |
+| `synth-agent JOB [--surgery]` | Run procedural generation or L2 editing. |
+| `bootstrap-3d JOB [--purify]` | Generate shapes or process the merged shapes. |
+| `sim2real JOB [--evaluate]` | Render tiers or evaluate the merged benchmark. |
+| `publish-v1 JOB` | Deduplicate and verify a local snapshot. |
+| `lakehouse ROOT [--manifest M] [--verify-content]` | Upsert optional rows and verify the snapshot. |
+
+The four stage shortcuts take `--node-rank N` for rendering or inference. Use `python -m meshforge.data.multisource_fetch --help` for acquisition. The v1 study uses the [matched-arm API](meshforge/eval/mixture_flywheel.py) and [frozen probes](meshforge/eval/flywheel_v1.py). The older `run_ablation` module implements the four-way protocol.
+
+## Hugging Face Dataset Card export
+
+After rendering the demo, export into a **new** directory. For production, use an approved subset of `accepted_records_v1.jsonl` and its render root.
+
+```sh
+python -m meshforge.data.hf_export outputs/demo/run/report.jsonl outputs/demo/hf \
+  --render-root outputs/demo/run --rows-per-shard 128 --preview-limit 24
 ```
 
-### 2. Verify Environment (`doctor`)
-```bash
-meshforge doctor --blender-bin /path/to/blender
+The exporter writes `data/train-*.parquet` with embedded views, `README.md` and `previews.zip` with attribution. It skips private, explicitly rejected, unsupported-license and unreadable rows. It accepts CC0-1.0 and CC-BY-4.0 with a recognized Sketchfab source for CC BY. This excludes GSO rows with only a Fuel URL and synthetic rows with unspecified terms. Review the previews and permissions before uploading. The command creates local files only.
+
+## Reproduce the figures
+
+```sh
+python -m pip install -e '.[dev,data]'
+python scripts/generate_v1_figures.py --output-dir outputs/v1-figures
+ruff check .
+python -m pytest -q
+python scripts/sanitize_check.py
 ```
 
-### 3. Run a Declarative YAML Recipe
-```bash
-# Inspect planned Blender op fusion groups before running
-meshforge plan configs/default_recipe.yaml
+The [portable inputs](docs/benchmarks/v1/README.md) include all three seeds, summary statistics, stage timings and selected render tiles. They reproduce the figures without access to the training corpus. Meshes, model weights and checkpoints are separate.
 
-# Run end-to-end curation + fused multi-view rendering on a local manifest
-meshforge run configs/default_recipe.yaml \
-  --manifest ./data/manifest.jsonl \
-  --output-dir ./outputs/demo_run
+## License and citation
 
-# Print dataset summary & defect stats
-meshforge stats ./outputs/demo_run/records.jsonl
+[Apache-2.0](LICENSE) covers the code. Asset and model terms apply separately. See [source models, creators and modifications](docs/benchmarks/v1/README.md#figure-credits).
+
+```bibtex
+@software{meshforge2026,
+  author  = {{MeshForge contributors}},
+  title   = {{MeshForge}: 3D Data Curation, Synthesis and Evaluation},
+  version = {1.0.0},
+  year    = {2026},
+  url     = {https://github.com/sjmshsh/MeshForge/releases/tag/v1.0.0}
+}
 ```
-
-### 4. Multi-Node Shard Execution & Hugging Face Export
-```bash
-# Launch across multiple GPU nodes using a local (gitignored) cluster config
-cp configs/cluster.example.yaml configs/cluster.local.yaml
-meshforge shard-launch configs/default_recipe.yaml \
-  --cluster-config configs/cluster.local.yaml \
-  --manifest ./data/manifest.jsonl
-
-# Export Parquet + Dataset Card + attributed preview ZIP
-python -m meshforge.data.hf_export \
-  --manifest ./outputs/demo_run/records.jsonl \
-  --render-root ./outputs/demo_run \
-  --output-dir ./outputs/hf_release
-```
-
----
-
-## Downstream 4-Way Ablation Results (`meshforge.eval`)
-
-To prove that **Salvage + Gap-Driven Synthesis** genuinely improve downstream 3D foundation models (not just heuristic curation scores), we evaluate **4 data regimes** under identical 160-step training budgets on **15 strictly lineage-isolated, held-out clean long-tail 3D assets**:
-
-<p align="center">
-  <img src="docs/assets/downstream_ablation.png" alt="4-Way Downstream 3D Geometry and Retrieval Ablation" width="96%">
-</p>
-
-### Task A: Single-View 3D Geometry Reconstruction (`DINOv2-ViT-B/14` + dense head, 160 steps)
-
-| Training Regime | Train Assets | Depth AbsRel ↓ | Depth δ < 1.25 ↑ | Normal Mean Err (°) ↓ | Normals < 11.25° ↑ |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| `raw` *(uncleaned Objaverse)* | 473 | 20.7291 | 4.18% | 28.79° | 12.41% |
-| `drop_only` *(TRELLIS / Objaverse++ style)* | 9 | 47.5782 | 0.00% | **25.16°** | **24.04%** |
-| **`curated_salvaged` (L1 + L2 Salvage)** | **26** | **0.1020** | **90.55%** | 25.83° | 20.18% |
-| **`meshforge_full` (+ Gap-Driven Synth)** | **62** | **0.1319** | **85.99%** | 25.57° | 19.13% |
-
-### Task B: Multiview 3D–Text Cross-Modal Retrieval (`SigLIP-SO400M` dual adapters, 160 steps)
-
-| Training Regime | Train Assets | Text→3D R@1 ↑ | Text→3D R@5 ↑ | Text→3D Mean Rank ↓ | 3D→Text R@1 ↑ | 3D→Text R@5 ↑ |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `raw` *(broken 3D geometry: δ<1.25 = 4.2%)* | 477 | 60.00% | 93.33% | 1.80 | 60.00% | 86.67% |
-| `drop_only` *(starved by drop-only filtering)* | 9 | 13.33% | 73.33% | 4.73 | 13.33% | 53.33% |
-| **`curated_salvaged` (L1 + L2 Salvage)** | **26** | **26.67%** *(2.0×)* | 73.33% | 4.13 | **26.67%** *(2.0×)* | 73.33% |
-| **`meshforge_full` (+ Gap-Driven Synth)** | **62** | **60.00%** *(4.5×)* | **80.00%** | **3.13** | **46.67%** *(3.5×)* | **73.33%** |
-
-**Key Takeaway**:
-- **`raw`** fails catastrophically on metric 3D geometry (`AbsRel = 20.73`, `δ<1.25 = 4.2%`) due to unnormalized scales and flipped normals.
-- **`drop_only`** collapses on **both** 3D depth (`0.0%`) and retrieval (`13.3% R@1`) because discarding messy assets starves the dataset (`9` assets left).
-- **`curated_salvaged`** lifts 3D metric depth accuracy to **`90.55%`** (`AbsRel = 0.102`, **200× error reduction**) and **doubles** retrieval `R@1` (`13.3% → 26.7%`).
-- **`meshforge_full`** achieves the **best of both worlds**: accurate metric 3D geometry (`85.99% δ<1.25`, `AbsRel = 0.132`) **and** **`60.0%` Text→3D R@1** (**4.5×** over `drop_only`, **3.5×** on 3D→Text R@1).
-
-Reproduce locally or on GPU:
-```bash
-python -m meshforge.eval.run_ablation \
-  ./outputs/prod_run/final_records.jsonl \
-  --output-dir ./outputs/ablation \
-  --device cuda:0 \
-  --steps 160 \
-  --blender-bin /path/to/blender
-```
-
----
-
-## Repository Structure
-
-```text
-MeshForge/
-├── configs/
-│   ├── default_recipe.yaml         # Declarative 3D pipeline recipe
-│   └── cluster.example.yaml        # Multi-node GPU cluster template
-├── docs/
-│   ├── ARCHITECTURE.md             # Deep dive: FusionPlanner, L0-L2 routing, 4D roadmap
-│   ├── QUICKSTART.md               # Step-by-step setup & chart generation guide
-│   └── assets/                     # Measured benchmark charts & visual comparisons
-├── meshforge/
-│   ├── contracts.py                # Shared Pydantic AssetRecord & operator contracts
-│   ├── recipe.py                   # YAML RecipeRunner, FusionPlanner, atomic checkpointing
-│   ├── cli.py                      # `meshforge` Typer CLI
-│   ├── cluster.py                  # Multi-node SSH shard launcher & aggregator
-│   ├── data/
-│   │   ├── objaverse_fetch.py      # CC-licensed Objaverse downloader & manifest builder
-│   │   └── hf_export.py            # Parquet + Dataset Card + preview ZIP exporter
-│   ├── ops/
-│   │   ├── base.py                 # `@register_op` & BaseOp interface
-│   │   ├── audit.py                # L0 geometry/UV/material audit
-│   │   ├── repair.py               # L1 texture-preserving deterministic repair
-│   │   ├── render_pool.py          # Multi-GPU persistent Blender pool
-│   │   ├── _blender_fused_worker.py# In-process Blender fused audit+repair+render worker
-│   │   ├── annotate.py             # Local VLM multi-view structured annotation
-│   │   ├── align_dedup.py          # SigLIP text-3D alignment & DINOv2 dedup
-│   │   ├── l2_salvage.py           # L2 constrained bpy Agentic visual salvage loop
-│   │   ├── gap_synth.py            # Gap-driven PCG generator + deterministic/blind gates
-│   │   ├── _isp_postprocess.py     # Toggleable physical Camera ISP post-processing
-│   │   └── score.py                # Composite quality scorer & DistributionGapAnalyzer
-│   └── eval/
-│       ├── geometry_ablation.py    # 3D depth/normal reconstruction ablation
-│       ├── retrieval_ablation.py   # 3D-text cross-modal retrieval ablation
-│       └── run_ablation.py         # End-to-end 4-regime ablation runner
-├── scripts/
-│   ├── run_prod_16gpu.py           # Staged multi-node 16-GPU production orchestrator
-│   ├── generate_charts.py          # Automated benchmark chart builder
-│   └── sanitize_check.py           # Zero-leak security & privacy pre-commit gate
-└── tests/                          # 77+ unit & integration tests (CI verified)
-```
-
----
-
-## Credits & License
-
-- **Code License**: [Apache-2.0](LICENSE)
-- **3D Benchmark Attribution**: Production benchmarks sample CC-BY-4.0 / CC0 assets from [Objaverse](https://objaverse.allenai.org/) and CC0 environment maps from [Poly Haven](https://polyhaven.com/). Individual asset credits are preserved in every exported Hugging Face dataset card.

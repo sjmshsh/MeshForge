@@ -2,127 +2,232 @@
 
 # MeshForge
 
-**面向 3D 基础模型与世界模型的声明式 Agentic 数据工厂**
+**三维训练数据的构建与评测，从源网格到独立测试集**
 
-*救活而非丢弃 · Blender 进程内算子融合 · 分布缺口驱动合成*
+[![版本 v1.0.0](https://img.shields.io/badge/release-v1.0.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.0.0)
+[![CI](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)](pyproject.toml)
+[![Blender 4.5 LTS](https://img.shields.io/badge/Blender-4.5_LTS-c65d24)](docs/production_v1.md)
+[![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-525a9e)](LICENSE)
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
-[![Blender 4.5 / 5.2 LTS](https://img.shields.io/badge/Blender-4.5%20%7C%205.2%20LTS-EA7600.svg)](docs/QUICKSTART.md)
-
-[English](README.md) · **简体中文** · [系统架构](docs/ARCHITECTURE.md) · [快速上手](docs/QUICKSTART.md)
+[English](README.md) · **简体中文** · [快速上手](#快速上手) · [技术报告](docs/TECHNICAL_REPORT_V1.md) · [架构](docs/ARCHITECTURE.md) · [更新日志](CHANGELOG.md)
 
 </div>
 
----
+MeshForge 将多来源三维资产整理为可追溯的训练集。它检测网格缺陷，在 Blender 中修复几何并转移纹理，把图像掩码反投影到网格面片，再用下游模型检验不同数据处理方案的效果。同一个资产 ID 关联源文件、最终选用的网格、多视角渲染、标注和拒绝原因。
 
-## 为什么做 MeshForge？（与现有开源项目的三大差异）
+**一次四机 16 卡实测**中，系统用 **36 分 50 秒**处理了 3,048 个真实资产和 352 条生成提示。校验后的快照包含 **3,364 条去重记录**，其中 **546 条通过训练筛选**。在固定测试集上，纯真实数据的深度预测表现最好，合成数据占 15% 时检索表现最好。按难例特征定向替换训练样本后，难例子集的表现反而弱于纯真实基线。
 
-我们在 500 个真实 Objaverse CC 许可资产上的实测体检显示：**98.8%** 尺度/位置未归一化、**79.4%** 存在开放边界（非水密）、**74.5%** 夹带悬浮碎岛、**52.5%** 存在法线翻转。现有工具要么直接丢弃 60–80% 的脏数据，要么暴力体素重网格毁掉原 UV 贴图，要么把“清洗”和“合成”完全割裂。
+![原始网格、无纹理重建、L1B 材质重烘焙、外观保真度及七通道渲染](docs/assets/v1/l1b_watertight_bake.png)
 
-| 对比项目 | 核心定位 | 现有局限 | **MeshForge 的差异化设计** |
-| :--- | :--- | :--- | :--- |
-| **[Data-Juicer](https://github.com/datajuicer/data-juicer)** | 声明式 YAML 算子编排与融合 | 聚焦文/图/音/视频，缺原生 3D 修复与多视角渲染算子 | 将 **YAML Recipe + 算子融合** 原生引入 3D 网格与 Blender |
-| **[TRELLIS](https://github.com/microsoft/TRELLIS) / [Objaverse++](https://arxiv.org/abs/2504.07334)** | 渲染脚本、质量过滤与多视角标注 | **只会丢弃不会修**；单样本冷启 Blender 吞吐受限 | **三级分级救活（`L0 → L1 → L2`）** + 常驻融合渲染池 |
-| **[MeshProcess](https://github.com/JYChen18/MeshProcess)** | OpenVDB 水密重网格 | 盲目重网格**直接破坏原 UV、贴图与部件结构** | **L1 纹理无损修复**（导出带贴图资产 100% 保留原贴图）+ **L2 视觉救活** |
-| **[3DCodeVerse](https://github.com/gaoypeng/3dcodeverse) / [BlenderProc](https://github.com/DLR-RM/BlenderProc)** | 代码生成 3D / 程序化渲染 | 与真实数据分布割裂，不管真实库缺什么 | **分布缺口驱动造血**：统计 `类别 × 复杂度 × 材质` 缺口，定向 PCG+HDRI+ISP 补齐 |
+*图中是通过局部检查的 Objaverse 样例。重烘焙后的运动鞋仍有明显黑斑，说明整帧指标达标后仍需目视检查。[图像来源与作者](docs/benchmarks/v1/README.md)*
 
----
+## 快速上手
 
-## 16 卡真实生产实测（500 Objaverse 真实脏资产 + 150 缺口合成资产）
+在 POSIX 环境中使用 Python 3.10 或更高版本。第一步无需下载模型权重或安装 Blender，即可生成本地 GLB，检查执行计划，并对照源文件验证 Parquet 快照。
 
-全部数据均在 **NVIDIA RTX PRO 5000 72GB Blackwell** 集群实测获得（Blender 4.5.18 LTS Cycles OptiX，单资产 6 视角 × 512×512 × 32 spp；标注层采用本地 `Qwen2.5-VL-7B-Instruct` + `SigLIP-SO400M` + `DINOv2-base`，**零外网 API 费用**）：
-
-<p align="center">
-  <img src="docs/assets/throughput_and_savings.png" alt="多卡吞吐与 VLM Token 节省" width="96%">
-</p>
-
-| 阶段 / 基准项 | 硬件配置 | 资产规模 | 总耗时 | 实测吞吐 | 核心工程指标 |
-| :--- | :--- | ---: | ---: | ---: | :--- |
-| **传统冷启动串行基线** | 1 卡（1 进程） | 28 | 129.2s | 780 资产/时 | 冷启动 Blender 28 次 |
-| **4 卡算子融合常驻池** | 4 卡（8 并发） | 28 | **22.5s** | **4,471 资产/时** | **5.73× 加速**，单卡峰值显存 4.94 GiB |
-| **Stage A：体检 + L1 + 6 视角渲染** | 12 卡（3 节点） | 500 真实 Objaverse | **397.0s** | **4,534 资产/时** | 产出 492 套完整 RGB/Depth/Normal/Mask/Pose |
-| **Stage B：本地 VLM + SigLIP + DINOv2** | 4 卡（1 节点） | 500（492 已渲染） | **239.5s** | **7,515 资产/时** | **0 标注报错**，Prompt Token **节省 79.2%**（省 154 万 Token） |
-| **Stage C：缺口驱动 PCG 合成** | 12 卡（3 节点） | 150 长尾资产 | **81.0s** | **6,669 资产/时** | **150/150（100%）** 通过几何与渲染门禁 |
-
-<p align="center">
-  <img src="docs/assets/objaverse_audit_and_funnel.png" alt="Objaverse 缺陷分布与分级救活漏斗" width="96%">
-</p>
-
-- **L1 纹理无损修复**：L0 路由资产修复率 **76.8%**（总修复 86 个），**155/155（100%）** 带贴图导出资产完整保留原始 UV 与材质绑定。
-- **L2 Agentic 视觉救活**：受控灰区四类缺陷套件 **5/5（100%）** 救活；真实野生 Objaverse 灰区队列通过本地 7B VLM 严格复检成功救活 4 个高难资产。
-- **缺口驱动 PCG 合成**：150 个长尾合成资产全部过硬门禁，为严格准入池净增 **+36 个高质量长尾样本（+28.8%）**。
-
----
-
-## 视觉对比效果
-
-### L1 纹理无损修复（法线纠正 + 悬浮碎岛清理 + 贴地归一化）
-<p align="center">
-  <img src="docs/assets/l1_repair_before_after.png" alt="L1 纹理无损修复前后对比" width="92%">
-</p>
-
-### L2 Agentic 视觉救活（倒置翻转与多余地板剔除）
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/assets/l2_salvage_inverted.png" alt="L2 倒置救活对比" width="100%"><br/>
-      <sub><b>倒置朝向救活</b>：绕 X 轴自动旋转 180° 并贴地归零（贴图无损）</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/assets/l2_salvage_floor.png" alt="L2 杂物地板剔除对比" width="100%"><br/>
-      <sub><b>多余地板剔除</b>：自动识别并剥离背景杂物板（6 → 5 组件）</sub>
-    </td>
-  </tr>
-</table>
-
-### 缺口驱动 PCG 合成（CC0 HDRI + PBR + 物理相机 ISP 开关对比）
-<p align="center">
-  <img src="docs/assets/gap_synth_examples.png" alt="缺口驱动合成与 ISP 对比" width="94%">
-</p>
-
----
-
-## 5 分钟快速上手
-
-完整安装、多卡分片调度、Hugging Face Parquet 导出与图表重建命令请见 [docs/QUICKSTART.md](docs/QUICKSTART.md)。
-
-```bash
-git clone https://github.com/sjmshsh/MeshForge.git && cd MeshForge
-uv venv --python 3.12 && source .venv/bin/activate
-uv pip install -e ".[dev,repair]"
-
-meshforge doctor --blender-bin /path/to/blender
-meshforge plan configs/default_recipe.yaml
-meshforge run configs/default_recipe.yaml --manifest ./data/manifest.jsonl --output-dir ./outputs/demo
+```sh
+git clone --branch v1.0.0 https://github.com/sjmshsh/MeshForge.git
+cd MeshForge
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[data]'
+mkdir -p outputs/demo
+python - <<'PY'
+import json
+from pathlib import Path
+import trimesh
+root = Path("outputs/demo")
+trimesh.creation.icosphere(subdivisions=2).export(root / "sphere.glb")
+row = {"asset_id": "sphere", "mesh_path": "sphere.glb", "license": "CC0-1.0"}
+(root / "input.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+PY
+meshforge plan -r configs/quickstart.yaml
+meshforge stats outputs/demo/input.jsonl
+meshforge lakehouse outputs/demo/lake --manifest outputs/demo/input.jsonl --verify-content
 ```
 
----
+检查输出中是否包含 `"fused": true` 和 `"rows": 1`。网格相对路径以清单所在目录为基准。渲染前将 Blender 加入 `PATH`，或用 `BLENDER_EXECUTABLE` 指向可执行文件。实验使用 Blender 4.5.18 LTS。
 
-## 下游四组消融实测（650 资产清单 · 160 步严格对照）
+```sh
+meshforge doctor
+meshforge run -r configs/quickstart.yaml -m outputs/demo/input.jsonl --cpu
+meshforge stats outputs/demo/run/report.jsonl
+```
 
-在 15 个按资产谱系严格隔离的高质量留出长尾测试资产上，固定相同 160 步训练预算对比 4 组数据策略（**DINOv2 3D 几何重建 + SigLIP 多视角跨模态检索**）：
+在报告中查看 `render.rgb_paths` 和 `render.contact_sheet_path`。使用 OptiX 时，将 `--cpu` 替换为 `--gpu 0`。传入 `--no-resume` 可重新执行配方。[完整配方](configs/default_recipe.yaml)还需要视觉语言模型服务和本地编码器。多机运行见[生产配置与启动指南](docs/production_v1.md)。
 
-<p align="center">
-  <img src="docs/assets/downstream_ablation.png" alt="四组下游消融对比图" width="96%">
-</p>
+| 可选工作负载 | 依赖 |
+| :--- | :--- |
+| 修复与距离场 | `python -m pip install -e '.[repair]'`，网格处理另需 Blender |
+| 标注与下游评测 | `python -m pip install -e '.[annotate]'` 和兼容的模型权重。小规模标注实验使用 Transformers 4.57.6。 |
+| 合成 | 图像引导生成需要 Hunyuan3D 的 `hy3dgen`、Diffusers、ONNX Runtime 和 U²-Netp。执行生成代码需要 Linux、Bubblewrap 和 Blender。 |
+| 测试与绘图 | `python -m pip install -e '.[dev,data]'`。下游测试另需 PyTorch，集成测试另需 Blender。 |
 
-| 数据策略 | 训练资产数 | 深度 AbsRel ↓ | 深度 δ < 1.25 ↑ | 法线角误差 ↓ | Text→3D R@1 ↑ | 3D→Text R@1 ↑ |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `raw`（未清洗原数据） | 473–477 | 20.7291 | 4.18% | 28.79° | 60.00% | 60.00% |
-| `drop_only`（纯丢弃过滤基线） | 9 | 47.5782 | 0.00% | **25.16°** | 13.33% | 13.33% |
-| **`curated_salvaged`（L1+L2 救活）** | **26** | **0.1020** | **90.55%** | 25.83° | **26.67%** *(2.0×)* | **26.67%** *(2.0×)* |
-| **`meshforge_full`（救活 + 缺口合成）** | **62** | **0.1319** | **85.99%** | 25.57° | **60.00%** *(4.5×)* | **46.67%** *(3.5×)* |
+## 与相关项目的分工
 
-**核心结论**：
-- **`raw`** 因 98.8% 资产尺度未归一化、52.5% 法线翻转，3D 几何重建几乎完全失效（`δ<1.25 = 4.18%`，`AbsRel = 20.73`）。
-- **`drop_only`** 暴力丢弃脏资产导致训练样本锐减到 9 个，**几何与检索双崩**（`0.0%` / `13.3%`）。
-- **`curated_salvaged`** 把 3D 深度精度一举拉到 **90.55%（误差降 200 倍）**，同时检索 R@1 **翻倍**。
-- **`meshforge_full`** 叠加缺口驱动 PCG 合成后兼得鱼与熊掌：**保持 85.99% 高精度 3D 几何的同时，Text→3D R@1 飙升至 60.0%（较纯丢弃提升 4.5×，3D→Text 提升 3.5×）**。
+| 项目 | 公开工作的重点 | MeshForge 的处理方式 |
+| :--- | :--- | :--- |
+| [Data-Juicer](https://github.com/datajuicer/data-juicer) | 多模态数据处理算子 | 通过 YAML 配方融合兼容的网格检测、修复和渲染步骤，单个资产只导入一次 Blender。 |
+| [Objaverse++](https://arxiv.org/abs/2504.07334) | 专家属性标注与学习式质量评估，形成精选 Objaverse 子集 | 在同一资产 ID 下对照原始网格、修复候选和筛选决策。 |
+| [TRELLIS](https://microsoft.github.io/TRELLIS/) | 基于结构化潜变量的文本或图像条件三维生成 | 对合成与真实网格执行共同检查，再控制训练预算比较混合比例。 |
+| [MeshProcess](https://github.com/JYChen18/MeshProcess) | 面向抓取任务的网格预处理和局部点云渲染 | 重建拓扑后转移材质，重新导入 GLB 并验证渲染外观。 |
 
----
+上表比较各项目的工作范围。下文的实验只比较 MeshForge 内部的数据处理方案。
 
-## 协议与署名
+## 六层架构
 
-- 代码采用 [Apache-2.0](LICENSE) 开源协议。
-- 基准评测使用的 3D 资产与 HDRI 均来自公开 CC-BY-4.0 / CC0 数据源（Objaverse / Poly Haven），导出包中自动保留完整署名信息。
+```mermaid
+flowchart TD
+    A["1 · 数据采集与溯源<br/>源文件、许可、资产 ID"] --> B["2 · 几何处理<br/>L0 检测、L1A 修复、L1B 重烘焙"]
+    B --> C["3 · 渲染与三维表征<br/>标定视图、G-buffer、点云、距离场"]
+    C --> D["4 · 标注与筛选<br/>SAM2、视觉语言模型、对齐、评分、去重"]
+    D -->|分布缺口或修复候选| E["5 · 合成与 L2 编辑<br/>Blender 编程智能体、Gen3D、仿真"]
+    E -->|生成或编辑后的网格| B
+    D -->|已评分记录| F["6 · 发布与评测<br/>Parquet、按来源关系划分、冻结编码器评测"]
+    F -. 验证集难例特征 .-> E
+```
+
+六层描述系统职责，L0、L1A、L1B 和 L2 描述修复路径。合成候选也要经过几何和质量检查。[架构文档](docs/ARCHITECTURE.md)介绍了常驻进程、重试边界，以及如何区分输入网格和实际参与渲染的网格。
+
+## 各环节实测
+
+### 几何与外观
+
+在 20 个问题资产的压力测试中，重新导入的 20 个 GLB 均达到边界闭合要求，**17 个通过**外观与拓扑联合检查。原始与导出网格采用四组相同相机参数进行比较。计入未通过的样例后，平均 PSNR 为 **33.593729 dB**，平均 SSIM 为 **0.94589199**。
+
+生产批次尝试烘焙 **352 个**资产，**351 对**具备可测视图，**341 个**导出结果水密，**298 个**通过烘焙检查，最终只有 **58 个**通过全局筛选。六视角 G-buffer 共生成 **14,742 个文件**。351 份距离场中有 17 份无符号，使用有符号监督前应检查 `is_watertight_sdf`。
+
+### 多视角部件标注
+
+系统从六个标定视角发射射线，将 SAM2 掩码投票给最先命中的三角面，按邻接关系聚合面片，再将部件 ID 投回图像，交给 Qwen2.5-VL 预测名称和材质。生产批次的 288 个候选中有 280 个通过轮廓检查，得到 **279 份完整层级标注**和 **1,305 个命名部件**。平均掩码一致性为 **0.6591**。构建分割时使用了同一批掩码，因此该指标只衡量一致性。
+
+![椅子和锤子的 SAM2 掩码及部件编号，以及显微镜和遮阳伞的跨视角投影](docs/assets/v1/sam2_3d_part_seg.png)
+
+### 合成候选与智能体编辑
+
+SDXL-Turbo 为 Hunyuan3D-2mini 生成参考图。经减面、外观投影和表面检查，**159/224** 个候选通过局部筛选，**62/224** 个通过全局筛选。另一条路径由编程智能体根据 **128 条**提示编写 Blender 程序，视觉模型盲评后得到 **122 个**候选，最终保留 **30 个**。下图两轮行李车的支撑结构明显不同，盲评分数却相同。
+
+![参考图、原始生成形状、净化网格和开放词汇编程生成的两轮结果](docs/assets/v1/gen3d_and_agent_pcg.png)
+
+### Sim2Real 渲染对照
+
+在 30 个物体的小规模实验中，SigLIP CMMD 随渲染等级逐步下降，DINOv2-FID 在 Tier 1 最低。生产实验中，最后一步使 **FID 降低、CMMD 升高**。参照图来自真实资产库的渲染结果，向实拍图像的迁移效果仍待验证。
+
+![无光照、PBR 加环境光、再叠加相机处理的对应视图，以及两项实验的距离曲线](docs/assets/v1/sim2real_tiers_chart.png)
+
+## 四机 16 卡生产运行
+
+每台主机配备四张 RTX PRO 5000 72 GB 显卡，集群共启动 32 个常驻 Blender 进程。计时从首次启动几何处理到快照发布并验证完成。多个阶段并行执行，时长存在重叠，不能直接相加。
+
+![分来源处理漏斗与 2,210.018 秒内各阶段的重叠时间线](docs/assets/v1/prod_16gpu_funnel.png)
+
+重试恢复了九个真实资产。六个纯点云文件和一个退化表面进入隔离区。**3,041 个**成功处理的真实资产与 **346 个**生成候选合计 **3,387 条**已评分记录。排除 **23 条**重复记录后，快照保留 **3,364 条**。其中 **454 个真实资产和 92 个生成资产**通过训练筛选，另有 **2,818 条**未通过的记录供分析。
+
+## 下游评测
+
+每组使用 **180 个独立资产**，每个资产四个视角，每个预测头训练 **360 步 AdamW**。深度与法线解码器使用冻结的 DINOv2 特征。检索映射头使用冻结的 SigLIP 文本特征与多视角池化特征。表中为固定划分下优化随机种子 **17、42、73** 的**均值 ± 样本标准差**。T 表示文本，深度 AbsRel 为比值，法线误差单位为度，召回率单位为百分比。箭头表示更优方向。
+
+![五组数据处理消融、等预算混合比例与两轮难例替换，误差线为三个种子的样本标准差](docs/assets/v1/downstream_ablation_mixture_flywheel.png)
+
+### 五组数据处理方案 · 100 个测试资产
+
+| 方案 | AbsRel ↓ | δ < 1.25 (%) ↑ | 法线 (°) ↓ | T→3D R@1 (%) ↑ | 3D→T R@1 (%) ↑ |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 原始 | 0.07701 ± 0.00770 | 97.97 ± 0.37 | 20.55 ± 0.25 | 35.00 ± 3.61 | 35.67 ± 4.62 |
+| 仅筛选 | 0.06922 ± 0.00267 | 98.46 ± 0.15 | 19.42 ± 0.39 | 37.00 ± 5.57 | **40.33 ± 0.58** |
+| L1A | 0.07281 ± 0.00792 | **98.71 ± 0.29** | 19.46 ± 0.11 | **45.33 ± 7.23** | **40.33 ± 2.52** |
+| L1B | 0.07533 ± 0.00227 | 97.56 ± 0.79 | 21.32 ± 0.80 | 26.33 ± 1.53 | 26.67 ± 7.02 |
+| 完整方案 | **0.06545 ± 0.00518** | 98.68 ± 0.12 | **19.30 ± 0.09** | 34.00 ± 9.85 | 37.00 ± 10.44 |
+
+完整方案的平均 AbsRel 比原始组低 **15.0%**。L1A 的文本到三维检索 R@1 最高。完整方案预设合成占比为 30%，该项得分 **34.00%**，比原始组低一个百分点。
+
+### 等预算混合比例 · 100 个测试资产
+
+| 合成占比 | AbsRel ↓ | δ < 1.25 (%) ↑ | 法线 (°) ↓ | T→3D R@1 (%) ↑ | 3D→T R@1 (%) ↑ |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 0% | **0.06349 ± 0.00133** | **98.83 ± 0.08** | 19.48 ± 0.09 | 42.33 ± 3.79 | 38.67 ± 5.51 |
+| 15% | 0.06688 ± 0.00505 | 98.63 ± 0.12 | 19.65 ± 0.44 | **45.33 ± 4.04** | **43.33 ± 7.77** |
+| 30% | 0.06545 ± 0.00518 | 98.68 ± 0.12 | 19.30 ± 0.09 | 34.00 ± 9.85 | 37.00 ± 10.44 |
+| 50% | 0.06392 ± 0.00084 | 98.32 ± 0.30 | **19.15 ± 0.05** | 36.00 ± 10.00 | 31.00 ± 7.81 |
+
+**0%** 组的两项整体深度指标最优。**15%** 组在整体和 65 个长尾查询上，双向检索的 R@1、R@5 均最优。**50%** 组的平均法线误差最低。每增加一个生成样本，就替换一个真实样本。
+
+### 两轮难例挖掘 · 39 个符合目标特征的查询
+
+| 方案 | AbsRel ↓ | δ < 1.25 (%) ↑ | 法线 (°) ↓ | T→3D R@1 (%) ↑ | 3D→T R@1 (%) ↑ |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 首轮真实 | **0.06453 ± 0.00266** | **98.72 ± 0.25** | 20.48 ± 0.08 | **49.57 ± 7.83** | **39.32 ± 7.83** |
+| 随机替换 | 0.06756 ± 0.00270 | 98.69 ± 0.07 | **20.41 ± 0.34** | 39.32 ± 5.34 | 30.77 ± 6.78 |
+| 定向替换 | 0.07107 ± 0.00513 | 98.35 ± 0.41 | 20.64 ± 0.05 | 31.62 ± 10.36 | 33.33 ± 6.78 |
+
+验证集误差确定了三类目标特征。第二轮两组替换相同的 40 个位置，各使用 36 个图像引导生成资产和四个程序生成资产。检索候选库始终保留全部 100 个测试资产。定向替换在**七项主要指标**上的均值全部弱于首轮。相较随机替换，文本到三维 R@1 低 **7.69 ± 7.69 个百分点**，反向高 **2.56 ± 13.57 个百分点**。[技术报告](docs/TECHNICAL_REPORT_V1.md)给出了 R@5、配对差值、划分方法和失败分析。
+
+## 实验结论与局限
+
+- **L2 修复通过局部检查后仍需全局筛选。** 80 个候选中有 48 个得到可比较的前后评分，两个通过局部检查，最终均因朝向等问题被拒绝。
+- **重烘焙组的样本构成不同。** L1B 从有纹理且有缺陷的候选中筛选。全局通过的烘焙结果只有 58 个，无法独立组成 180 个样本的实验组。仅筛选组允许加载器统一尺度和位置。
+- **渲染指标结论不一致。** 改变视角后，小规模实验中相对无光照基线的 FID 收益反转。生产实验的 Tier 2 比 Tier 1 的 CMMD 高 31.15%。
+- **难例挖掘未显示普遍收益。** 误差最高的特征组合仅含五个验证样本。对照组匹配了生成方法与替换位置，提示集合及面数预算仍有差异。
+- **评测范围有限。** 标准差只反映固定划分下的优化波动。描述及材质为模型预测，深度以归一化物体半径为单位。实验没有测量真实物理尺度或基础模型预训练收益。
+
+## CLI 命令参考
+
+用 `meshforge COMMAND --help` 查看默认值。`JOB` 代表[生产 YAML](docs/production_v1.md)，`R` 为配方，`M` 为 JSONL 清单。
+
+| 命令 | 用途 |
+| :--- | :--- |
+| `doctor [--blender-bin PATH]` | 检测依赖、设备和算子。缺少 Blender 时返回非零退出码。 |
+| `plan -r R` | 检查配方，显示可融合阶段。 |
+| `run -r R -m M [-o DIR]` | 运行或续跑。使用 `--cpu` 或多次指定 `--gpu ID`。 |
+| `audit SOURCE [-o DIR]` | 检查网格、目录或清单。 |
+| `stats M` | 汇总许可、缺陷与筛选结果。 |
+| `shard-launch -r R -m M -c CLUSTER` | 分发配方分片并合并报告。 |
+| `ingest MESH -o DIR` | 将 OBJ、FBX、glTF/GLB、PLY、STL 或 USD 系列格式转换为 GLB。 |
+| `watertight-bake MESH -o DIR` | 执行笼体投射烘焙与外观检查。`--backend` 默认使用 OptiX。 |
+| `prod-v1 JOB STAGE --node-rank N` | 各主机启动对应阶段。全部退出后，在一台主机执行 `prod-v1 JOB STAGE --merge`。 |
+| `annotate-v1 JOB [--parts]` | 执行全局标注或部件标注。 |
+| `synth-agent JOB [--surgery]` | 执行程序化生成或 L2 编辑。 |
+| `bootstrap-3d JOB [--purify]` | 生成网格，或净化已合并的生成结果。 |
+| `sim2real JOB [--evaluate]` | 分层渲染，或计算合并后的分布距离。 |
+| `publish-v1 JOB` | 跨来源去重并验证本地快照。 |
+| `lakehouse ROOT [--manifest M] [--verify-content]` | 可选写入记录，再校验快照。 |
+
+上述四个推理或渲染快捷命令均支持 `--node-rank N`。用 `python -m meshforge.data.multisource_fetch --help` 查看采集参数。v1 评测采用[等预算分组接口](meshforge/eval/mixture_flywheel.py)和[冻结编码器评测模块](meshforge/eval/flywheel_v1.py)。旧版 `run_ablation` 模块保留四组实验协议。
+
+## 导出 Hugging Face 数据集卡片
+
+渲染示例后，指定一个**尚不存在的目录**作为输出。生产数据应先从 `accepted_records_v1.jsonl` 选出允许公开的记录，并指定对应的渲染根目录。
+
+```sh
+python -m meshforge.data.hf_export outputs/demo/run/report.jsonl outputs/demo/hf \
+  --render-root outputs/demo/run --rows-per-shard 128 --preview-limit 24
+```
+
+导出目录包含内嵌视图的 `data/train-*.parquet`、数据集卡片 `README.md` 和带署名信息的 `previews.zip`。导出器跳过私有、明确拒绝、许可不支持或缺少可读视图的记录。支持 CC0-1.0 和 CC-BY-4.0，后者需要可识别的 Sketchfab 来源。只有 Fuel 链接的 GSO 记录和许可未声明的生成资产会被排除。命令只写本地文件，上传前应复核预览和使用权限。
+
+## 复现图表
+
+```sh
+python -m pip install -e '.[dev,data]'
+python scripts/generate_v1_figures.py --output-dir outputs/v1-figures
+ruff check .
+python -m pytest -q
+python scripts/sanitize_check.py
+```
+
+[公开绘图输入](docs/benchmarks/v1/README.md)包含三个种子的各项结果、汇总统计、阶段计时和选定视图，无需访问训练语料即可重绘。网格、模型权重与训练检查点需另行准备。
+
+## 许可与引用
+
+代码采用 [Apache-2.0](LICENSE)。资产和模型各自适用其许可条款。参见[模型来源、作者与修改说明](docs/benchmarks/v1/README.md#figure-credits)。
+
+```bibtex
+@software{meshforge2026,
+  author  = {{MeshForge contributors}},
+  title   = {{MeshForge}: 3D Data Curation, Synthesis and Evaluation},
+  version = {1.0.0},
+  year    = {2026},
+  url     = {https://github.com/sjmshsh/MeshForge/releases/tag/v1.0.0}
+}
+```

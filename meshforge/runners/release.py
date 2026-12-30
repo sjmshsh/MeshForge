@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 from collections import Counter
 from pathlib import Path
 
 import numpy as np
 
+from meshforge._digest import file_hexdigest
 from meshforge.annotate import cluster_near_duplicates
 from meshforge.contracts import AssetRecord, AssetSource
 from meshforge.lakehouse import MeshForgeLakehouse
@@ -111,7 +111,7 @@ def publish(root: Path, records: list[AssetRecord], *, threshold=0.96):
     for r in records:
         path = Path(r.mesh_path)
         with path.open("rb") as stream:
-            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+            digest = file_hexdigest(stream)
         if r.sha256 and digest != r.sha256.lower():
             raise ValueError(f"mesh digest changed for {r.asset_id}")
         r.sha256 = digest
@@ -122,7 +122,7 @@ def publish(root: Path, records: list[AssetRecord], *, threshold=0.96):
         r.extra["effective_mesh_path"] = str(effective)
         if effective != path:
             with effective.open("rb") as stream:
-                r.extra["effective_sha256"] = hashlib.file_digest(stream, "sha256").hexdigest()
+                r.extra["effective_sha256"] = file_hexdigest(stream)
             if r.source == AssetSource.REAL_RAW and r.repair.salvage_success:
                 r.extra["input_source"] = r.source.value
                 r.source = AssetSource.REAL_SALVAGED

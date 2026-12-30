@@ -13,7 +13,9 @@ import threading
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Any, Self
+from typing import Any
+
+from typing_extensions import Self
 
 from meshforge.contracts import AssetRecord, RenderBundle, RepairResult, SalvageTier
 from meshforge.ops.base import BaseOp, register_op

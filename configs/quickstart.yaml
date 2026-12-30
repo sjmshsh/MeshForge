@@ -1,0 +1,15 @@
+project: quickstart
+output_dir: outputs/demo/run
+num_gpus: 1
+workers_per_gpu: 1
+blender_op_fusion: true
+pipeline:
+  - op: mesh_audit
+  - op: mesh_repair_l1
+  - op: blender_render_fused
+    config:
+      num_views: 3
+      resolution: [256, 256]
+      samples: 8
+      backend: OPTIX
+      save_contact_sheet: true

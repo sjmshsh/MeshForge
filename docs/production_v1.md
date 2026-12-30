@@ -4,7 +4,7 @@ The production launcher assigns one process per device slot on each host. The sc
 
 ## Install and check
 
-Use Python 3.11 or newer. Install the data extra in every stage environment for the sharded runner. The Blender operators launch an external process. Set `BLENDER_EXECUTABLE` or pass the executable in the stage settings.
+Use Python 3.10 or newer for MeshForge. Check Python compatibility separately for Blender and optional model runtimes. Install the data extra in every stage environment for the sharded runner. The Blender operators launch an external process. Set `BLENDER_EXECUTABLE` or pass the executable in the stage settings.
 
 ```sh
 python -m pip install -e '.[data,repair]'

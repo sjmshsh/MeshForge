@@ -1,0 +1,66 @@
+{
+  "bakes": [
+    {
+      "title": "Stuffed Dragon",
+      "psnr_vs_pre": 38.30178772618929,
+      "ssim_vs_pre": 0.9890331632830689,
+      "open_edges": 258,
+      "export_open_edges": 0
+    },
+    {
+      "title": "Generic \"Converse style\" Sneakers",
+      "psnr_vs_pre": 25.777279492889292,
+      "ssim_vs_pre": 0.9586662334277746,
+      "open_edges": 512,
+      "export_open_edges": 0
+    },
+    {
+      "title": "Low Poly Forklift",
+      "psnr_vs_pre": 37.56025722002278,
+      "ssim_vs_pre": 0.9883099468142439,
+      "open_edges": 372,
+      "export_open_edges": 0
+    }
+  ],
+  "parts": [
+    [
+      {
+        "part_id": 1,
+        "label": "Backrest",
+        "material": "fabric"
+      },
+      {
+        "part_id": 2,
+        "label": "Seat",
+        "material": "fabric"
+      },
+      {
+        "part_id": 3,
+        "label": "Base",
+        "material": "metal"
+      },
+      {
+        "part_id": 4,
+        "label": "Armrest",
+        "material": "metal"
+      },
+      {
+        "part_id": 5,
+        "label": "Panel",
+        "material": "unknown"
+      }
+    ],
+    [
+      {
+        "part_id": 1,
+        "label": "Handle",
+        "material": "wood"
+      },
+      {
+        "part_id": 2,
+        "label": "Head",
+        "material": "metal"
+      }
+    ]
+  ]
+}

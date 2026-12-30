@@ -7,7 +7,6 @@ revalidated, and manifests only replace an existing release after meeting quotas
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import logging
 import os
@@ -27,6 +26,7 @@ from urllib.parse import quote, urlsplit
 
 from PIL import Image
 
+from meshforge._digest import file_hexdigest
 from meshforge.contracts import AssetRecord, AssetSource
 from meshforge.data.objaverse_fetch import (
     GLB_PATH,
@@ -56,7 +56,7 @@ IMPORT_ERRORS = (
 
 def _digest(path: Path, algo: str = "sha256") -> str:
     with path.open("rb") as stream:
-        return hashlib.file_digest(stream, algo).hexdigest()
+        return file_hexdigest(stream, algo)
 
 
 def _manifest(path: Path, rows: list[dict]) -> Path:

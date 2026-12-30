@@ -4,7 +4,7 @@
 
 ## 1. 检查环境
 
-在仓库根目录执行以下命令。需要 Python 3.11 或更高版本，以及可从 `PATH` 调用的 Blender。GPU 示例使用单张支持 OptiX 的 NVIDIA GPU 和可用的 `nvidia-smi`。
+在仓库根目录执行以下命令。需要 Python 3.10 或更高版本，以及可从 `PATH` 调用的 Blender。GPU 示例使用单张支持 OptiX 的 NVIDIA GPU 和可用的 `nvidia-smi`。
 
 ```sh
 python -m venv .venv
@@ -67,7 +67,7 @@ GPU 参数使用 `nvidia-smi` 显示的物理编号。CPU 环境把 `--gpu 0` �
 
 ## 导出 Hugging Face 数据集
 
-把生产运行替换为自己的 `final_records.jsonl` 和审批过的渲染目录。以下命令可直接导出快速上手的 `report.jsonl`。
+以下命令导出快速上手的 `report.jsonl`。导出生产数据时，先从 `accepted_records_v1.jsonl` 中筛选出获准发布的记录，再指定对应的渲染目录。
 
 ```sh
 python -m meshforge.data.hf_export outputs/quickstart/run/report.jsonl outputs/quickstart/hf \
@@ -80,19 +80,11 @@ python -m meshforge.data.hf_export outputs/quickstart/run/report.jsonl outputs/q
 
 ## 生成发布图表
 
+在仓库根目录运行以下命令。脚本读取[公开实验数据与渲染图块](benchmarks/v1/README.md)，验证三种随机种子的均值和样本标准差，并将六张 v1 图表写入指定目录。省略输出目录时会更新仓库中的图表。
+
 ```sh
-python -m pip install matplotlib
-python scripts/generate_charts.py \
-  --prod-metrics outputs/production/prod_metrics.json \
-  --ablation-results outputs/ablation/ablation_results.json
+python -m pip install -e '.[dev,data]'
+python scripts/generate_v1_figures.py --output-dir outputs/v1-figures
 ```
 
-脚本默认写入 `docs/assets/`。用 `--output-dir` 可指定其他路径。生产指标和消融指标用 `status` 标明 `measured`、`smoke` 或 `mock`。图中会标注数据性质，项目主文档待生产实测后录入结果并附图。
-
-生产脚本的原生输出可直接使用。把 `final_records.jsonl` 放在 `prod_metrics.json` 同目录，或通过 `--final-records` 指定。若已使用相同资产、设备、渲染配置和 `cold_start: true` 跑过配对实验，用 `--cold-start-metrics` 传入该轮生产报告。缺少配对结果时，吞吐图会将冷启动基准标为待测。
-
-| 产物 | 输入与口径 |
-| --- | --- |
-| `throughput_fusion.png` | 原生报告使用 `stages.a.rendered_per_hour`。简化报告可在 `throughput` 中直接提供 `cold_start_assets_per_hour` 和 `fused_assets_per_hour`。 |
-| `salvage_funnel.png` | 原生报告以 `l0.audited` 为基数，从最终清单按成功完成的分级统计通过质量评分的资产。简化报告可在 `salvage` 中提供整数 `audited`、`l0_retained`、`l1_salvaged`、`l2_salvaged` 和 `gap_synth`。三个真实资产阶段各计一次，合成数单独计入。 |
-| `downstream_ablation.png` | 直接读取消融评估的 `schema_version: 1` 报告，绘制四组的整体深度 AbsRel、法线平均角误差，以及双向检索 Recall@1。自定义报告可在 `metrics.geometry` 和 `metrics.retrieval` 各提供 `label`（含单位）与 `better`（`higher` 或 `lower`），并在 `groups` 下为 `raw`、`drop_only`、`curated_salvaged`、`meshforge_full` 分别提供数值型 `geometry` 和 `retrieval`。 |
+旧版四组实验可继续使用 `python scripts/generate_charts.py --help` 查看输入约定。

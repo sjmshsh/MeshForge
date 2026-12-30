@@ -10,6 +10,7 @@ from collections.abc import Iterable, Mapping
 from pathlib import Path
 from statistics import fmean
 
+from meshforge._digest import file_hexdigest
 from meshforge.contracts import AssetRecord, AssetSource, SalvageTier
 from meshforge.ops.align_dedup import mark_duplicates
 from meshforge.recipe import atomic_output, validate_asset_ids, write_manifest
@@ -96,7 +97,7 @@ def _lineages(
                 link(key, f"path:{mesh}")
                 if (path != record.mesh_path or not any(hashes[:3])) and mesh.is_file():
                     with mesh.open("rb") as stream:
-                        hashes.append(hashlib.file_digest(stream, "sha256").hexdigest())
+                        hashes.append(file_hexdigest(stream))
         for digest in filter(None, hashes):
             link(key, f"sha256:{digest.lower()}")
         if record.render:

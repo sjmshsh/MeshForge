@@ -24,6 +24,7 @@ from typing import Any
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from meshforge._digest import file_hexdigest
 from meshforge.contracts import AssetRecord, AssetSource
 from meshforge.recipe import atomic_output, validate_asset_ids, write_manifest
 
@@ -77,7 +78,7 @@ def _lines(path: Path, rows: Iterable[dict]) -> None:
 
 def _digest(path: Path) -> str:
     with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+        return file_hexdigest(stream)
 
 
 @contextmanager

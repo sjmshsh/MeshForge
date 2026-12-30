@@ -1,0 +1,127 @@
+{
+  "runtime": {
+    "host_count": 4,
+    "gpu_count": 16,
+    "workers": 32,
+    "peak_mib": 72330
+  },
+  "real": {
+    "input": 3048,
+    "input_datasets": {
+      "objaverse": 2736,
+      "gso": 312
+    },
+    "initial_success": 3032,
+    "recovered": 9,
+    "quarantined": 7,
+    "quarantine_causes": {
+      "no_mesh_faces": 6,
+      "empty_degenerate_surface": 1
+    },
+    "rendered": 3041,
+    "rendered_datasets": {
+      "objaverse": 2729,
+      "gso": 312
+    },
+    "views": 18246
+  },
+  "release": {
+    "accepted": 546,
+    "accepted_real": 454,
+    "accepted_synthetic": 92,
+    "records": 3364,
+    "duplicates": 23,
+    "by_dataset": {
+      "agent_pcg": 122,
+      "gen3d_bootstrap": 224,
+      "gso": 305,
+      "objaverse": 2713
+    },
+    "passed_by_dataset": {
+      "agent_pcg": 30,
+      "gen3d_bootstrap": 62,
+      "gso": 45,
+      "objaverse": 409
+    },
+    "all": 3387,
+    "generated_candidates": 346,
+    "threshold": 0.96
+  },
+  "gen3d": {
+    "n": 224,
+    "final_accepted": 62
+  },
+  "pcg": {
+    "n": 122,
+    "failed": 6,
+    "attempted": 128,
+    "final_accepted": 30
+  },
+  "timing": {
+    "pipeline": {
+      "start_utc": "2026-12-30T19:36:52.974+00:00",
+      "wall_s": 2210.0182864665985,
+      "outputs": 3364
+    },
+    "real_including_bake": {
+      "start_utc": "2026-12-30T19:36:52.974+00:00",
+      "wall_s": 1353.477150440216,
+      "outputs": 3041
+    },
+    "generation": {
+      "start_utc": "2026-12-30T19:39:32.484+00:00",
+      "wall_s": 295.4767973423004,
+      "outputs": 224
+    },
+    "surgery": {
+      "start_utc": "2026-12-30T19:44:48.097+00:00",
+      "wall_s": 640.3987278938293,
+      "outputs": 80
+    },
+    "parts": {
+      "start_utc": "2026-12-30T19:55:50.997+00:00",
+      "wall_s": 915.8837280273438,
+      "outputs": 279
+    },
+    "real_annotation": {
+      "start_utc": "2026-12-30T20:01:25.769+00:00",
+      "wall_s": 642.1644787788391,
+      "outputs": 3041
+    },
+    "benchmark": {
+      "start_utc": "2026-12-30T20:08:13.209+00:00",
+      "wall_s": 90.86957025527954,
+      "outputs": 128
+    }
+  },
+  "stages": {
+    "pcg": {
+      "launch_utc": "2026-12-30T19:49:15.805+00:00",
+      "wall_s": 958.5455114841461
+    },
+    "raw": {
+      "launch_utc": "2026-12-30T19:56:35.043+00:00",
+      "wall_s": 629.4979128837585
+    },
+    "segment": {
+      "launch_utc": "2026-12-30T19:55:50.997+00:00",
+      "wall_s": 32.90039038658142
+    },
+    "ann_synth": {
+      "launch_utc": "2026-12-30T20:09:30.047+00:00",
+      "wall_s": 166.68395948410034
+    },
+    "pcgbake": {
+      "launch_utc": "2026-12-30T20:07:09.669+00:00",
+      "wall_s": 133.53507781028748
+    },
+    "bake": {
+      "launch_utc": "2026-12-30T19:45:59.589+00:00",
+      "wall_s": 442.56083822250366
+    },
+    "publication": {
+      "launch_utc": "2026-12-30T20:12:28.839+00:00",
+      "wall_s": 74.15326380729675
+    }
+  }
+}
