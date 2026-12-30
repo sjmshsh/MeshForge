@@ -158,6 +158,31 @@ def _run(lib, request):
     config = request["config"]
     if mode == "ingest":
         return _convert(lib, path, output, config)
+    if mode == "raw_v1":
+        _import(path, config)
+        return {"render": lib._render(output, config)}
+    if mode == "fused_v1":
+        from audit_v1 import _audit
+
+        _import(path, config)
+        _flatten(lib, normalize=False, join=True)
+        result = _audit(lib, config)
+        # L1A compares glTF texture bindings before and after mesh edits.
+        # Keep the source bytes intact for formats with external materials.
+        reference = path
+        if source_format(path) not in {"glb", "gltf"}:
+            reference = output / "imported.glb"
+            lib._export(reference)
+        options = {**config, "max_intersection_faces": result["audit"]["face_count"]}
+        repair = lib._repair(reference, output, options, result["audit"])
+        if repair["tier_applied"] == "discarded":
+            raise ValueError(f"Discarded geometry: {repair['post_audit']['defects']}")
+        if not repair.get("repaired_mesh_path"):
+            # A failed texture gate must also roll back the scene being rendered.
+            _import(reference, config)
+            repair["post_audit"] = result["audit"]
+        result.update(repair=repair, render=lib._render(output, config))
+        return result
     if mode == "gbuffer":
         from gbuffer_render import _render
 

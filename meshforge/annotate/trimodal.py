@@ -12,8 +12,9 @@ from functools import cached_property
 from pathlib import Path
 
 import numpy as np
+import trimesh
 
-from meshforge.annotate.part_segment import asset_dir, load_instances, mesh_path, render_images
+from meshforge.annotate.part_segment import asset_dir, mesh_path, render_images
 from meshforge.contracts import AssetRecord
 from meshforge.ops.align_dedup import AlignDedupOp, _unit_rows, _view_metrics
 from meshforge.ops.base import BaseOp, register_op
@@ -49,20 +50,44 @@ def _sample_rgb(mesh, faces, barycentric):
 
 def sample_colored_points(path: str | Path, count: int = 10_000, seed: int = 0) -> np.ndarray:
     """Area-weighted, reproducible surface samples. Center/unit radius XYZ and [0,1] RGB."""
-    meshes = load_instances(Path(path))
-    areas = np.array([m.area for m in meshes])
+    # Scene.dump() deep-copies a whole texture atlas for every instance. Keep
+    # one material per geometry and transform positions only. World-space area
+    # handles non-uniform scales as well as rigid scene graph transforms.
+    scene = trimesh.load(Path(path), force="scene", process=False)
+    instances = []
+    for node in scene.graph.nodes_geometry:
+        transform, name = scene.graph[node]
+        mesh = scene.geometry[name]
+        if not isinstance(mesh, trimesh.Trimesh) or not len(mesh.faces):
+            continue
+        vertices = np.asarray(mesh.vertices) @ transform[:3, :3].T + transform[:3, 3]
+        if not np.isfinite(vertices).all():
+            raise ValueError("Expected a finite triangle mesh")
+        a, b, c = vertices[mesh.faces].transpose(1, 0, 2)
+        areas = np.linalg.norm(np.cross(b - a, c - a), axis=1) * 0.5
+        instances.append((name, transform, areas))
+    areas = np.array([area.sum() for _, _, area in instances])
     if count < 2 or not np.isfinite(areas.sum()) or areas.sum() <= 0:
         raise ValueError("Sampling needs positive surface area and at least two points")
     rng = np.random.default_rng(seed)
-    samples = []
-    for mesh, n in zip(meshes, rng.multinomial(count, areas / areas.sum()), strict=True):
+    samples = {}
+    for instance, n in zip(instances, rng.multinomial(count, areas / areas.sum()), strict=True):
         if n == 0:
             continue
-        faces = np.searchsorted(np.cumsum(mesh.area_faces), rng.random(n) * mesh.area, side="right")
+        name, transform, face_areas = instance
+        mesh = scene.geometry[name]
+        cumulative = face_areas.cumsum()
+        faces = np.searchsorted(cumulative, rng.random(n) * cumulative[-1], side="right")
         barycentric = rng.dirichlet(np.ones(3), size=n)
         xyz = np.einsum("ij,ijk->ik", barycentric, mesh.vertices[mesh.faces[faces]])
-        samples.append(np.column_stack((xyz, _sample_rgb(mesh, faces, barycentric))))
-    data = np.concatenate(samples)
+        xyz = xyz @ transform[:3, :3].T + transform[:3, 3]
+        samples.setdefault(name, []).append((xyz, faces, barycentric))
+    clouds = []
+    for name, group in samples.items():
+        xyz, faces, barycentric = map(np.concatenate, zip(*group, strict=True))
+        rgb = _sample_rgb(scene.geometry[name], faces, barycentric)
+        clouds.append(np.column_stack((xyz, rgb)))
+    data = np.concatenate(clouds)
     data[:, :3] -= data[:, :3].mean(axis=0)
     radius = np.linalg.norm(data[:, :3], axis=1).max()
     if not np.isfinite(data).all() or radius <= 0:
@@ -244,7 +269,9 @@ class TriModalOp(BaseOp):
             **scores,
             "multiview_dino_consistency": consistency,
             "score_image_text_siglip": float(np.mean(siglip)),
+            "min_image_text_siglip": float(np.min(siglip)),
         }
+        record.trimodal_scores = record.extra["trimodal_scores"]
         return record
 
 

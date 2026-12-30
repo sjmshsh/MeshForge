@@ -11,7 +11,7 @@
 [![Blender 4.5 / 5.2 LTS](https://img.shields.io/badge/Blender-4.5%20%7C%205.2%20LTS-EA7600.svg)](docs/QUICKSTART.md)
 [![CI](https://img.shields.io/badge/Tests-77%20passed-10b981.svg)](.github/workflows/ci.yml)
 
-**English** · [简体中文](README_CN.md) · [Architecture](docs/ARCHITECTURE.md) · [Quickstart](docs/QUICKSTART.md)
+**English** · [简体中文](README_CN.md) · [Architecture](docs/ARCHITECTURE.md) · [Quickstart](docs/QUICKSTART.md) · [Production v1](docs/production_v1.md)
 
 </div>
 

@@ -31,7 +31,19 @@ def _enrich(record: AssetRecord, **fields) -> AssetRecord:
     """Keep metadata compatible with both the original and extended contracts."""
     typed = type(record).model_fields
     updates = {k: v for k, v in fields.items() if k in typed}
-    extra = {**record.extra, **{k: v for k, v in fields.items() if k not in typed}}
+    # Older recipes also read the format and bake result from extra.
+    extra = {
+        **record.extra,
+        **{
+            k: v
+            for k, v in fields.items()
+            if k not in typed or k in {"watertight_bake", "source_format"}
+        },
+    }
+    if "mesh_path" in updates and updates["mesh_path"] != record.mesh_path:
+        updates.update(sha256=None, file_bytes=None)
+        extra.setdefault("source_mesh", record.mesh_path)
+        extra.setdefault("source_sha256", record.sha256)
     return record.model_copy(update={**updates, "extra": extra})
 
 
@@ -179,4 +191,5 @@ class ReprExportOp(BaseOp):
         except BaseException:
             shutil.rmtree(directory)
             raise
-        return _enrich(record, repr_paths=result)
+        paths = {key: value for key, value in result.items() if key.endswith("_npz")}
+        return _enrich(record, repr_paths=paths, representation=result)

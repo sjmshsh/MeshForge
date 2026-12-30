@@ -182,7 +182,7 @@ def _request_in_output_dir(
 
 def run_blender_job(record: AssetRecord, config: dict[str, Any], *, mode: str) -> dict[str, Any]:
     """Use the worker protocol for a standalone L0 or L1 job."""
-    worker = _BlenderWorker(config, None)
+    worker = _BlenderWorker(config, os.environ.get("MESHFORGE_GPU_PCI_BUS_ID"))
     try:
         return _request_in_output_dir(worker, record, config, mode)
     finally:

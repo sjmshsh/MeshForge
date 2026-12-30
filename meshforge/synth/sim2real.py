@@ -248,7 +248,8 @@ def render_tiers(
             "size": size,
             "samples": samples,
             "view": view,
-            "seed": seed + index,
+            # Cycles uses a signed int even when a digest supplies a uint32.
+            "seed": (seed + index) & 0x7FFFFFFF,
         }
         config = folder / "settings.json"
         config.write_text(json.dumps(job))
@@ -275,7 +276,7 @@ def render_tiers(
             Image.open(folder / "shadow.png") as shadow,
             Image.open(folder / "tier1.png") as subject,
         ):
-            camera_isp(shadow, seed + index, subject=subject).save(folder / "tier2.png")
+            camera_isp(shadow, job["seed"], subject=subject).save(folder / "tier2.png")
         for level, tier in enumerate(tiers):
             tier.append(folder / f"tier{level}.png")
     return tiers

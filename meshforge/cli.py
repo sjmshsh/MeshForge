@@ -241,5 +241,103 @@ def shard_launch(
         _emit_json({"jsonl": str(paths[0]), "parquet": str(paths[1]) if paths[1] else None})
 
 
+@app.command()
+def ingest(
+    mesh: Path,
+    output_dir: Annotated[Path, typer.Option("--output-dir", "-o")],
+    blender_bin: str | None = None,
+) -> None:
+    """Convert an OBJ, FBX, glTF, PLY, STL or USD file into a canonical GLB."""
+    from meshforge.geometry.ingest import ingest_mesh
+
+    with _command_errors():
+        result = ingest_mesh(mesh, output_dir, blender_path=blender_bin)
+        _emit_json(result)
+        if not result["output_glb"]:
+            raise typer.Exit(1)
+
+
+@app.command("watertight-bake")
+def watertight_bake(
+    mesh: Path,
+    output_dir: Annotated[Path, typer.Option("--output-dir", "-o")],
+    blender_bin: str | None = None,
+    backend: str = "OPTIX",
+    bake_resolution: int = 1024,
+    target_faces: int = 20000,
+) -> None:
+    """Run L1B and report the topology and appearance gates."""
+    from meshforge.geometry.watertight_bake import bake_mesh
+
+    with _command_errors():
+        _emit_json(bake_mesh(
+            mesh, output_dir, blender_path=blender_bin, backend=backend,
+            bake_resolution=bake_resolution, target_faces=target_faces,
+        ))
+
+
+@app.command("prod-v1")
+def production(config: Path, stage: str, node_rank: int | None = None, merge: bool = False):
+    """Run a configured stage on this host, or merge and verify all rank reports."""
+    with _command_errors():
+        from meshforge.runners.prod_v1 import execute
+
+        if (node_rank is None) != merge:
+            raise ValueError("choose either --node-rank or --merge")
+        _emit_json(execute(config, stage, node=node_rank))
+
+
+@app.command("annotate-v1")
+def annotate_v1(config: Path, node_rank: int = 0, parts: bool = False):
+    """Run global alignment and captioning, or SAM2 and part-level VLM labels."""
+    production(config, "parts" if parts else "annotate", node_rank)
+
+
+@app.command("synth-agent")
+def synth_agent(config: Path, node_rank: int = 0, surgery: bool = False):
+    """Generate two-round PCG models or apply audited L2 repairs."""
+    production(config, "l2" if surgery else "pcg", node_rank)
+
+
+@app.command("bootstrap-3d")
+def bootstrap_3d(config: Path, node_rank: int = 0, purify: bool = False):
+    """Generate raw shapes, or audit and texture a merged shape manifest."""
+    production(config, "purify" if purify else "bootstrap", node_rank)
+
+
+@app.command("sim2real")
+def sim2real(config: Path, node_rank: int = 0, evaluate: bool = False):
+    """Render three matched tiers, or evaluate their merged report."""
+    if evaluate:
+        with _command_errors():
+            from meshforge.runners.benchmark import evaluate
+
+            _emit_json(evaluate(yaml.safe_load(config.read_text())))
+    else:
+        production(config, "sim2real", node_rank)
+
+
+@app.command("publish-v1")
+def publish_v1(config: Path):
+    """Deduplicate across manifests and verify the complete v1 release."""
+    with _command_errors():
+        from meshforge.runners.release import publish_manifests
+
+        _emit_json(publish_manifests(yaml.safe_load(config.read_text())))
+
+
+@app.command()
+def lakehouse(root: Path, manifest: Path | None = None, verify_content: bool = False):
+    """Verify a snapshot. Supply --manifest to upsert its records first."""
+    with _command_errors():
+        from meshforge.lakehouse import MeshForgeLakehouse
+
+        lake = MeshForgeLakehouse(root)
+        if manifest:
+            lake.write(read_manifest(manifest))
+        count = lake.verify(verify_content=verify_content)
+        _emit_json({"snapshot": str(lake.snapshot), "rows": count, "summary": lake.summary()})
+
+
 if __name__ == "__main__":
     app()

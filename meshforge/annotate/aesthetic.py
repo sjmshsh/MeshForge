@@ -107,4 +107,5 @@ class AestheticOp(BaseOp):
             "normalized_0_1": float(scores.mean()),
             "flagged_views": np.flatnonzero(scores < self.threshold).tolist(),
         }
+        record.aesthetic_score = float(scores.mean())
         return record

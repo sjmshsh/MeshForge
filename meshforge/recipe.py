@@ -106,6 +106,7 @@ def load_recipe(path: Path | str) -> Recipe:
 
 
 def load_builtin_operators() -> None:
+    meshforge.ops._load_v1()
     for module in pkgutil.iter_modules(meshforge.ops.__path__):
         if module.name != "base" and not module.name.startswith("_"):
             importlib.import_module(f"meshforge.ops.{module.name}")

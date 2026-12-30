@@ -324,7 +324,10 @@ def training_assets(records: list[AssetRecord]) -> list[AssetRecord]:
     """Recheck eligibility against the current audit, including cached records."""
     eligible = []
     for record in records:
-        if record.source != AssetSource.GAP_SYNTH or not record.score or not record.score.accepted:
+        if (
+            record.source not in {AssetSource.GAP_SYNTH, AssetSource.GEN3D_BOOTSTRAP}
+            or not record.score or not record.score.accepted
+        ):
             continue
         stages = record.extra.get("stages", {})
         after = stages.get("after", {})

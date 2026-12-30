@@ -93,6 +93,7 @@ class AgentL2Surgery:
     sandbox: BlenderSandbox
     max_fix_retries: int = 2
     fidelity: Callable[[str, list[str]], float] | None = None
+    max_objects: int | None = None
 
     def repair(
         self,
@@ -122,6 +123,11 @@ class AgentL2Surgery:
         old = judge(self.critic, objective, sheet)
         hierarchy = self.sandbox.run("", folder, source=source, inspect=True)
         objects = json.loads(hierarchy.read_text())
+        object_count = len(objects)
+        if self.max_objects is not None:
+            if self.max_objects < 1:
+                raise ValueError("max_objects must be positive")
+            objects = sorted(objects, key=lambda obj: obj["vertices"], reverse=True)[:self.max_objects]
         rows = [
             [o[k] for k in ("name", "parent", "type", "bounds", "vertices", "materials")]
             for o in objects
@@ -134,6 +140,8 @@ class AgentL2Surgery:
             + before.audit.model_dump_json()
             + "\nDiagnosis: "
             + diagnosis.model_dump_json()
+            + (f"\nPartial hierarchy, showing the {len(rows)} largest objects out of {object_count}."
+               if len(rows) < object_count else "")
             + "\nHierarchy: "
             + json.dumps(rows, separators=(",", ":"))
             + "\nOutput a short patch. No imports, no function definitions. Final line canonicalize() is provided by the host and must be called."
@@ -141,6 +149,8 @@ class AgentL2Surgery:
         log = {
             "directory": str(folder),
             "hierarchy": str(hierarchy),
+            "objects_shown": len(rows),
+            "objects_total": object_count,
             "diagnosis": diagnosis.model_dump(),
             "before": before.model_dump(mode="json"),
             "old": old.model_dump(),
@@ -163,7 +173,7 @@ class AgentL2Surgery:
             except (ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
                 attempt["diagnostics"] = str(error)
                 feedback = (
-                    "\nRewrite this failed patch:\n" + program + "\nDiagnostics:\n" + str(error)
+                    "\nRewrite this failed patch:\n" + program + "\nDiagnostics:\n" + str(error)[-4000:]
                 )
                 continue
             new = judge(self.critic, objective, Path(after.render.contact_sheet_path))

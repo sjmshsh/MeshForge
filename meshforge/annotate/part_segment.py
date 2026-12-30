@@ -542,4 +542,5 @@ class PartSegmentOp(BaseOp):
             "silhouette_iou": silhouette_iou,
             "elapsed_s": time.perf_counter() - started,
         }
+        record.part_segmentation = record.extra["part_segmentation"]
         return record
