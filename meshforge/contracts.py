@@ -11,13 +11,15 @@ from __future__ import annotations
 from enum import Enum
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_serializer
 
 
 class AssetSource(str, Enum):
     REAL_RAW = "real_raw"
     REAL_SALVAGED = "real_salvaged"
     GAP_SYNTH = "gap_synth"
+    GEN3D_BOOTSTRAP = "gen3d_bootstrap"
+    AGENT_PCG = "agent_pcg"
 
 
 class SalvageTier(str, Enum):
@@ -126,3 +128,35 @@ class AssetRecord(BaseModel):
     alignment: AlignmentMetrics | None = None
     score: QualityScore | None = None
     extra: dict[str, Any] = Field(default_factory=dict)
+    source_format: str = "glb"
+    dataset_source: str = "unknown"
+    category_hint: str | None = None
+    file_bytes: int | None = Field(default=None, ge=0)
+    sha256: str | None = None
+    watertight_bake: dict[str, Any] = Field(default_factory=dict)
+    part_segmentation: dict[str, Any] = Field(default_factory=dict)
+    trimodal_scores: dict[str, Any] = Field(default_factory=dict)
+    aesthetic_score: float | None = None
+    repr_paths: dict[str, str] = Field(default_factory=dict)
+    sim2real_tier: str | None = None
+    mining_round: int = 0
+    lineage_parent_id: str | None = None
+
+    @model_serializer(mode="wrap")
+    def _serialize(self, handler, info):
+        data = handler(self)
+        if info.mode == "json" and not (info.context or {}).get("include_defaults"):
+            # The v0 shard merger infers Arrow structs from JSON. An empty
+            # struct has no Parquet representation. Defaults restore these.
+            for key in ("watertight_bake", "part_segmentation", "trimodal_scores", "repr_paths"):
+                if data.get(key) == {}:
+                    del data[key]
+        return data
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return a JSON-compatible record, including the v1 defaults."""
+        return self.model_dump(mode="json", context={"include_defaults": True})
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> AssetRecord:
+        return cls.model_validate(data)
