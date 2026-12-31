@@ -293,7 +293,7 @@ def _geometry(view, frame, manifest):
     return errors
 
 
-def _synchronized_views(manifest):
+def _synchronized_views(manifest, require_controls=True):
     groups = defaultdict(dict)
     for view in manifest["views"]:
         key = (view["index"], view["camera"])
@@ -303,8 +303,11 @@ def _synchronized_views(manifest):
     expected = {(i, c) for i, f in enumerate(manifest["frames"]) for c in f["cameras"]}
     if not expected or groups.keys() != expected:
         raise ValueError("Missing or unexpected frame")
+    variants = set(manifest["variants"])
+    if variants != {"A", "B", "AA", "color_ctrl"} and (require_controls or variants != {"A", "B"}):
+        raise ValueError("Missing intervention or control")
     for key in sorted(groups):
-        if groups[key].keys() != {"A", "B", "AA", "color_ctrl"}:
+        if groups[key].keys() != variants:
             raise ValueError("Missing intervention or control")
         yield key, groups[key]
 
@@ -327,10 +330,12 @@ def _delay_series(rows):
     return results
 
 
-def audit_pair(directory):
+def audit_pair(directory, *, require_controls=True):
     """Audit all synchronized bundles and return JSON-compatible measurements.
 
-    Require all four variants. An occluded or censored track is reportable
+    Require all four variants by default. For an explicitly unreplicated
+    production pair use require_controls=False. Unmeasured controls stay null.
+    An occluded or censored track is reportable
     without treating its missing onset as a zero delay. The positive-delay
     expectation is fixture-specific and separate from the invariance gates.
     """
@@ -343,12 +348,16 @@ def audit_pair(directory):
     tracks = defaultdict(list)
     errors, ground, isolated_ious = [], [], []
     faults = defaultdict(list)
-    for (index, name), group in _synchronized_views(manifest):
+    controls = "AA" in manifest["variants"]
+    references = 0
+    for (index, name), group in _synchronized_views(manifest, require_controls):
         frame = frames[index]
         sensor = frame["cameras"][name]
         row = {"index": index, "timestamp_ns": frame["timestamp_ns"]}
         views = {}
         for variant, view in group.items():
+            if Path(view["path"]).parts != (variant, f"{index:06d}", name):
+                raise ValueError("View path disagrees with the frame grid")
             bundle = load_view(root / view["path"])
             if bundle["ids"].shape != (sensor["height"], sensor["width"]):
                 raise ValueError("Resolution mismatch")
@@ -366,13 +375,28 @@ def audit_pair(directory):
                 row[variant] = metrics
                 if metrics["valid"] and _separated(view["blender_corners"], target):
                     isolated_ious.append(mask_iou(bundle["ids"] == target_label, bundle["amodal"]))
+                if view.get("unoccluded_reference"):
+                    if variant != "A" or not metrics["valid"]:
+                        raise ValueError("Invalid unoccluded control")
+                    with Image.open(root / view["path"] / "reference_mask.png") as ref:
+                        isolated_ious.append(mask_iou(ref, bundle["amodal"]))
+                    references += 1
         row.update(
             verify_intervention(
                 views["A"], views["B"], target_label, actors[occluder]["instance_id"]
             )
         )
-        row["aa_diff_px"] = control_difference(views["A"], views["AA"], check_depth=False)
-        row["color_diff_px"] = control_difference(views["A"], views["color_ctrl"])
+        if controls:
+            row["aa_diff_px"] = control_difference(views["A"], views["AA"])
+            row["color_diff_px"] = control_difference(views["A"], views["color_ctrl"])
+            with Image.open(root / group["A"]["path"] / "rgb.png") as base:
+                for side, field in (("AA", "aa_rgb_diff_px"), ("color_ctrl", "paint_rgb_diff_px")):
+                    with Image.open(root / group[side]["path"] / "rgb.png") as ctrl:
+                        diff = np.abs(np.asarray(base, dtype=np.int16) - np.asarray(ctrl))
+                        row[field] = _count(np.any(diff != 0, axis=2))
+                        if side == "AA":
+                            row["aa_rgb_max"] = int(diff.max())
+                            row["aa_rgb_sum"] = int(diff.sum())
         tracks[name].append(row)
         if row["A"]["valid"] and len(frames) >= 2:
             neighbor = index + 1 if index + 1 < len(frames) else index - 1
@@ -397,10 +421,13 @@ def audit_pair(directory):
         "contact": residual is not None and residual <= 0.05,
         "unoccluded": unoccluded is not None and unoccluded >= 0.99,
         "intervention": all(r["passed"] for r in rows),
-        "aa": not any(r["aa_diff_px"] for r in rows),
-        "color": not any(r["color_diff_px"] for r in rows),
         "negative_controls": len(faults) == 3 and all(all(values) for values in faults.values()),
     }
+    if controls:
+        gates["aa"] = not any(r["aa_diff_px"] for r in rows)
+        gates["color"] = not any(r["color_diff_px"] for r in rows)
+    if manifest.get("config", {}).get("unoccluded_reference"):
+        gates["reference"] = references > 0
     return {
         "pair_id": manifest["pair_id"],
         "passed": all(gates.values()),
@@ -409,13 +436,20 @@ def audit_pair(directory):
         "ground_residual_p95_m": residual,
         "unoccluded_iou_min": unoccluded,
         "unoccluded_views": len(isolated_ious),
+        "reference_views": references,
+        "controls_measured": controls,
+        "aa_rgb_max": max(r["aa_rgb_max"] for r in rows) if controls else None,
+        "aa_rgb_sum": sum(r["aa_rgb_sum"] for r in rows) if controls else None,
         "amodal_iou_min": min(r["amodal_iou"] for r in rows),
         "max_area_delta_px": max(r["area_delta_px"] for r in rows),
         "negative_controls_rejected": rejected,
         "trials_per_fault": len(faults["axis_flip"]),
         **{
-            key: sum(r[key] for r in rows)
-            for key in ("changed_px", "unattributed_px", "gained_px", "aa_diff_px", "color_diff_px")
+            key: sum(r[key] for r in rows) for key in ("changed_px", "unattributed_px", "gained_px")
+        },
+        **{
+            key: sum(r[key] for r in rows) if controls else None
+            for key in ("aa_diff_px", "color_diff_px", "aa_rgb_diff_px", "paint_rgb_diff_px")
         },
         "emergence_s": {name: _delay_series(track) for name, track in tracks.items()},
         "tracks": dict(tracks),

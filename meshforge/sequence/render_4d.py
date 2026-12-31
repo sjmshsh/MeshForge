@@ -179,12 +179,17 @@ def _build_scene(job):
     passes._compositor(scene, Path(job["passes"]), {"id": "IndexOB", "z": "Depth"})
 
     palette = {key: _material(key) for key in vehicles.FINISHES}
-    roads = []
+    roads, markings = [], []
     for spec in job["roads"]:
         part = vehicles.build_road_proxy(**spec)
+        if part.name == "lane_line":
+            markings.append(part)
+            continue
         road = _mesh(part.name, [part], palette, 0)
         if part.name == "road":
             roads.append(road)
+    if markings:
+        _mesh("lane lines", markings, palette, 0)
     actors, contacts = {}, {}
     for key, spec in job["actors"].items():
         index = spec["pass_index"]
@@ -276,6 +281,8 @@ def _render_shard(job):
     non_target = [ob for ob in scene.objects if ob.type == "MESH" and ob not in actors[target]]
     temp = Path(job["passes"])
     views = []
+    need_reference = job["config"].get("unoccluded_reference", False)
+    environment = [ob for ob in non_target if ob.pass_index == 0]
     for frame in job["frames"]:
         for key, objects in actors.items():
             for ob in objects:
@@ -321,6 +328,22 @@ def _render_shard(job):
                 full = isolated == target_label
                 passes._write_png(root / "amodal_mask.png", full.astype(np.uint8) * 255)
                 outside = _outside_count(scene, sensor, corners[target], temp, labels, target_label)
+                reference = False
+                if need_reference and variant == "A" and outside is not None:
+                    area = np.count_nonzero(full)
+                    if area >= 256 * full.size / (960 * 540) and area >= 4 * outside:
+                        # A real road-plus-target control even for clips whose
+                        # projected actors never separate. Keep its own ID mask.
+                        _calibrate(scene, sensor)
+                        for ob in environment:
+                            ob.hide_render = False
+                        ids_ref, _ = _passes(scene, temp, labels)
+                        passes._write_png(
+                            root / "reference_mask.png",
+                            (ids_ref == target_label).astype(np.uint8) * 255,
+                        )
+                        reference = True
+                        need_reference = False
                 views.append(
                     {
                         "index": frame["index"],
@@ -329,6 +352,7 @@ def _render_shard(job):
                         "variant": variant,
                         "path": str(root.relative_to(job["output"])),
                         "outside_pixels": outside,
+                        "unoccluded_reference": reference,
                         "blender_corners": corners,
                         "contact_residuals_m": residuals,
                         "seconds": time.perf_counter() - start,
@@ -652,6 +676,7 @@ class SequenceRenderer:
         blender_threads=6,
         backend="OPTIX",
         hdri_strength=0.8,
+        unoccluded_reference=False,
     ):
         from meshforge.ops.render_pool import _gpu_slots
 
@@ -667,6 +692,7 @@ class SequenceRenderer:
             "backend": backend,
             "hdri_strength": hdri_strength,
             "denoise": denoise,
+            "unoccluded_reference": unoccluded_reference,
         }
         devices = _gpu_slots({"backend": backend, "num_gpus": num_gpus, "gpu_ids": gpu_ids})
         blender = blender_path or os.getenv("BLENDER_EXECUTABLE", "blender")

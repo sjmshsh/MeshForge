@@ -339,5 +339,64 @@ def lakehouse(root: Path, manifest: Path | None = None, verify_content: bool = F
         _emit_json({"snapshot": str(lake.snapshot), "rows": count, "summary": lake.summary()})
 
 
+@app.command("sequence-ingest")
+def sequence_ingest(
+    source: Path,
+    output: Path,
+    download: bool = False,
+    limit: int | None = None,
+):
+    """Verify and mine a public CDD directory. Use --download to fetch the pinned subset."""
+    with _command_errors():
+        from meshforge.runners.prod_4d import ingest
+
+        _emit_json(ingest(source, output, download=download, limit=limit))
+
+
+@app.command("sequence-render")
+def sequence_render(config: Path, node_rank: int = 0, merge: bool = False):
+    """Render and audit a YAML rank, or reconcile all completed ranks with --merge."""
+    with _command_errors():
+        from meshforge.runners.prod_4d import render
+
+        _emit_json(render(config, node_rank=node_rank, merge=merge))
+
+
+@app.command("sequence-eval")
+def sequence_eval(
+    source: Path,
+    checkpoint: Path,
+    output: Path,
+    training: Path | None = None,
+    frame_budget: int | None = None,
+    device: str = "cuda",
+    resolution: int = 512,
+    height: Annotated[int | None, typer.Option(help="Use resolution as width with this height.")] = None,
+    batch_size: int = 8,
+    epochs: int = 1,
+    lr: float = 1e-4,
+    replicates: int = 1000,
+):
+    """Score a merged run or paired JSONL. Supply training rows for the four-arm study."""
+    with _command_errors():
+        from meshforge.runners.prod_4d import evaluate
+
+        _emit_json(
+            evaluate(
+                source,
+                checkpoint,
+                output,
+                training=training,
+                frame_budget=frame_budget,
+                device=device,
+                resolution=resolution if height is None else (resolution, height),
+                batch_size=batch_size,
+                epochs=epochs,
+                lr=lr,
+                replicates=replicates,
+            )
+        )
+
+
 if __name__ == "__main__":
     app()

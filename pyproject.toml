@@ -36,6 +36,7 @@ repair = [
 ]
 annotate = [
     "torch>=2.4",
+    "torchvision>=0.19",
     "transformers>=4.46",
     "open-clip-torch>=2.26",
     "accelerate>=0.34",

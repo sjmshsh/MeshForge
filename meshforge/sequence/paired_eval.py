@@ -143,9 +143,14 @@ class MockDetector:
 
 def evaluate_track(side, detector, batch_size=8):
     """Onset is the first hit of a confirmed run. All misses are right-censored."""
-    frames, start = side["frames"], float(side["t_vis"])
-    if not frames or not math.isfinite(start) or batch_size < 1:
-        raise ValueError("expected a nonempty track, finite onset and positive batch size")
+    frames = side["frames"]
+    start = None if side["t_vis"] is None else float(side["t_vis"])
+    if not frames or (start is not None and not math.isfinite(start)) or batch_size < 1:
+        raise ValueError(
+            "expected a nonempty track, finite or absent onset and positive batch size"
+        )
+    hits = []
+    visible_frames = 0
     first = detected = None
     previous, fp = -math.inf, 0
     for index in range(0, len(frames), batch_size):
@@ -157,12 +162,17 @@ def evaluate_track(side, detector, batch_size=8):
                 raise ValueError("timestamps must increase strictly within one camera")
             previous = t
             hit, unmatched = match_frame(frame, preds, side["target_id"])
+            if hit:
+                hits.append(t)
+            visible_frames += int(
+                any(obj[0] == side["target_id"] for obj in _objects(frame, side["target_id"]))
+            )
             fp += unmatched
-            if detected is None and t >= start:
+            if start is not None and detected is None and t >= start:
                 if hit and first is not None:
                     detected = first
                 first = t if hit else None
-    if previous < start:
+    if start is not None and previous < start:
         raise ValueError("visibility onset after end of track")
     lag = None if detected is None else detected - start
     return {
@@ -170,8 +180,11 @@ def evaluate_track(side, detector, batch_size=8):
         "t_det": detected,
         "lag": lag,
         "censored": lag is None,
-        "recall_05s": detected is not None and detected <= start + 0.5,
-        "short_followup": previous < start + 0.5,
+        "status": side.get("status"),
+        "hit_times_s": hits,
+        "visible_frames": visible_frames,
+        "recall_05s": None if start is None else detected is not None and detected <= start + 0.5,
+        "short_followup": None if start is None else previous < start + 0.5,
         "fp": fp,
         "frames": len(frames),
         "fp_per_frame": fp / len(frames),
@@ -183,17 +196,18 @@ def evaluate_pair(pair, detector, batch_size=8):
     if not isinstance(hard, bool):
         raise TypeError("hard_occlusion must be boolean")
     a, b = (evaluate_track(pair[key], detector, batch_size) for key in ("A", "B"))
+    eligible = a["t_vis"] is not None and b["t_vis"] is not None
     return {
         "pair_id": pair["pair_id"],
         "parent_clip_id": pair["parent_clip_id"],
         "hard_occlusion": hard,
         "A": a,
         "B": b,
-        "delta_t_vis": b["t_vis"] - a["t_vis"],
+        "delta_t_vis": b["t_vis"] - a["t_vis"] if eligible else None,
         "delta_lag": None if a["censored"] or b["censored"] else b["lag"] - a["lag"],
-        "delta_recall_05s": int(b["recall_05s"]) - int(a["recall_05s"]),
+        "delta_recall_05s": int(b["recall_05s"]) - int(a["recall_05s"]) if eligible else None,
         "delta_fp_per_frame": b["fp_per_frame"] - a["fp_per_frame"],
-        "delta_censoring": int(b["censored"]) - int(a["censored"]),
+        "delta_censoring": int(b["censored"]) - int(a["censored"]) if eligible else None,
     }
 
 
@@ -280,7 +294,10 @@ def paired_summary(units, replicates=1000, seed=0):
     for i, name in enumerate(("left", "right")):
         result[name]["censored"] = int(totals[0, i, 7])
     lhs, rhs = (_rates(totals[:, i]) for i in range(2))
+    result["ci95"] = {"left": {}, "right": {}}
     for key in lhs:
+        for side, rates in (("left", lhs), ("right", rhs)):
+            result["ci95"][side][key] = _interval(rates[key])["ci95"]
         for name, value in (("left", lhs[key][0]), ("right", rhs[key][0])):
             result[name][key] = float(value) if np.isfinite(value) else None
         result["delta"][key] = _interval(rhs[key] - lhs[key])
@@ -300,12 +317,21 @@ def _strata(rows, replicates, seed, summarize=paired_summary):
 
 
 def evaluate_pairs(pairs, detector, *, batch_size=8, replicates=1000, seed=0):
-    """Summaries use left=A and right=B. All deltas are right minus left."""
+    """Run every image. Onset summaries require emergence on both sides.
+
+    Keep the remaining tracks, including their detections, as an explicit
+    separate stratum. No observation at time zero is imputed for these cases.
+    """
     results = [evaluate_pair(pair, detector, batch_size) for pair in pairs]
     if not results or len({r["pair_id"] for r in results}) != len(results):
         raise ValueError("expected nonempty pairs with unique pair IDs")
-    units = [(r["hard_occlusion"], r["parent_clip_id"], r["A"], r["B"]) for r in results]
-    return {"pairs": results, **_strata(units, replicates, seed)}
+    eligible = [r for r in results if r["delta_t_vis"] is not None]
+    units = [(r["hard_occlusion"], r["parent_clip_id"], r["A"], r["B"]) for r in eligible]
+    return {
+        "pairs": eligible,
+        "without_paired_onset": [r for r in results if r["delta_t_vis"] is None],
+        **_strata(units, replicates, seed),
+    }
 
 
 def _counterfactual_contrast(units, replicates, seed):
@@ -485,7 +511,7 @@ def build_arm_plan(rows, frame_budget, seed):
 
 
 class FCOSDetector:
-    """Offline torchvision FCOS COCO_V1. Only the head is trainable."""
+    """Offline COCO_V1, trainable head only. Resolution is a side or (width, height)."""
 
     def __init__(self, checkpoint, device="cuda", resolution=512):
         import torch
@@ -501,12 +527,15 @@ class FCOSDetector:
             weights = torch.load(stream, map_location="cpu", weights_only=True)
         self.device = torch.device(device)
         self.resolution = resolution
+        width, height = (resolution, resolution) if isinstance(resolution, int) else resolution
+        if min(width, height) < 1:
+            raise ValueError("Positive detector dimensions required")
         self.model = fcos_resnet50_fpn(
             weights=None,
             weights_backbone=None,
-            min_size=resolution,
-            max_size=resolution,
-            fixed_size=(resolution, resolution),
+            min_size=min(width, height),
+            max_size=max(width, height),
+            fixed_size=(width, height),
         )
         self.model.load_state_dict(weights)
         self.model.backbone.requires_grad_(False)
