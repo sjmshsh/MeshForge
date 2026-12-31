@@ -989,8 +989,38 @@ def _export_log(folder, shard, shards):
     return folder / f"exports-{shard:04d}-of-{shards:04d}.jsonl"
 
 
+def _export_prefix(log, rows, arm, seed, noises):
+    """Only resume a matching prefix. A recorded failure is a completed trial."""
+    if not log.exists():
+        return []
+    expected = [(r, noise) for r in rows for noise in noises]
+    records = _jsonl(log)
+    if len(records) > len(expected):
+        raise ValueError("export log exceeds the requested schedule")
+    for e, (row, noise) in zip(records, expected):
+        key = e["asset_id"], e["arm"], e["seed"], e["noise"]
+        if key != (row["asset_id"], arm, seed, noise):
+            raise ValueError("incompatible export prefix")
+        if "failure" not in e:
+            path = log.parent / f"{row['sha256']}-{noise}.ply"
+            if Path(e["path"]) != path or _digest(path) != e["sha256"]:
+                raise ValueError("export prefix failed integrity check")
+    return records
+
+
 def generate(
-    run, weights, rows, arm, *, seed=17, noises=(0,), split="GSO", verify=True, shard=0, shards=1
+    run,
+    weights,
+    rows,
+    arm,
+    *,
+    seed=17,
+    noises=(0,),
+    split="GSO",
+    verify=True,
+    shard=0,
+    shards=1,
+    resume=False,
 ):
     """One record per requested output, fixed noise. Keep the native decoder topology."""
     import torch
@@ -1000,20 +1030,26 @@ def generate(
     if len(rows) < shards or not noises or len(set(noises)) != len(noises):
         raise ValueError("need at least one scan per shard and distinct noise IDs")
     rows = rows[shard::shards]
+    results = _export_prefix(log, rows, arm, seed, noises) if resume else []
+    completed = {(e["asset_id"], e["noise"]) for e in results}
+    if len(completed) == len(rows) * len(noises):
+        return results
     start = time.perf_counter()
     torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats()
     pipe, adapters = _pilot_model(weights, run, arm, seed)
     folder.mkdir(parents=True, exist_ok=True)
-    results = []
-    verified = False
-    with torch.no_grad(), log.open("w") as stream:
+    verified = any("replay_identical" in e for e in results)
+    with torch.no_grad(), log.open("a" if resume else "w") as stream:
         for row in rows:
             cond = torch.from_numpy(np.load(_condition_path(run, row))).cuda()
             for noise in noises:
+                if (row["asset_id"], noise) in completed:
+                    continue
                 path = folder / f"{row['sha256']}-{noise}.ply"
                 item = {"asset_id": row["asset_id"], "noise": noise, "arm": arm, "seed": seed}
                 torch.cuda.synchronize()
+                torch.cuda.reset_peak_memory_stats()
                 t = time.perf_counter()
                 try:
                     mesh, tokens = _generate(pipe, cond, noise)
@@ -1050,11 +1086,15 @@ def generate(
                     peak_gib=torch.cuda.max_memory_allocated() / 2**30,
                     reserved_gib=torch.cuda.max_memory_reserved() / 2**30,
                 )
-                if item["reserved_gib"] >= 65:
-                    raise RuntimeError("export memory limit reached")
                 results.append(item)
                 print(json.dumps(item), file=stream, flush=True)
                 print(arm, len(results), item.get("failure", "ok"), item["seconds"], flush=True)
+                # Record the outcome before applying the memory guard. A peak
+                # reservation can include reclaimable blocks after decoder OOM.
+                if item["reserved_gib"] >= 65:
+                    torch.cuda.empty_cache()
+                    if torch.cuda.memory_reserved() >= 65 * 2**30:
+                        raise RuntimeError("export memory limit reached after cache release")
     print("wall seconds", time.perf_counter() - start, flush=True)
     return results
 
@@ -1680,6 +1720,7 @@ def main(argv=None, *, prog=None):
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--shard", type=int, default=0, help="zero-based generation rank")
     parser.add_argument("--shards", type=int, default=1, help="number of generation ranks")
+    parser.add_argument("--resume", action="store_true", help="verify and resume an export log")
     parser.add_argument("--limit", type=int, default=128, help="use 16 for pilot")
     parser.add_argument(
         "--regions", action="store_true", help="report rear and thin GT recall using Embree"
@@ -1687,6 +1728,8 @@ def main(argv=None, *, prog=None):
     args = parser.parse_args(argv)
     run = args.run.resolve()
     phase = args.phase
+    if args.resume and phase != "generate":
+        parser.error("--resume applies to generate only")
     if phase not in ("generate", "merge") and (args.shard or args.shards != 1):
         parser.error("sharding applies to generate and merge only")
     if phase == "merge" and args.shard:
@@ -1777,6 +1820,7 @@ def main(argv=None, *, prog=None):
                     noises=args.noises,
                     shard=args.shard,
                     shards=args.shards,
+                    resume=args.resume,
                 )
             elif phase == "merge":
                 print(

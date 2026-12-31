@@ -217,3 +217,27 @@ def test_geometry_rejects_crossed_masks_and_unpaired_schedules(sealed):
     sealed.write_text("\n".join(lines) + "\n")
     with pytest.raises(ValueError, match="GT mask"):
         read_items(sealed)
+
+
+def test_resume_verifies_export_prefix_and_keeps_failed_trials(tmp_path):
+    rows = [{"asset_id": "x", "sha256": "input"}]
+    log = tmp_path / "exports.jsonl"
+    assert not bench._export_prefix(log, rows, "Base", 17, [0, 1])
+    path = tmp_path / "input-0.ply"
+    path.write_bytes(b"mesh")
+    key = {"asset_id": "x", "arm": "Base", "seed": 17}
+    records = [
+        {**key, "noise": 0, "path": str(path), "sha256": bench._digest(path)},
+        {**key, "noise": 1, "failure": "OutOfMemoryError"},
+    ]
+    bench._write(log, records)
+    assert bench._export_prefix(log, rows, "Base", 17, [0, 1]) == records
+    with pytest.raises(ValueError, match="prefix"):
+        bench._export_prefix(log, rows, "S", 17, [0, 1])
+    with pytest.raises(ValueError, match="prefix"):
+        bench._export_prefix(log, rows, "Base", 17, [1, 0])
+    with pytest.raises(ValueError, match="exceeds"):
+        bench._export_prefix(log, rows, "Base", 17, [0])
+    path.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="integrity"):
+        bench._export_prefix(log, rows, "Base", 17, [0, 1])
