@@ -1,63 +1,49 @@
 #!/usr/bin/env python3
-"""Pre-commit / CI sanitization gate: blocks any internal IPs, proxy domains, or private paths."""
+"""Pre-commit and release gate, usable directly from a source checkout."""
 
 from __future__ import annotations
 
+import argparse
 import re
-import subprocess
 import sys
 from pathlib import Path
 
-FORBIDDEN_PATTERNS = [
-    (r"\b172\.(1[6-9]|2[0-9]|3[01])\.\d{1,3}\.\d{1,3}\b", "Private RFC1918 172.16-31.x.x IP"),
-    (r"\b10\.\d{1,3}\.\d{1,3}\.\d{1,3}\b", "Private RFC1918 10.x.x.x IP"),
-    (r"nioint\.com|nevint\.com|nio\.feishu\.cn", "Internal corporate domain"),
-    (r"/cfsprod/|/data-algorithm|/perception-hl|/device-engineering", "Internal cluster mount path"),
-    (r"xinyang\.li3", "Personal internal username"),
-    (r"tke-hl-pro5000|tke-pro5000|ad-hl-proxy|nts-proxy", "Internal proxy hostname"),
-]
-
-SKIP_FILES = {"scripts/sanitize_check.py"}
-TEXT_EXTS = {
-    ".py", ".md", ".yaml", ".yml", ".toml", ".json", ".sh", ".txt", ".cfg", ".ini", ".env",
-}
+ROOT = Path(__file__).resolve().parent.parent
+# Keep the standalone gate independent of the training stack and package imports.
+sys.path.insert(0, str(ROOT / "meshforge" / "sequence"))
+from sanitizer_v11 import Audit, load_denylist
 
 
-def iter_files(root: Path) -> list[Path]:
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--root", type=Path, default=ROOT, help="repository, export directory or file"
+    )
+    parser.add_argument("--deep", action="store_true", help="also audit the index and Git history")
+    parser.add_argument(
+        "--since", help="limit Git commit inspection to commits after this revision"
+    )
+    parser.add_argument(
+        "--extra-denylist",
+        type=Path,
+        action="append",
+        default=[],
+        help="external file of literal or re: rules, one per line",
+    )
+    args = parser.parse_args(argv)
+    if args.since and not args.deep:
+        parser.error("--since requires --deep")
     try:
-        out = subprocess.check_output(["git", "ls-files"], cwd=root, text=True)
-        tracked = [root / line for line in out.splitlines() if line.strip()]
-        untracked = subprocess.check_output(
-            ["git", "ls-files", "--others", "--exclude-standard"], cwd=root, text=True
-        )
-        all_files = tracked + [root / line for line in untracked.splitlines() if line.strip()]
-        return [p for p in all_files if p.is_file()]
-    except (subprocess.SubprocessError, OSError):
-        return [p for p in root.rglob("*") if p.is_file() and ".git" not in p.parts]
-
-
-def main() -> int:
-    root = Path(__file__).resolve().parent.parent
-    violations: list[str] = []
-    for path in iter_files(root):
-        rel = path.relative_to(root).as_posix()
-        if rel in SKIP_FILES:
-            continue
-        if path.suffix.lower() not in TEXT_EXTS and path.name not in {"Makefile", "Dockerfile"}:
-            continue
-        try:
-            content = path.read_text(encoding="utf-8", errors="ignore")
-        except OSError:
-            continue
-        for lineno, line in enumerate(content.splitlines(), start=1):
-            for pat, reason in FORBIDDEN_PATTERNS:
-                if re.search(pat, line, flags=re.IGNORECASE):
-                    violations.append(f"{rel}:{lineno}: [{reason}] -> {line.strip()[:120]}")
-
+        audit = Audit(rule for path in args.extra_denylist for rule in load_denylist(path))
+    except (OSError, UnicodeError, re.error):
+        parser.error("cannot load extra denylist")
+    violations = audit.scan(args.root, deep=args.deep, since=args.since)
+    if args.deep:
+        print(f"Inspected {audit.files} files and {audit.commits} commits.")
     if violations:
-        print("SANITIZE CHECK FAILED — forbidden internal strings detected:", file=sys.stderr)
-        for v in violations:
-            print("  " + v, file=sys.stderr)
+        print("SANITIZE CHECK FAILED — forbidden or unverified content:", file=sys.stderr)
+        for violation in violations:
+            print("  " + violation, file=sys.stderr)
         return 1
     print("SANITIZE CHECK PASSED (0 leaks).")
     return 0
