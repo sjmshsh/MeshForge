@@ -1,5 +1,22 @@
 # Changelog
 
+## [v1.2.0](https://github.com/sjmshsh/MeshForge/releases/tag/v1.2.0)
+
+### Added
+
+- `meshforge eval-calibrate` evaluates 3D quality checks against controlled defects, presentation changes, human preferences and clean distribution controls.
+- `meshforge eval-round2` verifies the study lock and recomputes the 72 retrieval and depth probes across three disjoint galleries.
+- `meshforge eval-gen3d-lora` prepares matched training sets, trains two-stage TRELLIS.2 geometry adapters and scores held-out surfaces. It supports sharded generation, checked resume and explicit export failures.
+- `meshforge eval-replay` recomputes paired comparisons offline. The [technical report](docs/TECHNICAL_REPORT_V1_2.md) includes the protocols, per-seed intervals, [aggregate tables](docs/benchmarks/v1_2/) and [three reproducible figures](scripts/generate_v12_figures.py). Raw predictions and the study lock remain private.
+
+### Data decisions
+
+- Keep task-specific topology and camera checks. In 4,000 judge records, clay presentation alone caused 53 new PickScore rejections among 53 prior passes. Geometry choices flipped on 39% of Qwen2.5-VL and 50% of InternVL3 swaps.
+- Retain 180 real assets and add 40 screened random synthetics for retrieval. At 10% weight and 360 steps, overall R@1 rose 5.00 pp. At 18.18% and 440 steps, hard R@1 rose 6.40 pp against the equal-step real control.
+- Across 128 held-out scans, repaired-target LoRA gained 3.653 pp in native F@2% over the frozen model. The full recipe gained 1.087 pp over random originals (95% CI [−0.440, +2.683]), missing the pre-registered +2.0 pp adoption bar. Recovering 13 failed exports in a separate analysis gave +0.729 pp over all 2,560 surfaces.
+
+The package and runtime version are 1.2.0. The existing 3D and 4D schemas and production gates are unchanged.
+
 ## [v1.1.0](https://github.com/sjmshsh/MeshForge/releases/tag/v1.1.0)
 
 ### Added

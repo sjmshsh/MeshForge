@@ -4,15 +4,47 @@
 
 **三维训练数据的构建与评测，从源网格到独立测试集 · 四维行车场景回放**
 
-[![版本 v1.1.0](https://img.shields.io/badge/release-v1.1.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.1.0)
+[![版本 v1.2.0](https://img.shields.io/badge/release-v1.2.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.2.0)
 [![CI](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)](pyproject.toml)
 [![Blender 4.5 LTS](https://img.shields.io/badge/Blender-4.5_LTS-c65d24)](docs/production_v1.md)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-525a9e)](LICENSE)
 
-[English](README.md) · **简体中文** · [快速上手](#快速上手) · [4D 报告](docs/TECHNICAL_REPORT_V1_1.md) · [三维报告](docs/TECHNICAL_REPORT_V1.md) · [架构](docs/ARCHITECTURE.md) · [更新日志](CHANGELOG.md)
+[English](README.md) · **简体中文** · [快速上手](#快速上手) · [数据配方报告](docs/TECHNICAL_REPORT_V1_2.md) · [4D 报告](docs/TECHNICAL_REPORT_V1_1.md) · [三维报告](docs/TECHNICAL_REPORT_V1.md) · [架构](docs/ARCHITECTURE.md) · [更新日志](CHANGELOG.md)
 
 </div>
+
+## v1.2.0 — 数据质量与数据配方实战指南
+
+**基于 4,000 条评测记录、72 组配方探针实验和 2,560 个 TRELLIS.2-4B 网格验证。** 保留原始网格，按下游任务设置准入条件，并在相同训练预算下比较配方。
+
+| 决策 | 建议做法 | 实验依据 |
+| --- | --- | --- |
+| **哪些资产可以入库？** | 闭合实体要求开放边、非流形边和退化面数量均为零，另查自相交。若有可靠对应点，256 像素分辨率下的平均重投影误差应 ≤1 像素。美学和视觉语言模型的评分只用于辅助复核。 | 开放边检查检出 **80/80** 个严重破洞样本。仅改为白模渲染，原本通过的 **53/53** 个样本就被 PickScore 的 0.30 阈值拒绝。交换展示顺序后，Qwen2.5-VL 和 InternVL3 的几何偏好分别有 **39%** 和 **50%** 发生翻转。 |
+| **合成数据怎么混、权重多大？** | 文本检索三维资产时，保留 **180 个真实资产**，从筛选合格的合成池中随机增加 **40 个**。训练 360 步时，合成样本占抽样次数的 **10%**。训练 440 步时，均匀抽取全部 220 个资产，合成占比 **18.18%**。 | 相对相同步数的纯真实组，360 步时整体首位召回率（R@1）提高 **5.00 个百分点**。440 步时困难查询提高 **6.40 个百分点**（95% 置信区间 [+1.30, +11.33]）。 |
+| **是否默认修复全部训练网格？** | **原件和修复版同时保留。** 分别比较随机原件（R）、筛选后原件（S）和相同 ID 的最终修复版（G）。暂不默认全量修复。 | 原生网格 F@2% 均值呈 **G > S > R > Base**。**G − Base 为 +3.653 个百分点**，完整配方 **G − R 为 +1.087 个百分点**（95% 置信区间 [−0.440, +2.683]），区间跨零，均值未达预注册的 **+2.0 个百分点** 门槛。 |
+
+[技术报告与分种子结果](docs/TECHNICAL_REPORT_V1_2.md) · [汇总数据](docs/benchmarks/v1_2/) · [离线复算](docs/TECHNICAL_REPORT_V1_2.md#offline-replay) · [绘图脚本](scripts/generate_v12_figures.py)
+
+### 1. 按缺陷选择质量门槛
+
+在 80 组自相交试验中，水密性标志始终不变。对预期无损的纹理处理，若相对干净参考图的前景 RGB 或双光照平均绝对误差超过 1/255，就应复核。在 DB-3DME 人工偏好评测中，三种评审模型均未同时达到准确率、顺序稳定性和覆盖率要求。分布指标只用于比较样本群体。
+
+![缺陷检出矩阵、仅改变风格导致的误拒、人工偏好对照与独立空白组](docs/assets/v1_2/judge_calibration_v12.png)
+
+### 2. 保留真实样本，按相同步数比较配方
+
+每批 16 个样本，训练 360 步时，每个预测头的 **5,760 次抽样中分配 576 次给合成样本**。若随机替换 40 个真实资产，整体 R@1 变化为 **0.00 个百分点**，困难查询为 **−1.24 个百分点**。在 10% 权重下，定向采样相对随机采样的困难查询收益为 **+0.71 个百分点**（95% 置信区间 [−2.96, +4.30]），三个互不重叠的候选库方向不一致。冻结特征探针给出了检索任务的起始配方，尚无法推断全局最优比例或生成模型的训练收益。
+
+![替换、低权重追加和等步数追加的配对召回率差异，以及各候选库困难查询的表现](docs/assets/v1_2/round2_data_recipe_v12.png)
+
+### 3. 分开衡量模型适配、数据筛选和同 ID 修复的贡献
+
+在 16 张 GPU 上，九个几何 LoRA 模型和共享的冻结基座分别使用两组推理噪声，评测对象为先导实验未用过的 **128 个 Google Scanned Objects（GSO）扫描件**。筛选（S − R）和同 ID 修复（G − S）的均值增益分别为 **+0.346** 和 **+0.741 个百分点**，两者的配对置信区间均跨零。主分析将 13 次导出失败计为零分。另行采用分块解码补齐 2,560 个网格后，**G − R 为 +0.729 个百分点**，采纳结论不变。
+
+![GSO 扫描件与 Base、R、S、G 原生网格对比，以及配对几何指标、采纳门槛和显存敏感性分析](docs/assets/v1_2/trellis2_lora_attribution_v12.png)
+
+*参考扫描件来自 Google LLC 的 [Google Scanned Objects](https://huggingface.co/datasets/hugging-3d/google-scanned-objects)，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。MeshForge 对表面做归一化和白模渲染。示例图展示一次噪声采样，统计结果汇总全部扫描件、种子和推理噪声。*
 
 ## v1.1.0 — 4D 自动驾驶反事实遮挡扩展
 
@@ -54,7 +86,7 @@ MeshForge 将多来源三维资产整理为可追溯的训练集。它检测网�
 在 POSIX 环境中使用 Python 3.10 或更高版本。第一步无需下载模型权重或安装 Blender，即可生成本地 GLB，检查执行计划，并对照源文件验证 Parquet 快照。
 
 ```sh
-git clone --branch v1.1.0 https://github.com/sjmshsh/MeshForge.git
+git clone --branch v1.2.0 https://github.com/sjmshsh/MeshForge.git
 cd MeshForge
 python3 -m venv .venv
 . .venv/bin/activate
@@ -242,6 +274,7 @@ python -m meshforge.data.hf_export outputs/demo/run/report.jsonl outputs/demo/hf
 python -m pip install -e '.[dev,data]'
 python scripts/generate_v1_figures.py --output-dir outputs/v1-figures
 python scripts/generate_v11_figures.py --output-dir outputs/v11-figures
+python scripts/generate_v12_figures.py --output-dir outputs/v12-figures
 ruff check .
 python -m pytest -q
 python scripts/sanitize_check.py
@@ -252,6 +285,8 @@ python scripts/sanitize_check.py
 ## 许可与引用
 
 代码采用 [Apache-2.0](LICENSE)。资产和模型各自适用其许可条款。参见[模型来源、作者与修改说明](docs/benchmarks/v1/README.md#figure-credits)。
+
+使用数据质量、配方或生成模型评测结果时，请引用 [v1.2.0](https://github.com/sjmshsh/MeshForge/releases/tag/v1.2.0) 和[技术报告](docs/TECHNICAL_REPORT_V1_2.md)。
 
 4D 扩展请引用 [v1.1.0](https://github.com/sjmshsh/MeshForge/releases/tag/v1.1.0) 和上述 NVIDIA CDD 数据版本。三维实验沿用以下引用。
 

@@ -4,15 +4,47 @@
 
 **3D training data from source mesh to held-out evaluation · 4D driving replay**
 
-[![Release v1.1.0](https://img.shields.io/badge/release-v1.1.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.1.0)
+[![Release v1.2.0](https://img.shields.io/badge/release-v1.2.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.2.0)
 [![CI](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)](pyproject.toml)
 [![Blender 4.5 LTS](https://img.shields.io/badge/Blender-4.5_LTS-c65d24)](docs/production_v1.md)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-525a9e)](LICENSE)
 
-**English** · [简体中文](README_CN.md) · [Quickstart](#quickstart) · [4D report](docs/TECHNICAL_REPORT_V1_1.md) · [3D report](docs/TECHNICAL_REPORT_V1.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
+**English** · [简体中文](README_CN.md) · [Quickstart](#quickstart) · [Playbook report](docs/TECHNICAL_REPORT_V1_2.md) · [4D report](docs/TECHNICAL_REPORT_V1_1.md) · [3D report](docs/TECHNICAL_REPORT_V1.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
 
 </div>
+
+## v1.2.0 — Data Quality & Data Recipe Playbook
+
+**Verified on 4,000 judge trials, 72 recipe probes and 2,560 TRELLIS.2-4B meshes.** Keep the original mesh, match each quality gate to the task, and test the training recipe against a control with the same budget.
+
+| Decision | Actionable rule | Evidence |
+| --- | --- | --- |
+| **Which assets pass?** | For closed solids, require zero open or non-manifold edges and zero degenerate faces. Check intersections separately. With verified correspondences, require ≤1 px mean reprojection error at 256 px. Use appearance and vision-language scores for review. | Open edges caught **80/80** severe holes. PickScore <0.30 rejected **53/53** prior passes in clay. Swapping the display order flipped **39%** of Qwen2.5-VL and **50%** of InternVL3 geometry choices. |
+| **How much synthetic data?** | For text-to-3D retrieval, retain **180 real assets** and add **40 random screened synthetics**. Give them **10%** of draws at 360 steps, or sample all 220 uniformly at 440 steps (**18.18%** synthetic). | Against equal-step real-only controls, overall recall at rank 1 rose **+5.00 pp** at 360 steps. Hard-query recall rose **+6.40 pp** at 440 steps (95% CI [+1.30, +11.33]). |
+| **Should every training mesh be repaired?** | **Keep originals and repaired versions.** Compare random originals (R), curated originals (S) and same-ID finals (G). Leave universal repair experimental. | Native F@2% ranked **G > S > R > Base** by mean. **G − Base was +3.653 pp**. The full recipe **G − R was +1.087 pp** (95% CI [−0.440, +2.683]), below the pre-registered **+2.0 pp** bar with an interval crossing zero. |
+
+[Technical report and seed tables](docs/TECHNICAL_REPORT_V1_2.md) · [Aggregate results](docs/benchmarks/v1_2/) · [Offline replay](docs/TECHNICAL_REPORT_V1_2.md#offline-replay) · [Figure script](scripts/generate_v12_figures.py)
+
+### 1. Keep checks that measure the defect
+
+Watertightness stayed unchanged on all 80 intersection tests. For nominally lossless texture processing, review masked RGB or two-light errors above 1/255 against a clean reference. None of the three judges cleared the human agreement, order stability and coverage requirements together on DB-3DME. Keep distribution metrics for comparing cohorts.
+
+![Held-out defect alerts, style-only rejections, human-anchored order flips and clean versus contaminated cohorts](docs/assets/v1_2/judge_calibration_v12.png)
+
+### 2. Preserve real coverage and control the step count
+
+At batch size 16, allocate **576 of 5,760 draws** per head to synthetics at 360 steps. Randomly replacing 40 real assets instead gave **0.00 pp** overall and **−1.24 pp** on hard queries. At 10% weight, targeted minus random sampling gave **+0.71 pp** on hard queries (95% CI [−2.96, +4.30]). The three disjoint galleries disagreed. These frozen-feature probes establish a starting recipe for retrieval, with no claim of a universal optimum or transfer to generator training.
+
+![Paired recall differences for replacement and additive mixtures, with hard-query results by gallery](docs/assets/v1_2/round2_data_recipe_v12.png)
+
+### 3. Separate adaptation, filtering and same-ID repair
+
+On 16 GPUs, nine geometry LoRA models and a shared frozen Base used two noises on **128 Google Scanned Objects (GSO) scans** held out from the pilot. Filtering (S − R) added **+0.346 pp** and changing the geometry on the same IDs (G − S) added **+0.741 pp**. Both paired intervals include zero. The primary score counts 13 failed exports as zero. Recovering them separately yielded all 2,560 meshes and **G − R of +0.729 pp**. The adoption decision held.
+
+![Native GSO, Base, R, S and G mesh comparisons with paired fidelity changes, adoption threshold and memory sensitivity](docs/assets/v1_2/trellis2_lora_attribution_v12.png)
+
+*Reference scans from [Google Scanned Objects](https://huggingface.co/datasets/hugging-3d/google-scanned-objects), Google LLC, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). MeshForge normalized and rendered the surfaces in clay. The images show one noise draw. The estimates pool all scans, seeds and noises.*
 
 ## v1.1.0 — 4D Autonomous-Driving Counterfactual Occlusion Extension
 
@@ -54,7 +86,7 @@ MeshForge turns heterogeneous 3D collections into traceable training sets. It ch
 Use a POSIX host with Python 3.10 or newer. The first example needs neither model weights nor Blender. It creates a local GLB, checks the execution plan and verifies a Parquet snapshot against the source bytes.
 
 ```sh
-git clone --branch v1.1.0 https://github.com/sjmshsh/MeshForge.git
+git clone --branch v1.2.0 https://github.com/sjmshsh/MeshForge.git
 cd MeshForge
 python3 -m venv .venv
 . .venv/bin/activate
@@ -242,6 +274,7 @@ The exporter writes `data/train-*.parquet` with embedded views, `README.md` and 
 python -m pip install -e '.[dev,data]'
 python scripts/generate_v1_figures.py --output-dir outputs/v1-figures
 python scripts/generate_v11_figures.py --output-dir outputs/v11-figures
+python scripts/generate_v12_figures.py --output-dir outputs/v12-figures
 ruff check .
 python -m pytest -q
 python scripts/sanitize_check.py
@@ -252,6 +285,8 @@ The [portable inputs](docs/benchmarks/v1/README.md) include all three seeds, sum
 ## License and citation
 
 [Apache-2.0](LICENSE) covers the code. Asset and model terms apply separately. See [source models, creators and modifications](docs/benchmarks/v1/README.md#figure-credits).
+
+For the data playbook and generation study, cite [v1.2.0](https://github.com/sjmshsh/MeshForge/releases/tag/v1.2.0) and its [technical report](docs/TECHNICAL_REPORT_V1_2.md).
 
 For the 4D extension, cite [v1.1.0](https://github.com/sjmshsh/MeshForge/releases/tag/v1.1.0) and the pinned NVIDIA CDD dataset above. The original 3D study uses the citation below.
 
