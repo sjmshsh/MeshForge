@@ -18,6 +18,9 @@ Run generate --weights DIR, score, and optionally auxiliary, separately per
 arm including Base, then aggregate. Apply --limit 16 to both generate and score
 for the pilot. To replicate the full design set --steps 1000 on train and
 --seeds 17 42 73 on train, generate, score, auxiliary and aggregate.
+For parallel generation, give each process a distinct zero-based --shard
+and the same --shards. Run merge --shards N before score and auxiliary.
+Use score --regions, then seal --items FILE to export an offline study.
 """
 
 from __future__ import annotations
@@ -978,19 +981,33 @@ def _generate(pipe, condition, noise):
     ), len(coords)
 
 
-def generate(run, weights, rows, arm, *, seed=17, noises=(0,), split="GSO", verify=True):
+def _export_log(folder, shard, shards):
+    if not 0 <= shard < shards:
+        raise ValueError("expected a zero-based shard index below the number of shards")
+    if shards == 1:
+        return folder / "exports.jsonl"
+    return folder / f"exports-{shard:04d}-of-{shards:04d}.jsonl"
+
+
+def generate(
+    run, weights, rows, arm, *, seed=17, noises=(0,), split="GSO", verify=True, shard=0, shards=1
+):
     """One record per requested output, fixed noise. Keep the native decoder topology."""
     import torch
 
+    folder = run / "outputs" / split / f"{arm}-{seed}"
+    log = _export_log(folder, shard, shards)
+    if len(rows) < shards or not noises or len(set(noises)) != len(noises):
+        raise ValueError("need at least one scan per shard and distinct noise IDs")
+    rows = rows[shard::shards]
     start = time.perf_counter()
     torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats()
     pipe, adapters = _pilot_model(weights, run, arm, seed)
-    folder = run / "outputs" / split / f"{arm}-{seed}"
     folder.mkdir(parents=True, exist_ok=True)
     results = []
     verified = False
-    with torch.no_grad(), (folder / "exports.jsonl").open("w") as stream:
+    with torch.no_grad(), log.open("w") as stream:
         for row in rows:
             cond = torch.from_numpy(np.load(_condition_path(run, row))).cuda()
             for noise in noises:
@@ -1049,6 +1066,24 @@ def _samples(mesh, count, seed):
     return xyz, mesh.face_normals[indices]
 
 
+def _detail_mask(q, normals, diagonal):
+    """Detect local normal variation on the sampled reference surface.
+
+    At least four of the nearest 16 other samples within 2% of the diagonal
+    must differ in unsigned normal direction by at least 30 degrees. This
+    includes sharp edges and nearby sheets, and can also pick up scan noise.
+    """
+    distances, indices = cKDTree(q).query(
+        q, k=min(17, len(q)), distance_upper_bound=0.02 * diagonal
+    )
+    if len(q) < 5:
+        return np.zeros(len(q), dtype=bool)
+    neighbors = normals[np.minimum(indices[:, 1:], len(q) - 1)]
+    dots = np.einsum("nij,nj->ni", neighbors, normals)
+    different = np.isfinite(distances[:, 1:]) & (np.abs(dots) <= np.cos(np.pi / 6))
+    return different.sum(axis=1) >= 4
+
+
 def _region_recall(gt, q, normals, distances):
     """Exploratory GT-only masks for the fixed elevation-18, azimuth-zero view.
 
@@ -1069,8 +1104,14 @@ def _region_recall(gt, q, normals, distances):
         thin[ids] = (np.linalg.norm(xyz - q[ids], axis=1) <= 0.02 * diagonal) & (
             np.einsum("ij,ij->i", gt.face_normals[faces], normals[ids]) < -0.5
         )
+    masks = {
+        "back": back,
+        "front": ~back,
+        "thin": thin,
+        "detail": _detail_mask(q, normals, diagonal),
+    }
     result = {}
-    for key, mask in (("back", back), ("thin", thin)):
+    for key, mask in masks.items():
         result[key + "_fraction"] = float(mask.mean())
         result[key + "_recall2"] = float((distances[mask] <= 0.02).mean()) if mask.any() else None
     return result
@@ -1220,6 +1261,9 @@ def topology(mesh, *, components=None):
         "vertex_manifold": bool(vertex),
         "self_intersecting": None if intersections is None else intersections > 0,
         "intersecting_faces": intersections,
+        "self_intersection_ratio": None
+        if intersections is None
+        else intersections / len(mesh.faces),
         "components": int((areas > 0).sum()),
         "floaters": int(floating.sum()),
         "has_floaters": bool(floating.any()),
@@ -1269,6 +1313,39 @@ def _evaluate(job):
     return {**result, "success": True, "f2": native["f2"], "native": native, "post": post}
 
 
+def _validated_exports(refs, exports, arm, seed, noises):
+    expected = {(uid, n) for uid in refs for n in noises}
+    if (
+        not refs
+        or not noises
+        or len(set(noises)) != len(noises)
+        or len(exports) != len(expected)
+        or {(e["asset_id"], e["noise"]) for e in exports} != expected
+        or any(e["arm"] != arm or e["seed"] != seed for e in exports)
+    ):
+        raise ValueError("incomplete or duplicate export schedule")
+
+
+def merge_exports(run, arm, *, seed, noises, limit, shards):
+    """Check each shard against the frozen inventory before publishing a merged log."""
+    from meshforge.recipe import atomic_output
+
+    folder = run / "outputs" / "GSO" / f"{arm}-{seed}"
+    refs = [r["asset_id"] for r in _rows(run, "GSO")[:limit]]
+    if len(set(refs)) != limit or not 1 < shards <= limit:
+        raise ValueError("expected distinct scans and two or more nonempty shards")
+    lookup = {}
+    for shard in range(shards):
+        exports = _jsonl(_export_log(folder, shard, shards))
+        _validated_exports(refs[shard::shards], exports, arm, seed, noises)
+        lookup.update({(e["asset_id"], e["noise"]): e for e in exports})
+    with atomic_output(folder / "exports.jsonl") as stream:
+        for uid in refs:
+            for noise in noises:
+                print(json.dumps(lookup[uid, noise], allow_nan=False), file=stream)
+    return len(lookup)
+
+
 def evaluate(run, arm, *, seed=17, workers=1, noises=(0,), limit=128, regions=False):
     """Evaluate a complete schedule. A missing log entry is not a failed export."""
     from concurrent.futures import ProcessPoolExecutor
@@ -1276,15 +1353,9 @@ def evaluate(run, arm, *, seed=17, workers=1, noises=(0,), limit=128, regions=Fa
     folder = run / "outputs" / "GSO" / f"{arm}-{seed}"
     exports = _jsonl(folder / "exports.jsonl")
     refs = {r["asset_id"]: r for r in _rows(run, "GSO")[:limit]}
-    expected = {(uid, n) for uid in refs for n in noises}
-    if (
-        not refs
-        or len(refs) != limit
-        or len(exports) != len(expected)
-        or {(e["asset_id"], e["noise"]) for e in exports} != expected
-        or any(e["arm"] != arm or e["seed"] != seed for e in exports)
-    ):
-        raise ValueError("incomplete or duplicate export schedule")
+    if len(refs) != limit:
+        raise ValueError("incomplete or duplicate reference scans")
+    _validated_exports(refs, exports, arm, seed, noises)
     cfg = json.loads((run / "alignment.json").read_text())
     if set(cfg["dev_ids"]) & refs.keys():
         raise ValueError("overlapping dev/test sets")
@@ -1467,7 +1538,7 @@ def auxiliary_alignment(mesh, image, *, uni3d=None, ulip=None, caption=None, see
     return scores
 
 
-def score_auxiliary(run, arm, *, seed=17, uni3d=None, ulip=None):
+def score_auxiliary(run, arm, *, seed=17, uni3d=None, ulip=None, captions=None):
     """Keep auxiliary scores separate from the primary geometry computations."""
     folder = run / "outputs" / "GSO" / f"{arm}-{seed}"
     refs = {r["asset_id"]: r for r in _rows(run, "GSO")}
@@ -1484,14 +1555,14 @@ def score_auxiliary(run, arm, *, seed=17, uni3d=None, ulip=None):
             image,
             uni3d=uni3d,
             ulip=ulip,
-            caption=row.get("independent_caption"),
+            caption=(captions or {}).get(row["asset_id"], row.get("independent_caption")),
         )
         records.append({"asset_id": row["asset_id"], "noise": export["noise"], "auxiliary": scores})
     _write(folder / "auxiliary.jsonl", records)
     return records
 
 
-def aggregate(run, *, seeds=(17,), arms=("Base", "R", "S", "G")):
+def aggregate(run, *, seeds=(17,), arms=("Base", "R", "S", "G"), draws=10_000):
     """Rebuild arm summaries and paired contrasts without CUDA or model access."""
     if not seeds or len(set(seeds)) != len(seeds):
         raise ValueError("need distinct training seeds")
@@ -1528,7 +1599,9 @@ def aggregate(run, *, seeds=(17,), arms=("Base", "R", "S", "G")):
         ("R", "Base"),
     ):
         if left in grouped and right in grouped:
-            comparisons[left + "-" + right] = paired_bootstrap(grouped[left], grouped[right])
+            comparisons[left + "-" + right] = paired_bootstrap(
+                grouped[left], grouped[right], draws=draws
+            )
     return {"arms": metrics, "comparisons": comparisons}
 
 
@@ -1560,9 +1633,9 @@ def project_gpu_hours(stages, exports, *, updates=1000, seeds=3, scans=128, nois
     }
 
 
-def main(argv=None):
+def main(argv=None, *, prog=None):
     parser = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+        prog=prog, description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument(
         "phase",
@@ -1575,9 +1648,11 @@ def main(argv=None):
             "train",
             "align",
             "generate",
+            "merge",
             "score",
             "auxiliary",
             "aggregate",
+            "seal",
         ),
     )
     parser.add_argument("--run", type=Path, required=True, help="one frozen experiment directory")
@@ -1588,6 +1663,10 @@ def main(argv=None):
     parser.add_argument("--dino", type=Path, help="local DINOv3 ViT-L/16 directory")
     parser.add_argument("--uni3d", type=Path, help="local Uni3D-B checkpoint")
     parser.add_argument("--eva", type=Path, help="local EVA02-E-14-plus checkpoint")
+    parser.add_argument("--captions", type=Path, help="JSON mapping scan IDs to independent text")
+    parser.add_argument("--items", type=Path, help="sealed de-identified JSONL to write")
+    parser.add_argument("--provenance", type=Path, help="optional public run metadata JSON")
+    parser.add_argument("--draws", type=int, default=1000, help="paired bootstrap replicates")
     parser.add_argument(
         "--ulip", type=Path, help="ULIP-1 PointBERT checkpoint with ULIP on PYTHONPATH"
     )
@@ -1599,6 +1678,8 @@ def main(argv=None):
         "--steps", type=int, default=100, help="optimizer updates per stage (full 1000)"
     )
     parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--shard", type=int, default=0, help="zero-based generation rank")
+    parser.add_argument("--shards", type=int, default=1, help="number of generation ranks")
     parser.add_argument("--limit", type=int, default=128, help="use 16 for pilot")
     parser.add_argument(
         "--regions", action="store_true", help="report rear and thin GT recall using Embree"
@@ -1606,6 +1687,15 @@ def main(argv=None):
     args = parser.parse_args(argv)
     run = args.run.resolve()
     phase = args.phase
+    if phase not in ("generate", "merge") and (args.shard or args.shards != 1):
+        parser.error("sharding applies to generate and merge only")
+    if phase == "merge" and args.shard:
+        parser.error("merge reads all shards")
+    if min(args.steps, args.limit, args.workers, args.draws) < 1:
+        parser.error("steps, limit, workers and draws must be positive")
+    for values in (args.noises, args.seeds):
+        if len(set(values)) != len(values) or min(values) < 0:
+            parser.error("use distinct nonnegative seeds and distinct nonnegative noises")
     required = {
         "split": ["production", "scans", "exclude"],
         "condition": ["dino"],
@@ -1613,6 +1703,7 @@ def main(argv=None):
         "generate": ["weights"],
         "align": ["weights"],
         "encode": ["weights"],
+        "seal": ["items"],
     }
     for arg in required.get(phase, ()):
         if getattr(args, arg) is None:
@@ -1636,13 +1727,32 @@ def main(argv=None):
         outputs = generate(run, args.weights, dev, "Base", split="dev", verify=False)
         print(lock_alignment(run, dev, outputs))
     elif phase == "aggregate":
-        print(json.dumps(aggregate(run, seeds=args.seeds), indent=2))
+        print(json.dumps(aggregate(run, seeds=args.seeds, draws=args.draws), indent=2))
+    elif phase == "seal":
+        from meshforge.eval.gen3d_replay import seal_study
+
+        header = seal_study(
+            run,
+            args.items,
+            seeds=args.seeds,
+            noises=args.noises,
+            limit=args.limit,
+            provenance=json.loads(args.provenance.read_text()) if args.provenance else None,
+            draws=args.draws,
+        )
+        print(json.dumps(header.expected_counts, indent=2))
     else:
         if phase == "train" and args.arm == "Base":
             parser.error("the base model is frozen")
         if phase == "auxiliary":
             if bool(args.uni3d) != bool(args.eva) or not (args.ulip or args.uni3d):
                 parser.error("provide --uni3d and --eva, or --ulip, or all three")
+            captions = json.loads(args.captions.read_text()) if args.captions else None
+            if captions is not None and (
+                not isinstance(captions, dict)
+                or not all(isinstance(v, str) and v.strip() for v in captions.values())
+            ):
+                parser.error("captions must map scan IDs to nonempty text")
             encoder = None
             if args.uni3d:
                 from meshforge.annotate.trimodal import TriModalOp
@@ -1665,6 +1775,19 @@ def main(argv=None):
                     args.arm,
                     seed=seed,
                     noises=args.noises,
+                    shard=args.shard,
+                    shards=args.shards,
+                )
+            elif phase == "merge":
+                print(
+                    merge_exports(
+                        run,
+                        args.arm,
+                        seed=seed,
+                        noises=args.noises,
+                        limit=args.limit,
+                        shards=args.shards,
+                    )
                 )
             elif phase == "score":
                 print(
@@ -1681,7 +1804,9 @@ def main(argv=None):
                     )
                 )
             elif phase == "auxiliary":
-                score_auxiliary(run, args.arm, seed=seed, uni3d=encoder, ulip=ulip)
+                score_auxiliary(
+                    run, args.arm, seed=seed, uni3d=encoder, ulip=ulip, captions=captions
+                )
 
 
 if __name__ == "__main__":

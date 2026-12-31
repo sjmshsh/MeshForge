@@ -22,6 +22,7 @@ from meshforge.recipe import (
     Recipe,
     RecipeRunner,
     RecipeStep,
+    atomic_output,
     load_builtin_operators,
     load_recipe,
     read_manifest,
@@ -396,6 +397,67 @@ def sequence_eval(
                 replicates=replicates,
             )
         )
+
+
+def _write_replay(items: Path, output: Path | None, *, calibration: bool = False):
+    from meshforge.eval.replay import recompute_summary_from_items
+
+    if output and output.resolve() == items.resolve():
+        raise ValueError("Choose a separate summary file to preserve the sealed items")
+    summary = recompute_summary_from_items(items)
+    if calibration and "calibration" not in summary:
+        raise ValueError("Calibration requires controlled interventions or human anchor records")
+    text = json.dumps(summary, sort_keys=True, allow_nan=False, indent=2)
+    if output is None:
+        typer.echo(text)
+    else:
+        with atomic_output(output) as stream:
+            print(text, file=stream)
+
+
+@app.command("eval-calibrate")
+def eval_calibrate(items: Path, output: Path | None = None):
+    """Calibrate judges from sealed perturbations, controls and human anchors."""
+    with _command_errors():
+        _write_replay(items, output, calibration=True)
+
+
+@app.command(
+    "eval-gen3d-lora",
+    add_help_option=False,
+    context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
+)
+def eval_gen3d_lora(ctx: typer.Context):
+    """Prepare, train, generate, score or seal a matched TRELLIS.2 study."""
+    with _command_errors():
+        from meshforge.eval.gen3d_lora_bench import main
+
+        # Retain the module's phase-specific validation and variadic seeds/noises.
+        main(ctx.args, prog=ctx.command_path)
+
+
+@app.command("eval-round2")
+def eval_round2(lock: Path, items: Path, output: Path | None = None):
+    """Rebuild the 72-probe study from a study lock and its paired predictions."""
+    with _command_errors():
+        from meshforge.eval.round2_diagnosis import replay
+
+        if output and output.resolve() in {items.resolve(), lock.resolve()}:
+            raise ValueError("Choose a separate summary file to preserve the study")
+        with items.open(encoding="utf-8") as stream:
+            result = replay(json.loads(lock.read_text()), (json.loads(line) for line in stream))
+        if output is None:
+            _emit_json(result)
+        else:
+            with atomic_output(output) as stream:
+                json.dump(result, stream, indent=2, allow_nan=False)
+
+
+@app.command("eval-replay")
+def eval_replay(items: Path, output: Path | None = None):
+    """Recompute sealed evaluation tables and paired intervals offline."""
+    with _command_errors():
+        _write_replay(items, output)
 
 
 if __name__ == "__main__":

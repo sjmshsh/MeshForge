@@ -215,6 +215,8 @@ def _census(rows, arms):
 
 
 def _validate(manifest, rows):
+    if getattr(manifest, "task", None) == "gen3d":
+        return manifest.validate_schedule(rows)
     keys, sources, cells = set(), {}, defaultdict(set)
     for r in rows:
         key = (r.kind, r.item_id, r.seed, r.arm)
@@ -267,16 +269,22 @@ def _unique(pairs):
 
 def read_items(path):
     with Path(path).open(encoding="utf8") as stream:
-        manifest = EvalRunManifest.model_validate(
-            json.loads(next(stream, ""), object_pairs_hook=_unique)
-        )
+        header = json.loads(next(stream, ""), object_pairs_hook=_unique)
+        schema = EvalRunManifest
+        records = {"asset": AssetEvalRecord, "drive": DriveEvalRecord}
+        if isinstance(header, dict) and header.get("task") == "gen3d":
+            from meshforge.eval.gen3d_replay import GeometryManifest, GeometryPrediction
+
+            schema = GeometryManifest
+            records = {"mesh": GeometryPrediction}
+        manifest = schema.model_validate(header)
         if not manifest.expected_counts:
             raise ValueError("Unsealed JSONL: use write_items to include the denominator census")
         _line(manifest)
         rows = []
         for line in stream:
             data = json.loads(line, object_pairs_hook=_unique)
-            cls = {"asset": AssetEvalRecord, "drive": DriveEvalRecord}.get(data.get("kind"))
+            cls = records.get(data.get("kind")) if isinstance(data, dict) else None
             if cls is None:
                 raise ValueError("Unrecognized replay item")
             row = cls.model_validate(data)
@@ -431,6 +439,10 @@ def recompute_summary_from_items(items, manifest=None):
         manifest, items = read_items(items)
     if not isinstance(manifest, EvalRunManifest):
         raise TypeError("A run manifest is required")
+    if getattr(manifest, "task", None) == "gen3d":
+        from meshforge.eval.gen3d_replay import geometry_summary
+
+        return geometry_summary(manifest, list(items))
     rows = sorted(items, key=lambda r: (r.kind, r.source_id, r.seed, r.arm, r.item_id))
     counts = _validate(manifest, rows)
     options = {"replicates": manifest.replicates, "seed": manifest.bootstrap_seed}
