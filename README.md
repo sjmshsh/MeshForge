@@ -2,17 +2,44 @@
 
 # MeshForge
 
-**3D training data from source mesh to held-out evaluation**
+**3D training data from source mesh to held-out evaluation · 4D driving replay**
 
-[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.0.0)
+[![Release v1.1.0](https://img.shields.io/badge/release-v1.1.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.1.0)
 [![CI](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)](pyproject.toml)
 [![Blender 4.5 LTS](https://img.shields.io/badge/Blender-4.5_LTS-c65d24)](docs/production_v1.md)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-525a9e)](LICENSE)
 
-**English** · [简体中文](README_CN.md) · [Quickstart](#quickstart) · [Technical report](docs/TECHNICAL_REPORT_V1.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
+**English** · [简体中文](README_CN.md) · [Quickstart](#quickstart) · [4D report](docs/TECHNICAL_REPORT_V1_1.md) · [3D report](docs/TECHNICAL_REPORT_V1.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
 
 </div>
+
+## v1.1.0 — 4D Autonomous-Driving Counterfactual Occlusion Extension
+
+**How much later does a detector see a car when the vehicle in front gets taller?** MeshForge replays the same camera motion and two vehicle tracks twice, raising only the nearer roof by 0.4 or 0.8 m. At 10 Hz, each 960 × 540 view includes RGB, metric depth, instance IDs and two target masks. One mask gives the visible area and the other gives the full silhouette in isolation.
+
+![Matched low and raised roofs at 0.5, 1.3 and 1.8 seconds with target visibility, FCOS hits and a rejected registration fault](docs/assets/v1_1/counterfactual_4d_showcase.png)
+
+*In this front view, visibility and detection both moved from 1.3 to 1.8 s. The detector needed no extra time after emergence. A separate 24 px registration error failed the projection check.*
+
+**Geometry and detection.** All 124 rendered pairs from 66 drives passed quality checks. Only 12 of 372 camera pairs had confirmed 50% emergence on both sides, spanning 11 drives. Mean visibility delay **Δt_vis was +58.3 ms** (median 0). Frozen FCOS-ResNet50-FPN added **Δlag of +16.7 ms** (95% CI [0, 54.5]). One event accounts for that entire mean lag change. Across all views, visible-frame recall fell 7.32 percentage points and false positives rose by 0.12959 per frame.
+
+**Scaling.** On a fixed workload of 1,152 bundles, persistent Cycles workers reached **15.95189 bundles/s at 65.85% efficiency** on four nodes and 16 GPUs. Throughput changed little beyond 12 GPUs. The separate production run assigned whole pairs to workers and published 18,432 bundles including controls.
+
+![Fixed-workload throughput and efficiency on 1, 4, 12 and 16 GPUs, cold comparisons, and paired timing differences with drive-level intervals](docs/assets/v1_1/scaling_and_causal_lag_4d.png)
+
+**Four training arms, three seeds.** All arms reached 100% recall within 0.5 s on just three held-out drives with paired onsets. Only one qualified for the hard slice. Targeted swaps versus diverse random swaps (D − C) changed visible-frame recall by **+1.37 pp** (95% CI [−0.60, +3.13]) and added **0.07450 false positives per frame**. These exploratory replays establish no safety benefit or transfer to natural imagery.
+
+![Equal-budget comparison of original replay, base swaps, diverse random swaps and targeted swaps with recall and false positives](docs/assets/v1_1/four_arm_4d_eval.png)
+
+**Clean-room inputs.** NVIDIA, [PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams](https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams/tree/b405b5dea2a4e2e014d7c77d5ea5a28e77febf56), revision `b405b5dea2a4e2e014d7c77d5ea5a28e77febf56`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). MeshForge selected and resampled public geometry, normalized coordinates and fitted the road. **Vehicle and road appearance is procedurally reconstructed** with original MeshForge assets and [Poly Haven’s Furry Clouds](https://polyhaven.com/a/furry_clouds) lighting (CC0). No source video or LiDAR was used.
+
+**Release checks.** The hardened multi-format sanitizer checks text, binary strings, media metadata, nested archives, Parquet and JSON manifests, including embedded rights and ancestry. `python3 scripts/sanitize_check.py --deep --since v1.0.0` covers the current tree, index and new commits. The [4D report](docs/TECHNICAL_REPORT_V1_1.md) separates this zero-finding scope from five inherited findings in older public revisions.
+
+[Reproduce the figures offline](docs/benchmarks/v1_1/README.md) · [Run the 4D pipeline](docs/TECHNICAL_REPORT_V1_1.md#replay-the-study) · [3D technical report](docs/TECHNICAL_REPORT_V1.md)
+
+## v1.0.0 — 3D data curation, synthesis and evaluation
+
 
 MeshForge turns heterogeneous 3D collections into traceable training sets. It checks mesh defects, repairs textured surfaces in Blender, projects image masks onto faces and tests whether each curation choice helps a downstream model. A single asset ID links the original file to its selected geometry, camera views, labels and rejection reasons.
 
@@ -27,7 +54,7 @@ MeshForge turns heterogeneous 3D collections into traceable training sets. It ch
 Use a POSIX host with Python 3.10 or newer. The first example needs neither model weights nor Blender. It creates a local GLB, checks the execution plan and verifies a Parquet snapshot against the source bytes.
 
 ```sh
-git clone --branch v1.0.0 https://github.com/sjmshsh/MeshForge.git
+git clone --branch v1.1.0 https://github.com/sjmshsh/MeshForge.git
 cd MeshForge
 python3 -m venv .venv
 . .venv/bin/activate
@@ -177,6 +204,9 @@ Run `meshforge COMMAND --help` for defaults. `JOB` is a [production YAML](docs/p
 
 | Command | Effect |
 | :--- | :--- |
+| `sequence-ingest SOURCE OUTPUT [--download]` | Verify pinned CDD inputs and mine pairs. |
+| `sequence-render CONFIG [--node-rank N]` | Render and audit a rank or reconcile ranks with `--merge`. |
+| `sequence-eval SOURCE CHECKPOINT OUTPUT` | Evaluate frozen FCOS or add `--training` for the matched arms. |
 | `doctor [--blender-bin PATH]` | Print dependencies, devices and operators. Missing Blender gives a nonzero exit. |
 | `plan -r R` | Validate a recipe and show fusion groups. |
 | `run -r R -m M [-o DIR]` | Run or resume. Choose `--cpu` or repeat `--gpu ID`. |
@@ -211,6 +241,7 @@ The exporter writes `data/train-*.parquet` with embedded views, `README.md` and 
 ```sh
 python -m pip install -e '.[dev,data]'
 python scripts/generate_v1_figures.py --output-dir outputs/v1-figures
+python scripts/generate_v11_figures.py --output-dir outputs/v11-figures
 ruff check .
 python -m pytest -q
 python scripts/sanitize_check.py
@@ -221,6 +252,8 @@ The [portable inputs](docs/benchmarks/v1/README.md) include all three seeds, sum
 ## License and citation
 
 [Apache-2.0](LICENSE) covers the code. Asset and model terms apply separately. See [source models, creators and modifications](docs/benchmarks/v1/README.md#figure-credits).
+
+For the 4D extension, cite [v1.1.0](https://github.com/sjmshsh/MeshForge/releases/tag/v1.1.0) and the pinned NVIDIA CDD dataset above. The original 3D study uses the citation below.
 
 ```bibtex
 @software{meshforge2026,

@@ -1,0 +1,1574 @@
+{
+  "ancestors": [
+    {
+      "source_dataset": "nvidia/PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams",
+      "upstream_url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams",
+      "upstream_revision": "b405b5dea2a4e2e014d7c77d5ea5a28e77febf56",
+      "license_id": "CC-BY-4.0",
+      "attribution": "NVIDIA, PhysicalAI Autonomous Vehicle Cosmos-Drive-Dreams, https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams at b405b5dea2a4e2e014d7c77d5ea5a28e77febf56, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). MeshForge subset, resampled local geometry and derived occlusion candidates.",
+      "allowed_uses": [
+        "research",
+        "commercial",
+        "redistribution",
+        "derivatives"
+      ],
+      "domain": "public_cleanroom",
+      "export_allowed": true
+    },
+    {
+      "source_dataset": "MeshForge procedural vehicles and roads",
+      "upstream_url": "https://github.com/sjmshsh/MeshForge",
+      "upstream_revision": "1.1.0",
+      "license_id": "Apache-2.0",
+      "attribution": "Original procedural geometry by MeshForge contributors, Apache-2.0.",
+      "allowed_uses": [
+        "research",
+        "commercial",
+        "redistribution",
+        "derivatives"
+      ],
+      "domain": "procedural_original",
+      "export_allowed": true
+    },
+    {
+      "source_dataset": "polyhaven",
+      "upstream_url": "https://polyhaven.com/a/furry_clouds",
+      "upstream_revision": "8a7c4965852b3fdb2d53a9656f0da2e7694d6c91b98c8da42969e9e44ac298c8",
+      "license_id": "CC0-1.0",
+      "attribution": "furry_clouds by polyhaven, CC0-1.0",
+      "allowed_uses": [
+        "research",
+        "commercial",
+        "redistribution",
+        "derivatives"
+      ],
+      "domain": "public_cleanroom",
+      "export_allowed": true
+    }
+  ],
+  "configuration": {
+    "resolution_wh": [
+      960,
+      540
+    ],
+    "threshold": 0.35,
+    "iou": 0.5,
+    "replicates": 1000,
+    "checkpoint_sha256": "99b0c9b7cfb1527d782db86b91d207f00547c792fb4103fc612b651d0a07b9e7"
+  },
+  "environment": {
+    "torch": "2.9.0+cu128",
+    "torchvision": "0.24.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA RTX PRO 5000 72GB Blackwell",
+    "head_parameters": 4946016
+  },
+  "shards": [
+    {
+      "rank": 0,
+      "environment": {
+        "torch": "2.9.0+cu128",
+        "torchvision": "0.24.0+cu128",
+        "cuda": "12.8",
+        "gpu": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "head_parameters": 4946016
+      },
+      "inference_images": 4464,
+      "evaluation_seconds": 32.826607323018834,
+      "wall_seconds": 43.08885285095312,
+      "peak_allocated_mib": 1053.75146484375
+    },
+    {
+      "rank": 1,
+      "environment": {
+        "torch": "2.9.0+cu128",
+        "torchvision": "0.24.0+cu128",
+        "cuda": "12.8",
+        "gpu": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "head_parameters": 4946016
+      },
+      "inference_images": 4464,
+      "evaluation_seconds": 32.02527787699364,
+      "wall_seconds": 42.60767646995373,
+      "peak_allocated_mib": 1053.75146484375
+    },
+    {
+      "rank": 2,
+      "environment": {
+        "torch": "2.9.0+cu128",
+        "torchvision": "0.24.0+cu128",
+        "cuda": "12.8",
+        "gpu": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "head_parameters": 4946016
+      },
+      "inference_images": 4464,
+      "evaluation_seconds": 32.0975150729646,
+      "wall_seconds": 42.673916970030405,
+      "peak_allocated_mib": 1053.75146484375
+    },
+    {
+      "rank": 3,
+      "environment": {
+        "torch": "2.9.0+cu128",
+        "torchvision": "0.24.0+cu128",
+        "cuda": "12.8",
+        "gpu": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "head_parameters": 4946016
+      },
+      "inference_images": 4464,
+      "evaluation_seconds": 32.36712584202178,
+      "wall_seconds": 43.152580008958466,
+      "peak_allocated_mib": 1053.75146484375
+    }
+  ],
+  "any_camera_pairs_with_both_onsets": 12,
+  "timing_on_paired_emergence": {
+    "joint": 12,
+    "joint_t_det_A_s": {
+      "estimate": 1.2416666666666667,
+      "ci95": [
+        1.0181439393939395,
+        1.4909090909090907
+      ],
+      "valid_replicates": 1000
+    },
+    "joint_t_det_B_s": {
+      "estimate": 1.3166666666666667,
+      "ci95": [
+        1.0545279720279719,
+        1.5909090909090908
+      ],
+      "valid_replicates": 1000
+    },
+    "joint_delta_t_det_s": {
+      "estimate": 0.07500000000000002,
+      "ci95": [
+        0.0,
+        0.18181818181818182
+      ],
+      "valid_replicates": 1000
+    },
+    "joint_delta_t_vis_s": {
+      "estimate": 0.05833333333333333,
+      "ci95": [
+        0.0,
+        0.15
+      ],
+      "valid_replicates": 1000
+    },
+    "joint_delta_lag_s": {
+      "estimate": 0.016666666666666663,
+      "ci95": [
+        0.0,
+        0.054545454545454536
+      ],
+      "valid_replicates": 1000
+    },
+    "joint_delta_lag_on_delta_t_vis_slope": {
+      "estimate": 0.03636363636363643,
+      "ci95": [
+        -0.03149606299212592,
+        1.9999999999999978
+      ],
+      "valid_replicates": 960
+    },
+    "detected_t_det_A_s": {
+      "estimate": 1.2416666666666667,
+      "ci95": [
+        1.0181439393939395,
+        1.4909090909090907
+      ],
+      "valid_replicates": 1000
+    },
+    "detected_t_det_B_s": {
+      "estimate": 1.3166666666666667,
+      "ci95": [
+        1.0545279720279719,
+        1.5909090909090908
+      ],
+      "valid_replicates": 1000
+    },
+    "detected_lag_A_s": {
+      "estimate": 0.024999999999999994,
+      "ci95": [
+        0.0,
+        0.06363636363636362
+      ],
+      "valid_replicates": 1000
+    },
+    "detected_lag_B_s": {
+      "estimate": 0.04166666666666666,
+      "ci95": [
+        0.0,
+        0.09090909090909088
+      ],
+      "valid_replicates": 1000
+    }
+  },
+  "status_counts": {
+    "emerged / emerged": 12,
+    "missing_valid / missing_valid": 282,
+    "already_visible / already_visible": 56,
+    "missing_valid / always_occluded": 1,
+    "already_visible / missing_valid": 5,
+    "always_occluded / always_occluded": 14,
+    "missing_valid / emerged": 1,
+    "already_visible / always_occluded": 1
+  },
+  "pairs": [
+    {
+      "pair_id": "1626efdf40f043ac49053a8f.camera_cross_left_120fov",
+      "parent_clip_id": "0c8d205a-e5e0-4ef6-8beb-d3eb7ab3a395",
+      "hard_occlusion": false,
+      "A": {
+        "t_vis": 1.3,
+        "t_det": 1.3,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          1.3,
+          1.4,
+          1.8
+        ],
+        "visible_frames": 19,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 10,
+        "frames": 24,
+        "fp_per_frame": 0.4166666666666667
+      },
+      "B": {
+        "t_vis": 1.3,
+        "t_det": 1.3,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          1.3,
+          1.4,
+          1.7,
+          1.8
+        ],
+        "visible_frames": 19,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 22,
+        "frames": 24,
+        "fp_per_frame": 0.9166666666666666
+      },
+      "delta_t_vis": 0.0,
+      "delta_lag": 0.0,
+      "delta_recall_05s": 0,
+      "delta_fp_per_frame": 0.49999999999999994,
+      "delta_censoring": 0
+    },
+    {
+      "pair_id": "1f30e016e29917f81853d870.camera_cross_left_120fov",
+      "parent_clip_id": "009bb512-4495-4d73-8a6f-c363e385fa04",
+      "hard_occlusion": false,
+      "A": {
+        "t_vis": 1.9,
+        "t_det": 1.9,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          1.5,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2
+        ],
+        "visible_frames": 9,
+        "recall_05s": true,
+        "short_followup": true,
+        "fp": 3,
+        "frames": 24,
+        "fp_per_frame": 0.125
+      },
+      "B": {
+        "t_vis": 1.9,
+        "t_det": 1.9,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2
+        ],
+        "visible_frames": 9,
+        "recall_05s": true,
+        "short_followup": true,
+        "fp": 7,
+        "frames": 24,
+        "fp_per_frame": 0.2916666666666667
+      },
+      "delta_t_vis": 0.0,
+      "delta_lag": 0.0,
+      "delta_recall_05s": 0,
+      "delta_fp_per_frame": 0.16666666666666669,
+      "delta_censoring": 0
+    },
+    {
+      "pair_id": "334654f96d595e44dfc4a4f0.camera_cross_right_120fov",
+      "parent_clip_id": "0dae986c-12ee-472c-90dc-d4dceb06f9d2",
+      "hard_occlusion": false,
+      "A": {
+        "t_vis": 0.5,
+        "t_det": 0.5,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3
+        ],
+        "visible_frames": 15,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 6,
+        "frames": 24,
+        "fp_per_frame": 0.25
+      },
+      "B": {
+        "t_vis": 0.5,
+        "t_det": 0.5,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3
+        ],
+        "visible_frames": 15,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 9,
+        "frames": 24,
+        "fp_per_frame": 0.375
+      },
+      "delta_t_vis": 0.0,
+      "delta_lag": 0.0,
+      "delta_recall_05s": 0,
+      "delta_fp_per_frame": 0.125,
+      "delta_censoring": 0
+    },
+    {
+      "pair_id": "61edec5b3c5682ad377d3c54.camera_front_wide_120fov",
+      "parent_clip_id": "149a4390-4d4e-47b0-afa6-f31736fc2156",
+      "hard_occlusion": true,
+      "A": {
+        "t_vis": 1.3,
+        "t_det": 1.3,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3
+        ],
+        "visible_frames": 24,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 50,
+        "frames": 24,
+        "fp_per_frame": 2.0833333333333335
+      },
+      "B": {
+        "t_vis": 1.8,
+        "t_det": 1.8,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3
+        ],
+        "visible_frames": 18,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 17,
+        "frames": 24,
+        "fp_per_frame": 0.7083333333333334
+      },
+      "delta_t_vis": 0.5,
+      "delta_lag": 0.0,
+      "delta_recall_05s": 0,
+      "delta_fp_per_frame": -1.375,
+      "delta_censoring": 0
+    },
+    {
+      "pair_id": "68fb6a4daf570ebc412a8312.camera_cross_right_120fov",
+      "parent_clip_id": "05ff231a-d964-4104-a2d8-43b4c89988cf",
+      "hard_occlusion": true,
+      "A": {
+        "t_vis": 1.8,
+        "t_det": 2.0,
+        "lag": 0.19999999999999996,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          1.8,
+          2.0,
+          2.1,
+          2.2,
+          2.3
+        ],
+        "visible_frames": 24,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 29,
+        "frames": 24,
+        "fp_per_frame": 1.2083333333333333
+      },
+      "B": {
+        "t_vis": 1.8,
+        "t_det": 2.0,
+        "lag": 0.19999999999999996,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          2.0,
+          2.1,
+          2.2,
+          2.3
+        ],
+        "visible_frames": 24,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 22,
+        "frames": 24,
+        "fp_per_frame": 0.9166666666666666
+      },
+      "delta_t_vis": 0.0,
+      "delta_lag": 0.0,
+      "delta_recall_05s": 0,
+      "delta_fp_per_frame": -0.29166666666666663,
+      "delta_censoring": 0
+    },
+    {
+      "pair_id": "77ef4a5bd9538150cd54d1f3.camera_cross_left_120fov",
+      "parent_clip_id": "12293ff0-a72e-4eea-aaeb-1e359995bd5c",
+      "hard_occlusion": true,
+      "A": {
+        "t_vis": 1.1,
+        "t_det": 1.1,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          1.0,
+          1.1,
+          1.2
+        ],
+        "visible_frames": 14,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 5,
+        "frames": 24,
+        "fp_per_frame": 0.20833333333333334
+      },
+      "B": {
+        "t_vis": 1.1,
+        "t_det": 1.1,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          1.1,
+          1.2
+        ],
+        "visible_frames": 14,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 14,
+        "frames": 24,
+        "fp_per_frame": 0.5833333333333334
+      },
+      "delta_t_vis": 0.0,
+      "delta_lag": 0.0,
+      "delta_recall_05s": 0,
+      "delta_fp_per_frame": 0.375,
+      "delta_censoring": 0
+    },
+    {
+      "pair_id": "7a6afad2f8f22c7d9ee1cf0e.camera_front_wide_120fov",
+      "parent_clip_id": "1e4229f3-cc4e-4fee-bed9-5d183ca4b8cc",
+      "hard_occlusion": false,
+      "A": {
+        "t_vis": 1.4,
+        "t_det": 1.4,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9
+        ],
+        "visible_frames": 20,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 24,
+        "frames": 24,
+        "fp_per_frame": 1.0
+      },
+      "B": {
+        "t_vis": 1.4,
+        "t_det": 1.4,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9
+        ],
+        "visible_frames": 20,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 27,
+        "frames": 24,
+        "fp_per_frame": 1.125
+      },
+      "delta_t_vis": 0.0,
+      "delta_lag": 0.0,
+      "delta_recall_05s": 0,
+      "delta_fp_per_frame": 0.125,
+      "delta_censoring": 0
+    },
+    {
+      "pair_id": "9a33a0d348349914ba982887.camera_cross_right_120fov",
+      "parent_clip_id": "07b2e448-3e55-41f5-ba38-e859bbdfcc42",
+      "hard_occlusion": false,
+      "A": {
+        "t_vis": 1.2,
+        "t_det": 1.2,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3
+        ],
+        "visible_frames": 24,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 33,
+        "frames": 24,
+        "fp_per_frame": 1.375
+      },
+      "B": {
+        "t_vis": 1.3,
+        "t_det": 1.5,
+        "lag": 0.19999999999999996,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.8,
+          0.9,
+          1.2,
+          1.3,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3
+        ],
+        "visible_frames": 24,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 40,
+        "frames": 24,
+        "fp_per_frame": 1.6666666666666667
+      },
+      "delta_t_vis": 0.10000000000000009,
+      "delta_lag": 0.19999999999999996,
+      "delta_recall_05s": 0,
+      "delta_fp_per_frame": 0.29166666666666674,
+      "delta_censoring": 0
+    },
+    {
+      "pair_id": "9b6a61b89f47e8a014294f6c.camera_front_wide_120fov",
+      "parent_clip_id": "10f2b9f1-1630-4a73-9fc0-666ec0deae59",
+      "hard_occlusion": false,
+      "A": {
+        "t_vis": 0.9,
+        "t_det": 1.0,
+        "lag": 0.09999999999999998,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          0.0,
+          1.0,
+          1.1,
+          1.2,
+          1.3
+        ],
+        "visible_frames": 12,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 13,
+        "frames": 24,
+        "fp_per_frame": 0.5416666666666666
+      },
+      "B": {
+        "t_vis": 0.9,
+        "t_det": 1.0,
+        "lag": 0.09999999999999998,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          0.0,
+          1.0,
+          1.1,
+          1.2,
+          1.3
+        ],
+        "visible_frames": 12,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 14,
+        "frames": 24,
+        "fp_per_frame": 0.5833333333333334
+      },
+      "delta_t_vis": 0.0,
+      "delta_lag": 0.0,
+      "delta_recall_05s": 0,
+      "delta_fp_per_frame": 0.04166666666666674,
+      "delta_censoring": 0
+    },
+    {
+      "pair_id": "b34bfabb2dc42417f0da3853.camera_cross_left_120fov",
+      "parent_clip_id": "08bc010a-2a60-472c-adaa-cb81727e0c42",
+      "hard_occlusion": false,
+      "A": {
+        "t_vis": 0.9,
+        "t_det": 0.9,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3
+        ],
+        "visible_frames": 22,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 34,
+        "frames": 24,
+        "fp_per_frame": 1.4166666666666667
+      },
+      "B": {
+        "t_vis": 0.9,
+        "t_det": 0.9,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3
+        ],
+        "visible_frames": 21,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 51,
+        "frames": 24,
+        "fp_per_frame": 2.125
+      },
+      "delta_t_vis": 0.0,
+      "delta_lag": 0.0,
+      "delta_recall_05s": 0,
+      "delta_fp_per_frame": 0.7083333333333333,
+      "delta_censoring": 0
+    },
+    {
+      "pair_id": "e27b9418cdf9aeca266907ef.camera_cross_left_120fov",
+      "parent_clip_id": "0c8d205a-e5e0-4ef6-8beb-d3eb7ab3a395",
+      "hard_occlusion": false,
+      "A": {
+        "t_vis": 0.7,
+        "t_det": 0.7,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          0.0,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5
+        ],
+        "visible_frames": 15,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 7,
+        "frames": 24,
+        "fp_per_frame": 0.2916666666666667
+      },
+      "B": {
+        "t_vis": 0.7,
+        "t_det": 0.7,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          0.0,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5
+        ],
+        "visible_frames": 15,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 15,
+        "frames": 24,
+        "fp_per_frame": 0.625
+      },
+      "delta_t_vis": 0.0,
+      "delta_lag": 0.0,
+      "delta_recall_05s": 0,
+      "delta_fp_per_frame": 0.3333333333333333,
+      "delta_censoring": 0
+    },
+    {
+      "pair_id": "fb572bfccd360e8770014881.camera_front_wide_120fov",
+      "parent_clip_id": "0f4217eb-1dba-43b1-a092-5040b5554fec",
+      "hard_occlusion": false,
+      "A": {
+        "t_vis": 1.6,
+        "t_det": 1.6,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          0.5,
+          0.8,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3
+        ],
+        "visible_frames": 24,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 14,
+        "frames": 24,
+        "fp_per_frame": 0.5833333333333334
+      },
+      "B": {
+        "t_vis": 1.7,
+        "t_det": 1.7,
+        "lag": 0.0,
+        "censored": false,
+        "status": "emerged",
+        "hit_times_s": [
+          0.5,
+          0.6,
+          0.8,
+          0.9,
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0,
+          2.1,
+          2.2,
+          2.3
+        ],
+        "visible_frames": 24,
+        "recall_05s": true,
+        "short_followup": false,
+        "fp": 22,
+        "frames": 24,
+        "fp_per_frame": 0.9166666666666666
+      },
+      "delta_t_vis": 0.09999999999999987,
+      "delta_lag": 0.0,
+      "delta_recall_05s": 0,
+      "delta_fp_per_frame": 0.33333333333333326,
+      "delta_censoring": 0
+    }
+  ],
+  "all_tracks": {
+    "parents": 66,
+    "camera_pairs": 372,
+    "A": {
+      "fp_per_frame": {
+        "estimate": 0.44903673835125446,
+        "ci95": [
+          0.38821123922009754,
+          0.5119057172148688
+        ],
+        "valid_replicates": 1000
+      },
+      "visible_target_frame_recall": {
+        "estimate": 0.6730538922155689,
+        "ci95": [
+          0.6177827884639673,
+          0.7294734188917065
+        ],
+        "valid_replicates": 1000
+      },
+      "recall_05s_any_measured_onset": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "valid_replicates": 1000
+      },
+      "recall_05s_paired_onsets": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "valid_replicates": 1000
+      },
+      "hard_recall_05s_paired_onsets": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "valid_replicates": 955
+      },
+      "eventual_recall": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "valid_replicates": 1000
+      },
+      "counts": {
+        "frames": 8928,
+        "fp": 4009,
+        "visible_target_frames": 3340,
+        "hits": 2248,
+        "observed_onsets": 12,
+        "recall_by_05s": 12,
+        "paired_onsets": 12,
+        "paired_by_05s": 12,
+        "hard_paired_onsets": 3,
+        "hard_by_05s": 3,
+        "detected": 12,
+        "short_followup": 1
+      }
+    },
+    "B": {
+      "fp_per_frame": {
+        "estimate": 0.5786290322580645,
+        "ci95": [
+          0.5205825157995296,
+          0.6429582692061049
+        ],
+        "valid_replicates": 1000
+      },
+      "visible_target_frame_recall": {
+        "estimate": 0.5998160073597056,
+        "ci95": [
+          0.5359165511229248,
+          0.6611499489462239
+        ],
+        "valid_replicates": 1000
+      },
+      "recall_05s_any_measured_onset": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "valid_replicates": 1000
+      },
+      "recall_05s_paired_onsets": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "valid_replicates": 1000
+      },
+      "hard_recall_05s_paired_onsets": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "valid_replicates": 955
+      },
+      "eventual_recall": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "valid_replicates": 1000
+      },
+      "counts": {
+        "frames": 8928,
+        "fp": 5166,
+        "visible_target_frames": 3261,
+        "hits": 1956,
+        "observed_onsets": 13,
+        "recall_by_05s": 13,
+        "paired_onsets": 12,
+        "paired_by_05s": 12,
+        "hard_paired_onsets": 3,
+        "hard_by_05s": 3,
+        "detected": 13,
+        "short_followup": 2
+      }
+    },
+    "both_sides": {
+      "fp_per_frame": {
+        "estimate": 0.5138328853046595,
+        "ci95": [
+          0.45628600310180567,
+          0.5744441121743753
+        ],
+        "valid_replicates": 1000
+      },
+      "visible_target_frame_recall": {
+        "estimate": 0.636873201030147,
+        "ci95": [
+          0.5828285227606941,
+          0.6914882497116493
+        ],
+        "valid_replicates": 1000
+      },
+      "recall_05s_any_measured_onset": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "valid_replicates": 1000
+      },
+      "recall_05s_paired_onsets": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "valid_replicates": 1000
+      },
+      "hard_recall_05s_paired_onsets": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "valid_replicates": 955
+      },
+      "eventual_recall": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "valid_replicates": 1000
+      },
+      "counts": {
+        "frames": 17856,
+        "fp": 9175,
+        "visible_target_frames": 6601,
+        "hits": 4204,
+        "observed_onsets": 25,
+        "recall_by_05s": 25,
+        "paired_onsets": 24,
+        "paired_by_05s": 24,
+        "hard_paired_onsets": 6,
+        "hard_by_05s": 6,
+        "detected": 25,
+        "short_followup": 3
+      }
+    },
+    "B_minus_A": {
+      "fp_per_frame": {
+        "estimate": 0.12959229390681004,
+        "ci95": [
+          0.09124367266591676,
+          0.1655834729948177
+        ],
+        "valid_replicates": 1000
+      },
+      "visible_target_frame_recall": {
+        "estimate": -0.07323788485586324,
+        "ci95": [
+          -0.10905274920860122,
+          -0.0346993156599198
+        ],
+        "valid_replicates": 1000
+      },
+      "recall_05s_any_measured_onset": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 1000
+      },
+      "recall_05s_paired_onsets": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 1000
+      },
+      "hard_recall_05s_paired_onsets": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 955
+      },
+      "eventual_recall": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 1000
+      }
+    }
+  },
+  "overall": {
+    "parents": 11,
+    "pairs": 12,
+    "counts": {
+      "joint": 12,
+      "left_only": 0,
+      "right_only": 0,
+      "both_missed": 0
+    },
+    "replicates": 1000,
+    "left": {
+      "censored": 0,
+      "t_vis": 1.2166666666666668,
+      "lag": 0.024999999999999994,
+      "recall_05s": 1.0,
+      "fp_per_frame": 0.7916666666666666,
+      "censoring": 0.0,
+      "short_followup": 0.08333333333333333
+    },
+    "right": {
+      "censored": 0,
+      "t_vis": 1.2750000000000001,
+      "lag": 0.04166666666666666,
+      "recall_05s": 1.0,
+      "fp_per_frame": 0.9027777777777778,
+      "censoring": 0.0,
+      "short_followup": 0.08333333333333333
+    },
+    "delta": {
+      "t_vis": {
+        "estimate": 0.05833333333333335,
+        "ci95": [
+          0.0,
+          0.1499999999999999
+        ],
+        "valid_replicates": 1000
+      },
+      "lag": {
+        "estimate": 0.016666666666666663,
+        "ci95": [
+          0.0,
+          0.05454545454545453
+        ],
+        "valid_replicates": 1000
+      },
+      "recall_05s": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 1000
+      },
+      "fp_per_frame": {
+        "estimate": 0.11111111111111116,
+        "ci95": [
+          -0.22435897435897434,
+          0.33712121212121215
+        ],
+        "valid_replicates": 1000
+      },
+      "censoring": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 1000
+      },
+      "short_followup": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 1000
+      }
+    },
+    "ci95": {
+      "left": {
+        "t_vis": [
+          1.0,
+          1.45
+        ],
+        "lag": [
+          0.0,
+          0.06363636363636362
+        ],
+        "recall_05s": [
+          1.0,
+          1.0
+        ],
+        "fp_per_frame": [
+          0.4791266025641026,
+          1.1666666666666667
+        ],
+        "censoring": [
+          0.0,
+          0.0
+        ],
+        "short_followup": [
+          0.0,
+          0.2727272727272727
+        ]
+      },
+      "right": {
+        "t_vis": [
+          1.0250000000000001,
+          1.5363636363636362
+        ],
+        "lag": [
+          0.0,
+          0.09090909090909088
+        ],
+        "recall_05s": [
+          1.0,
+          1.0
+        ],
+        "fp_per_frame": [
+          0.6569711538461539,
+          1.2198863636363635
+        ],
+        "censoring": [
+          0.0,
+          0.0
+        ],
+        "short_followup": [
+          0.0,
+          0.2727272727272727
+        ]
+      }
+    }
+  },
+  "hard": {
+    "parents": 3,
+    "pairs": 3,
+    "counts": {
+      "joint": 3,
+      "left_only": 0,
+      "right_only": 0,
+      "both_missed": 0
+    },
+    "replicates": 1000,
+    "left": {
+      "censored": 0,
+      "t_vis": 1.4000000000000001,
+      "lag": 0.06666666666666665,
+      "recall_05s": 1.0,
+      "fp_per_frame": 1.1666666666666667,
+      "censoring": 0.0,
+      "short_followup": 0.0
+    },
+    "right": {
+      "censored": 0,
+      "t_vis": 1.5666666666666667,
+      "lag": 0.06666666666666665,
+      "recall_05s": 1.0,
+      "fp_per_frame": 0.7361111111111112,
+      "censoring": 0.0,
+      "short_followup": 0.0
+    },
+    "delta": {
+      "t_vis": {
+        "estimate": 0.16666666666666652,
+        "ci95": [
+          0.0,
+          0.5
+        ],
+        "valid_replicates": 1000
+      },
+      "lag": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 1000
+      },
+      "recall_05s": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 1000
+      },
+      "fp_per_frame": {
+        "estimate": -0.4305555555555556,
+        "ci95": [
+          -1.375,
+          0.375
+        ],
+        "valid_replicates": 1000
+      },
+      "censoring": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 1000
+      },
+      "short_followup": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 1000
+      }
+    },
+    "ci95": {
+      "left": {
+        "t_vis": [
+          1.1,
+          1.8
+        ],
+        "lag": [
+          0.0,
+          0.19999999999999996
+        ],
+        "recall_05s": [
+          1.0,
+          1.0
+        ],
+        "fp_per_frame": [
+          0.20833333333333334,
+          2.0833333333333335
+        ],
+        "censoring": [
+          0.0,
+          0.0
+        ],
+        "short_followup": [
+          0.0,
+          0.0
+        ]
+      },
+      "right": {
+        "t_vis": [
+          1.1,
+          1.8
+        ],
+        "lag": [
+          0.0,
+          0.19999999999999996
+        ],
+        "recall_05s": [
+          1.0,
+          1.0
+        ],
+        "fp_per_frame": [
+          0.5833333333333334,
+          0.9166666666666666
+        ],
+        "censoring": [
+          0.0,
+          0.0
+        ],
+        "short_followup": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "normal": {
+    "parents": 8,
+    "pairs": 9,
+    "counts": {
+      "joint": 9,
+      "left_only": 0,
+      "right_only": 0,
+      "both_missed": 0
+    },
+    "replicates": 1000,
+    "left": {
+      "censored": 0,
+      "t_vis": 1.1555555555555557,
+      "lag": 0.011111111111111108,
+      "recall_05s": 1.0,
+      "fp_per_frame": 0.6666666666666666,
+      "censoring": 0.0,
+      "short_followup": 0.1111111111111111
+    },
+    "right": {
+      "censored": 0,
+      "t_vis": 1.177777777777778,
+      "lag": 0.033333333333333326,
+      "recall_05s": 1.0,
+      "fp_per_frame": 0.9583333333333334,
+      "censoring": 0.0,
+      "short_followup": 0.1111111111111111
+    },
+    "delta": {
+      "t_vis": {
+        "estimate": 0.022222222222222365,
+        "ci95": [
+          0.0,
+          0.05555555555555536
+        ],
+        "valid_replicates": 1000
+      },
+      "lag": {
+        "estimate": 0.02222222222222222,
+        "ci95": [
+          0.0,
+          0.07499999999999998
+        ],
+        "valid_replicates": 1000
+      },
+      "recall_05s": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 1000
+      },
+      "fp_per_frame": {
+        "estimate": 0.29166666666666674,
+        "ci95": [
+          0.15104166666666669,
+          0.4306250000000001
+        ],
+        "valid_replicates": 1000
+      },
+      "censoring": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 1000
+      },
+      "short_followup": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_replicates": 1000
+      }
+    },
+    "ci95": {
+      "left": {
+        "t_vis": [
+          0.8800000000000001,
+          1.4501388888888889
+        ],
+        "lag": [
+          0.0,
+          0.03749999999999999
+        ],
+        "recall_05s": [
+          1.0,
+          1.0
+        ],
+        "fp_per_frame": [
+          0.37962962962962965,
+          1.0208912037037037
+        ],
+        "censoring": [
+          0.0,
+          0.0
+        ],
+        "short_followup": [
+          0.0,
+          0.375
+        ]
+      },
+      "right": {
+        "t_vis": [
+          0.8888888888888888,
+          1.4875
+        ],
+        "lag": [
+          0.0,
+          0.08749999999999998
+        ],
+        "recall_05s": [
+          1.0,
+          1.0
+        ],
+        "fp_per_frame": [
+          0.5989583333333334,
+          1.3697916666666667
+        ],
+        "censoring": [
+          0.0,
+          0.0
+        ],
+        "short_followup": [
+          0.0,
+          0.375
+        ]
+      }
+    }
+  }
+}

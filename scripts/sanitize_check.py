@@ -20,7 +20,11 @@ def main(argv=None) -> int:
         "--root", type=Path, default=ROOT, help="repository, export directory or file"
     )
     parser.add_argument("--deep", action="store_true", help="also audit the index and Git history")
-    parser.add_argument(
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument(
+        "--history", action="store_true", help="run --deep over the full history of HEAD"
+    )
+    scope.add_argument(
         "--since", help="limit Git commit inspection to commits after this revision"
     )
     parser.add_argument(
@@ -31,6 +35,10 @@ def main(argv=None) -> int:
         help="external file of literal or re: rules, one per line",
     )
     args = parser.parse_args(argv)
+    if args.history:
+        if not (args.root / ".git").exists():
+            parser.error("--history requires a Git checkout")
+        args.deep = True
     if args.since and not args.deep:
         parser.error("--since requires --deep")
     try:

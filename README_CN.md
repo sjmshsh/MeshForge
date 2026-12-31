@@ -2,17 +2,44 @@
 
 # MeshForge
 
-**三维训练数据的构建与评测，从源网格到独立测试集**
+**三维训练数据的构建与评测，从源网格到独立测试集 · 四维行车场景回放**
 
-[![版本 v1.0.0](https://img.shields.io/badge/release-v1.0.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.0.0)
+[![版本 v1.1.0](https://img.shields.io/badge/release-v1.1.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.1.0)
 [![CI](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)](pyproject.toml)
 [![Blender 4.5 LTS](https://img.shields.io/badge/Blender-4.5_LTS-c65d24)](docs/production_v1.md)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-525a9e)](LICENSE)
 
-[English](README.md) · **简体中文** · [快速上手](#快速上手) · [技术报告](docs/TECHNICAL_REPORT_V1.md) · [架构](docs/ARCHITECTURE.md) · [更新日志](CHANGELOG.md)
+[English](README.md) · **简体中文** · [快速上手](#快速上手) · [4D 报告](docs/TECHNICAL_REPORT_V1_1.md) · [三维报告](docs/TECHNICAL_REPORT_V1.md) · [架构](docs/ARCHITECTURE.md) · [更新日志](CHANGELOG.md)
 
 </div>
+
+## v1.1.0 — 4D 自动驾驶反事实遮挡扩展
+
+**前车变高后，检测器要晚多久才能发现后方车辆？** MeshForge 固定相机运动和两车轨迹，分别回放原场景与前车车顶抬高 0.4 或 0.8 米的场景。每个视角以 10 Hz 输出 960 × 540 的 RGB 图、米制深度、实例 ID 和两张目标掩码，分别记录可见区域与单独渲染时的完整轮廓。
+
+![同一时刻的低车顶与高车顶对照，附目标可见率、FCOS 命中时间线和被质检拒绝的错位样本](docs/assets/v1_1/counterfactual_4d_showcase.png)
+
+*在这个前向视角中，目标达到可见阈值的时间和检测时间都从 1.3 秒推迟到 1.8 秒。目标显现后，检测器没有额外延迟。另一个场景中，人为注入的 24 像素偏移未通过投影检查。*
+
+**遮挡与检测。** 66 个行程的 124 对渲染场景全部通过质检。372 对相机视角中，只有来自 11 个行程的 12 对在干预前后都出现了可见率达到 50% 的显现事件。显现时间平均推迟 **Δt_vis = +58.3 毫秒**，中位数为 0。冻结权重的 FCOS-ResNet50-FPN 在显现后的额外检测延迟为 **Δlag = +16.7 毫秒**（95% 置信区间 [0, 54.5]），这一均值变化全部来自一个事件。统计所有视角时，可见帧召回率下降 7.32 个百分点，每帧误检数增加 0.12959。
+
+**多机扩展。** 在固定的 1,152 组渲染任务上，四机 16 卡常驻 Cycles 进程达到**每秒 15.95189 组，扩展效率 65.85%**。从 12 卡增加到 16 卡的吞吐收益很小。另一次生产运行按场景对分配任务，连同对照组共输出 18,432 组结果。
+
+![1、4、12、16 卡固定工作量的吞吐量和效率，冷启动对照，以及按行程配对估计的显现与检测延迟](docs/assets/v1_1/scaling_and_causal_lag_4d.png)
+
+**四组等预算训练，每组三个随机种子。** 只有三个留出测试行程出现配对显现事件，其中仅一个满足困难遮挡条件。四组在显现后 0.5 秒内的召回率均为 100%。与多样化随机替换相比，定向替换（D − C）的可见帧召回率提高 **1.37 个百分点**（95% 置信区间 [−0.60, +3.13]），每帧误检数增加 **0.07450**。这项探索性实验尚不能证明对自然影像的泛化能力或道路安全收益。
+
+![原始回放、基础随机替换、多样化随机替换与定向替换的召回率、每帧误检数和配对区间](docs/assets/v1_1/four_arm_4d_eval.png)
+
+**公开数据与重建方式。** 数据来自 NVIDIA 的 [PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams](https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams/tree/b405b5dea2a4e2e014d7c77d5ea5a28e77febf56)，固定版本 `b405b5dea2a4e2e014d7c77d5ea5a28e77febf56`，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。MeshForge 在隔离环境中筛选、重采样公开几何数据，统一坐标并拟合路面。**车辆和道路外观均由 MeshForge 原创程序化资产重建**，照明使用 [Poly Haven 的 Furry Clouds](https://polyhaven.com/a/furry_clouds)（CC0），未使用原始视频或激光雷达数据。
+
+**发布检查。** 加强后的多格式防泄漏工具检查文本、二进制字符串、媒体元数据、嵌套压缩包、Parquet 和 JSON 清单，并核验嵌套授权与来源记录。`python3 scripts/sanitize_check.py --deep --since v1.0.0` 覆盖当前工作树、暂存区及新增提交。[4D 技术报告](docs/TECHNICAL_REPORT_V1_1.md)区分了此次零命中的检查范围和早期公开版本中保留的五项历史记录。
+
+[离线复现图表](docs/benchmarks/v1_1/README.md) · [运行 4D 流程](docs/TECHNICAL_REPORT_V1_1.md#replay-the-study) · [三维技术报告](docs/TECHNICAL_REPORT_V1.md)
+
+## v1.0.0 — 三维数据筛选、合成与评测
+
 
 MeshForge 将多来源三维资产整理为可追溯的训练集。它检测网格缺陷，在 Blender 中修复几何并转移纹理，把图像掩码反投影到网格面片，再用下游模型检验不同数据处理方案的效果。同一个资产 ID 关联源文件、最终选用的网格、多视角渲染、标注和拒绝原因。
 
@@ -27,7 +54,7 @@ MeshForge 将多来源三维资产整理为可追溯的训练集。它检测网�
 在 POSIX 环境中使用 Python 3.10 或更高版本。第一步无需下载模型权重或安装 Blender，即可生成本地 GLB，检查执行计划，并对照源文件验证 Parquet 快照。
 
 ```sh
-git clone --branch v1.0.0 https://github.com/sjmshsh/MeshForge.git
+git clone --branch v1.1.0 https://github.com/sjmshsh/MeshForge.git
 cd MeshForge
 python3 -m venv .venv
 . .venv/bin/activate
@@ -177,6 +204,9 @@ SDXL-Turbo 为 Hunyuan3D-2mini 生成参考图。经减面、外观投影和表�
 
 | 命令 | 用途 |
 | :--- | :--- |
+| `sequence-ingest SOURCE OUTPUT [--download]` | 校验固定版本的 CDD 输入并筛选候选对。 |
+| `sequence-render CONFIG [--node-rank N]` | 按节点渲染、质检，或用 `--merge` 合并结果。 |
+| `sequence-eval SOURCE CHECKPOINT OUTPUT` | 用冻结检测器评测，或传入 `--training` 执行四组对比。 |
 | `doctor [--blender-bin PATH]` | 检测依赖、设备和算子。缺少 Blender 时返回非零退出码。 |
 | `plan -r R` | 检查配方，显示可融合阶段。 |
 | `run -r R -m M [-o DIR]` | 运行或续跑。使用 `--cpu` 或多次指定 `--gpu ID`。 |
@@ -211,6 +241,7 @@ python -m meshforge.data.hf_export outputs/demo/run/report.jsonl outputs/demo/hf
 ```sh
 python -m pip install -e '.[dev,data]'
 python scripts/generate_v1_figures.py --output-dir outputs/v1-figures
+python scripts/generate_v11_figures.py --output-dir outputs/v11-figures
 ruff check .
 python -m pytest -q
 python scripts/sanitize_check.py
@@ -221,6 +252,8 @@ python scripts/sanitize_check.py
 ## 许可与引用
 
 代码采用 [Apache-2.0](LICENSE)。资产和模型各自适用其许可条款。参见[模型来源、作者与修改说明](docs/benchmarks/v1/README.md#figure-credits)。
+
+4D 扩展请引用 [v1.1.0](https://github.com/sjmshsh/MeshForge/releases/tag/v1.1.0) 和上述 NVIDIA CDD 数据版本。三维实验沿用以下引用。
 
 ```bibtex
 @software{meshforge2026,

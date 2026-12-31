@@ -1,0 +1,407 @@
+{
+  "ancestors": [
+    {
+      "source_dataset": "nvidia/PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams",
+      "upstream_url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams",
+      "upstream_revision": "b405b5dea2a4e2e014d7c77d5ea5a28e77febf56",
+      "license_id": "CC-BY-4.0",
+      "attribution": "NVIDIA, PhysicalAI Autonomous Vehicle Cosmos-Drive-Dreams, https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams at b405b5dea2a4e2e014d7c77d5ea5a28e77febf56, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). MeshForge subset, resampled local geometry and derived occlusion candidates.",
+      "allowed_uses": [
+        "research",
+        "commercial",
+        "redistribution",
+        "derivatives"
+      ],
+      "domain": "public_cleanroom",
+      "export_allowed": true
+    },
+    {
+      "source_dataset": "MeshForge procedural vehicles and roads",
+      "upstream_url": "https://github.com/sjmshsh/MeshForge",
+      "upstream_revision": "1.1.0",
+      "license_id": "Apache-2.0",
+      "attribution": "Original procedural geometry by MeshForge contributors, Apache-2.0.",
+      "allowed_uses": [
+        "research",
+        "commercial",
+        "redistribution",
+        "derivatives"
+      ],
+      "domain": "procedural_original",
+      "export_allowed": true
+    },
+    {
+      "source_dataset": "polyhaven",
+      "upstream_url": "https://polyhaven.com/a/furry_clouds",
+      "upstream_revision": "8a7c4965852b3fdb2d53a9656f0da2e7694d6c91b98c8da42969e9e44ac298c8",
+      "license_id": "CC0-1.0",
+      "attribution": "furry_clouds by polyhaven, CC0-1.0",
+      "allowed_uses": [
+        "research",
+        "commercial",
+        "redistribution",
+        "derivatives"
+      ],
+      "domain": "public_cleanroom",
+      "export_allowed": true
+    }
+  ],
+  "series": "fixed workload",
+  "ids": [
+    "610356409e6022dff3d754b6",
+    "1f30e016e29917f81853d870",
+    "618f064e05de51b5dfa4893e",
+    "090e69fc16e8be5bfdb3d751",
+    "5aa1d79d30404d6050acec75",
+    "40a442cf6e69ac2c8659d6cb",
+    "0c02bd1c61702f0b75227d86",
+    "14621f79c8dce97d1244067e"
+  ],
+  "parents": [
+    "009799c8-eb9e-40e9-8269-2dd4cd8ae602",
+    "009bb512-4495-4d73-8a6f-c363e385fa04",
+    "00a7e0ab-048a-41b8-9ede-8b354ae08530",
+    "00d3b865-613f-4e6b-b380-06b8edea42b7",
+    "01ce78ad-9e9a-4df9-95d1-1d50e41a04ce",
+    "02167a69-5985-4a32-bcb1-fc8ca0b853b1",
+    "0227e4d2-cd00-46f0-81a5-0780e324e182",
+    "02767efa-be9b-43c5-b4c0-472fdf0f4f8f"
+  ],
+  "settings": {
+    "variants": [
+      "A",
+      "B"
+    ],
+    "width": 960,
+    "height": 540,
+    "timestamps": 24,
+    "cameras": 3,
+    "engine": "Blender 4.5.18 LTS Cycles OptiX",
+    "gpu": "NVIDIA RTX PRO 5000 72GB Blackwell",
+    "samples": 8,
+    "denoise": true,
+    "threads": 8,
+    "seed": 41,
+    "hdri_strength": 1.35,
+    "channels": [
+      "RGB",
+      "metric Z",
+      "instance uint32",
+      "visible",
+      "amodal"
+    ]
+  },
+  "measurements": {
+    "persistent_1": {
+      "mode": "persistent",
+      "nodes": 1,
+      "gpus": 1,
+      "pairs": 8,
+      "views": 1152,
+      "wall_seconds": 760.8512023760122,
+      "rank_wall_seconds": [
+        760.8512023760122
+      ],
+      "rank_start_offsets_s": [
+        0.0
+      ],
+      "seconds_per_bundle": {
+        "n": 1152,
+        "mean": 0.6578702742075014,
+        "median": 0.6536515044863336,
+        "q25": 0.649569982997491,
+        "q75": 0.6589845897397026,
+        "iqr": 0.009414606742211618,
+        "p95": 0.6796708754467545,
+        "minimum": 0.621793995029293,
+        "maximum": 0.9076866449904628
+      },
+      "bundles_per_second": 1.5140936840245436,
+      "pairs_per_hour": 37.85234210061359,
+      "processes": 1,
+      "rank_pair_seconds": [
+        [
+          95.08132443600334,
+          94.92280268401373,
+          95.23343239497626,
+          97.52400263899472,
+          95.42428104300052,
+          94.37303072196664,
+          93.91894673998468,
+          93.86737406102475
+        ]
+      ],
+      "efficiency": 1.0
+    },
+    "cold_1": {
+      "mode": "cold",
+      "nodes": 1,
+      "gpus": 1,
+      "pairs": 8,
+      "views": 1152,
+      "wall_seconds": 753.3381107620662,
+      "rank_wall_seconds": [
+        753.3381107620662
+      ],
+      "rank_start_offsets_s": [
+        0.0
+      ],
+      "seconds_per_bundle": {
+        "n": 1152,
+        "mean": 0.6452732011352459,
+        "median": 0.6423646664479747,
+        "q25": 0.6341348710120656,
+        "q75": 0.6484313072869554,
+        "iqr": 0.014296436274889857,
+        "p95": 0.6624357011576649,
+        "minimum": 0.6115774749778211,
+        "maximum": 0.8935301350429654
+      },
+      "bundles_per_second": 1.5291938421045141,
+      "pairs_per_hour": 38.22984605261285,
+      "processes": 8,
+      "rank_pair_seconds": [
+        [
+          94.17210867907852,
+          92.36081962403841,
+          93.81758105498739,
+          95.81775425199885,
+          93.76688861392904,
+          94.01947225595359,
+          93.51419198408257,
+          93.0654042060487
+        ]
+      ],
+      "efficiency": 1.0
+    },
+    "persistent_4": {
+      "mode": "persistent",
+      "nodes": 1,
+      "gpus": 4,
+      "pairs": 8,
+      "views": 1152,
+      "wall_seconds": 205.17725988011807,
+      "rank_wall_seconds": [
+        205.17725988011807
+      ],
+      "rank_start_offsets_s": [
+        0.0
+      ],
+      "seconds_per_bundle": {
+        "n": 1152,
+        "mean": 0.6888141502533673,
+        "median": 0.675955196027644,
+        "q25": 0.6697366645094007,
+        "q75": 0.6837665436323732,
+        "iqr": 0.014029879122972488,
+        "p95": 0.7063277382985689,
+        "minimum": 0.6479025010485202,
+        "maximum": 1.1574302890803665
+      },
+      "bundles_per_second": 5.614657300097954,
+      "pairs_per_hour": 140.36643250244884,
+      "processes": 4,
+      "rank_pair_seconds": [
+        [
+          25.874056495027617,
+          25.2018140910659,
+          25.373022018931806,
+          25.90368983382359,
+          25.460711711086333,
+          25.31512751011178,
+          25.25637445296161,
+          25.599525870056823
+        ]
+      ],
+      "efficiency": 0.9270657026277741
+    },
+    "cold_4": {
+      "mode": "cold",
+      "nodes": 1,
+      "gpus": 4,
+      "pairs": 8,
+      "views": 1152,
+      "wall_seconds": 211.66998960089404,
+      "rank_wall_seconds": [
+        211.66998960089404
+      ],
+      "rank_start_offsets_s": [
+        0.0
+      ],
+      "seconds_per_bundle": {
+        "n": 1152,
+        "mean": 0.6750967664336511,
+        "median": 0.6605981020256877,
+        "q25": 0.6534998558054212,
+        "q75": 0.6679820045246743,
+        "iqr": 0.014482148719253018,
+        "p95": 0.6998220706183929,
+        "minimum": 0.6305094229755923,
+        "maximum": 1.1586938690161332
+      },
+      "bundles_per_second": 5.442434244798273,
+      "pairs_per_hour": 136.0608561199568,
+      "processes": 32,
+      "rank_pair_seconds": [
+        [
+          25.667904944973998,
+          25.047862985986285,
+          25.4643486069981,
+          26.00060143903829,
+          25.255111783044413,
+          25.559128626948223,
+          25.555847368901595,
+          25.64900039404165
+        ]
+      ],
+      "efficiency": 0.8897554539763679
+    },
+    "persistent_12": {
+      "mode": "persistent",
+      "nodes": 3,
+      "gpus": 12,
+      "pairs": 8,
+      "views": 1152,
+      "wall_seconds": 73.33806777000427,
+      "rank_wall_seconds": [
+        73.00202532112598,
+        73.2955818369519,
+        73.32975456898566
+      ],
+      "rank_start_offsets_s": [
+        0.0,
+        0.0009829998016357422,
+        0.008313179016113281
+      ],
+      "seconds_per_bundle": {
+        "n": 1152,
+        "mean": 0.7060571144556889,
+        "median": 0.6725261464889627,
+        "q25": 0.6662479032675037,
+        "q75": 0.6794603934977204,
+        "iqr": 0.013212490230216645,
+        "p95": 1.0596691597660537,
+        "minimum": 0.6366324000991881,
+        "maximum": 1.2118538790382445
+      },
+      "bundles_per_second": 15.708076787798536,
+      "pairs_per_hour": 392.7019196949634,
+      "processes": 12,
+      "rank_pair_seconds": [
+        [
+          9.495084865018725,
+          8.870339602930471,
+          8.992844787891954,
+          8.968757641967386,
+          8.924294451018795,
+          8.98128078901209,
+          8.874255080940202,
+          8.869946471881121
+        ],
+        [
+          9.440576871973462,
+          8.868095643003471,
+          8.89164286502637,
+          9.118575747008435,
+          8.924887496046722,
+          8.978285201010294,
+          8.922638174961321,
+          8.918309947941452
+        ],
+        [
+          9.489110636000987,
+          9.019648012996186,
+          8.938708656001836,
+          9.068165845994372,
+          8.92140837199986,
+          8.98086728999624,
+          8.970963834028225,
+          8.968366797023918
+        ]
+      ],
+      "efficiency": 0.8645478234238458
+    },
+    "persistent_16": {
+      "mode": "persistent",
+      "nodes": 4,
+      "gpus": 16,
+      "pairs": 8,
+      "views": 1152,
+      "wall_seconds": 72.21715593338013,
+      "rank_wall_seconds": [
+        71.88025104091503,
+        71.82017238903791,
+        72.21594659599941,
+        71.17065768199973
+      ],
+      "rank_start_offsets_s": [
+        0.0,
+        0.0015749931335449219,
+        0.001209259033203125,
+        0.01734471321105957
+      ],
+      "seconds_per_bundle": {
+        "n": 1152,
+        "mean": 0.7116417232834161,
+        "median": 0.6678449250757694,
+        "q25": 0.6494010347232688,
+        "q75": 0.6808509551919997,
+        "iqr": 0.03144992046873085,
+        "p95": 1.0706943524681265,
+        "minimum": 0.6247585009550676,
+        "maximum": 1.39827620703727
+      },
+      "bundles_per_second": 15.951888233631255,
+      "pairs_per_hour": 398.7972058407814,
+      "processes": 16,
+      "rank_pair_seconds": [
+        [
+          9.439736959990114,
+          8.621312635019422,
+          8.728196576004848,
+          8.768179260892794,
+          8.671432624105364,
+          8.678778832079843,
+          8.774455254897475,
+          9.118766775121912
+        ],
+        [
+          9.591991146910004,
+          8.769769001053646,
+          8.721240649931133,
+          9.067082260036841,
+          8.669998619006947,
+          8.678038774058223,
+          8.621437038993463,
+          8.720558666042052
+        ],
+        [
+          9.437756652012467,
+          8.71876279602293,
+          9.022857756994199,
+          8.81775409099646,
+          8.770420874003321,
+          8.828508930979297,
+          8.769184099975973,
+          8.81673541199416
+        ],
+        [
+          9.439800775959156,
+          8.66997774306219,
+          8.630607006023638,
+          8.768083779024892,
+          8.671926729031838,
+          8.720803431002423,
+          8.6700388120953,
+          8.66817841399461
+        ]
+      ],
+      "efficiency": 0.6584751162503311
+    }
+  },
+  "persistent_speedup": {
+    "1": 0.9901254127081828,
+    "4": 1.0316444898648591
+  },
+  "method": "Same eight full-window public replays. Fresh Blender per pair for cold trials. Persistent processes rebuild each pair scene. Includes GPU discovery, startup, rendering, local scratch writes, channel checks, atomic publish, manifest read and shutdown. Excludes input preparation, transfer, QC and cleanup. Across hosts, interleaved time shards and last finish minus first start after a barrier. One observation per setting on separate hosts, not a replicated statistical comparison."
+}

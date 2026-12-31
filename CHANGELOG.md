@@ -1,5 +1,24 @@
 # Changelog
 
+## [v1.1.0](https://github.com/sjmshsh/MeshForge/releases/tag/v1.1.0)
+
+### Added
+
+- Metric driving sequences, three original fixtures and pinned NVIDIA Cosmos-Drive-Dreams geometry ingestion with license, digest, projection and timing checks.
+- Paired low and raised vehicle roofs, persistent multi-node Cycles rendering, five registered channels, pixel ownership checks and visibility onset tracking.
+- RGB-only FCOS evaluation, parent-drive bootstrap intervals and four equal-budget training policies. The CLI adds `sequence-ingest`, `sequence-render` and `sequence-eval`.
+- A [4D technical report](docs/TECHNICAL_REPORT_V1_1.md), bilingual release guides and [three reproducible figures](docs/benchmarks/v1_1/README.md) with measured inputs.
+
+### Changed
+
+- The sanitizer inspects binary strings, PNG, JPEG, MP4, ZIP, TAR, JSON, JSON Lines, Parquet, embedded rights, the Git index and commit history. Use `--deep --since v1.0.0` for the release range or `--history` for all commits reachable from HEAD.
+- The package and runtime version are 1.1.0. The existing 3D snapshot schema stays at 1.0.0.
+
+### Measured results
+
+- All 124 selected pairs passed QC. Twelve camera pairs from 11 drives had paired onsets at 50% visibility. The mean visibility delay was +58.3 ms and the median was zero. One event explains the mean +16.7 ms change in detector lag.
+- Four nodes and 16 GPUs achieved 65.85% fixed-workload efficiency. The four training arms tied on 0.5 s recall with three eligible test drives. Targeting changed visible-frame recall by +1.37 percentage points versus diverse random swaps and increased false positives by 0.07450 per frame.
+
 ## [v1.0.0](https://github.com/sjmshsh/MeshForge/releases/tag/v1.0.0)
 
 ### Added

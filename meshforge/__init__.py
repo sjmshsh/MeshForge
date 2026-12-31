@@ -1,10 +1,10 @@
-"""MeshForge: Declarative Agentic 3D Data Factory."""
+"""MeshForge 3D data curation and 4D counterfactual replay."""
 
 from importlib import import_module
 
 from meshforge.contracts import AssetRecord, AssetSource, SalvageTier
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 __all__ = ["AssetRecord", "AssetSource", "SalvageTier", "annotate", "geometry", "synth"]
 
 
