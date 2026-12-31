@@ -437,12 +437,16 @@ def recompute_summary_from_items(items, manifest=None):
         if manifest is not None:
             raise ValueError("JSONL already contains a manifest")
         manifest, items = read_items(items)
+    # With python -m, the geometry schema inherits the package's manifest
+    # class, which is distinct from the copy loaded in __main__.
+    if getattr(manifest, "task", None) == "gen3d":
+        from meshforge.eval.gen3d_replay import GeometryManifest, geometry_summary
+
+        if not isinstance(manifest, GeometryManifest):
+            raise TypeError("A geometry manifest is required")
+        return geometry_summary(manifest, list(items))
     if not isinstance(manifest, EvalRunManifest):
         raise TypeError("A run manifest is required")
-    if getattr(manifest, "task", None) == "gen3d":
-        from meshforge.eval.gen3d_replay import geometry_summary
-
-        return geometry_summary(manifest, list(items))
     rows = sorted(items, key=lambda r: (r.kind, r.source_id, r.seed, r.arm, r.item_id))
     counts = _validate(manifest, rows)
     options = {"replicates": manifest.replicates, "seed": manifest.bootstrap_seed}

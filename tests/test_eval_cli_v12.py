@@ -1,6 +1,8 @@
 """CPU-only paired geometry, export and CLI integration checks."""
 
 import json
+import subprocess
+import sys
 from itertools import product
 
 import numpy as np
@@ -201,6 +203,18 @@ def test_geometry_replays_raw_logs_with_single_frozen_base(sealed):
         summary.read_text() == json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + "\n"
     )
     assert CliRunner().invoke(app, ["eval-calibrate", str(sealed)]).exit_code == 1
+
+
+def test_geometry_module_replay_matches_cli_bytes(sealed):
+    output = sealed.with_suffix(".json")
+    result = CliRunner().invoke(app, ["eval-replay", str(sealed), "--output", str(output)])
+    assert result.exit_code == 0, result.output
+    module = subprocess.run(
+        [sys.executable, "-m", "meshforge.eval.replay", str(sealed)],
+        check=True,
+        capture_output=True,
+    )
+    assert module.stdout == output.read_bytes()
 
 
 def test_geometry_rejects_crossed_masks_and_unpaired_schedules(sealed):
