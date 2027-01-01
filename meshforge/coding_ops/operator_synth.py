@@ -9,6 +9,7 @@ The host reimports every staged branch and retains the original on any failure.
 from __future__ import annotations
 
 import ast
+import copy
 import hashlib
 import inspect
 import json
@@ -19,6 +20,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 from collections.abc import Callable, Mapping
 from dataclasses import asdict, dataclass, replace
 from fractions import Fraction
@@ -33,8 +35,12 @@ from meshforge.coding_ops.cluster_miner import (
     DEBRIS,
     DUPLICATE,
     FAMILIES,
+    INDEX_COUNTS,
+    INDEX_LIMIT,
     NORMALS,
+    REPEATED,
     UV,
+    ZERO_AREA,
     ClusterKey,
     ClusterSplit,
     mechanism_allowed,
@@ -70,6 +76,8 @@ _FIELDS = frozenset(
         "tiny_island_ratio",
         "has_textures",
         "material_count",
+        "indexed_static",
+        *INDEX_COUNTS.values(),
     ]
 ).union(*COUNTEREXAMPLES.values())
 _ACTIONS = {
@@ -78,6 +86,8 @@ _ACTIONS = {
     AXIS: "undo_axis",
     DEBRIS: "drop_shell",
     DUPLICATE: "drop_shell",
+    ZERO_AREA: "drop_zero_area",
+    REPEATED: "deduplicate_triangles",
 }
 _IMPORTS = {
     "math": {"isfinite", "fabs", "sqrt"},
@@ -232,6 +242,10 @@ def reference_operator(target: ClusterKey | str) -> SynthesizedOperatorSpec:
         DUPLICATE: "duplicate_export and translated_match",
         AXIS: "axis_mismatch and axis_mapping_verified",
         DEBRIS: "nonfunctional_debris and disconnected and area_fraction < 0.0001 and volume_fraction < 0.0001",
+        **{
+            k: f"indexed_static and {v} > 0 and {v} <= face_count * {INDEX_LIMIT}"
+            for k, v in INDEX_COUNTS.items()
+        },
     }[family]
     return SynthesizedOperatorSpec(
         "expert." + family,
@@ -240,7 +254,7 @@ def reference_operator(target: ClusterKey | str) -> SynthesizedOperatorSpec:
         " or ".join(COUNTEREXAMPLES[family]),
         _ACTIONS[family] + "()",
         2.0 if family == AXIS else 0.0,
-        0.5 if family in (DUPLICATE, DEBRIS) else 0.0,
+        INDEX_LIMIT if family in INDEX_COUNTS else 0.5 if family in (DUPLICATE, DEBRIS) else 0.0,
     )
 
 
@@ -301,10 +315,33 @@ def synthesize_operator(
             "map_vertices(x,y,z)",
         ],
     }
+    if key.defect_signature in INDEX_COUNTS:
+        prompt.update(
+            task=(
+                "Return a single JSON object, no markdown. Write an idempotent Python "
+                "operator for the target across different mesh sizes. operator_id and version "
+                "are short ASCII identifier strings. Use two boolean expression strings with "
+                "bare field names. trigger_predicate_code must require positive evidence. "
+                "reject_predicate_code must reject ANY listed counterexample. transform_code "
+                "must be one allowed Python call as a string. Both limits are JSON numbers."
+            ),
+            rules=(
+                "Only edit indexed static geometry, remove at most 1 percent of total faces, "
+                "zero displacement. Never touch a positive-area sliver, an opposite winding, "
+                "a different UV seam or a different primitive. Zero area is proved exactly. "
+                "Repetition requires identical oriented indices in the same primitive. "
+                "Never merge transparent layers. Do not match individual example counts."
+            ),
+            telemetry=sorted(set.intersection(*(set(e) for e in examples))),
+            actions=[_ACTIONS[f] + "()" for f in INDEX_COUNTS],
+        )
     answer = backend(json.dumps(prompt, sort_keys=True, allow_nan=False))
     if not isinstance(answer, str) or len(answer) > 16384:
         raise ValueError("invalid completion")
-    data = json.loads(answer)
+    # Local chat templates often enclose the entire object in one JSON fence.
+    # Never search arbitrary surrounding text for a usable program.
+    fenced = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", answer.strip(), re.DOTALL)
+    data = json.loads(fenced[1] if fenced else answer)
     if not isinstance(data, dict) or set(data) != set(prompt["fields"]):
         raise ValueError("unexpected completion schema")
     return SynthesizedOperatorSpec(target_cluster=key, **data)
@@ -425,6 +462,11 @@ def _worker():
             for attr in ("v", "ids", "n", "t"):
                 if attr in mesh:
                     mesh[attr] = [mesh[attr][i] for i in ids]
+        elif name in ("drop_zero_area", "deduplicate_triangles"):
+            for i, rows in enumerate(params[name]):
+                drop = set(rows)
+                part = mesh["primitives"][i]
+                mesh["primitives"][i] = [f for j, f in enumerate(part) if j not in drop]
         else:
             raise ValueError("invalid step")
 
@@ -513,6 +555,16 @@ class _Surface:
     color: np.ndarray | None = None
 
 
+def _glb_chunks(data):
+    magic, version, total, size, kind = struct.unpack_from("<4sIII4s", data)
+    _require((magic, version, total, kind) == (b"glTF", 2, len(data), b"JSON"), "invalid_glb")
+    doc = json.loads(data[20 : 20 + size])
+    length, kind = struct.unpack_from("<I4s", data, 20 + size)
+    binary = memoryview(data)[28 + size :]
+    _require(kind == b"BIN\0" and length == len(binary), "invalid_glb_buffer")
+    return doc, binary
+
+
 def _read_surface(data, suffix):
     """Lossless subset. Reject complex scenes instead of flattening them or
     resolving external material, buffer or texture URIs in the evaluator.
@@ -538,12 +590,7 @@ def _read_surface(data, suffix):
         return _Surface({"v": v, "f": f, "ids": list(range(len(v)))}, write_obj, {})
 
     _require(suffix == ".glb", "unsupported_format")
-    magic, version, total, size, kind = struct.unpack_from("<4sIII4s", data)
-    _require((magic, version, total, kind) == (b"glTF", 2, len(data), b"JSON"), "invalid_glb")
-    doc = json.loads(data[20 : 20 + size])
-    length, kind = struct.unpack_from("<I4s", data, 20 + size)
-    binary = data[28 + size :]
-    _require(kind == b"BIN\0" and length == len(binary), "invalid_glb_buffer")
+    doc, binary = _glb_chunks(data)
     _require(
         len(doc["buffers"]) == len(doc["meshes"]) == 1
         and all("uri" not in x for x in doc["buffers"] + doc.get("images", []))
@@ -672,6 +719,257 @@ def _read_surface(data, suffix):
         material.get("doubleSided", False),
         arrays.get("COLOR_0"),
     )
+
+
+def _collinear(triangle):
+    """Prove exact collinearity of the original finite float32 coordinates."""
+    p, q, r = [list(map(Fraction, xyz.tolist())) for xyz in triangle]
+    a = [x - y for x, y in zip(q, p)]
+    b = [x - y for x, y in zip(r, p)]
+    return all(a[i] * b[i - 1] == b[i] * a[i - 1] for i in range(3))
+
+
+def _index_rows(vertices, faces):
+    # The floating filter only nominates candidates. A rounded zero can be
+    # a positive-area sliver, so confirm with rational arithmetic.
+    p, q, r = vertices[faces].astype(float).transpose(1, 0, 2)
+    candidates = np.flatnonzero(~np.cross(q - p, r - p).any(axis=1))
+    _require(len(candidates) <= 8192, "zero_area_budget")
+    zero = [int(i) for i in candidates if _collinear(vertices[faces[i]])]
+    # Rotate to the lowest corner without reversing winding. Never compare
+    # indices from different primitives, even when the material is identical.
+    rotated = (faces.argmin(axis=1)[:, None] + np.arange(3)) % 3
+    oriented = np.take_along_axis(faces, rotated, axis=1)
+    keys = np.ascontiguousarray(oriented).view(f"V{3 * faces.itemsize}")
+    repeated = np.ones(len(faces), dtype=bool)
+    repeated[np.unique(keys, return_index=True)[1]] = False
+    repeated[zero] = False
+    return zero, np.flatnonzero(repeated).tolist()
+
+
+class _IndexedScene:
+    """Static indexed GLB. Keep node transforms, instances and primitive boundaries.
+
+    A shared buffer view can be read, but a changed accessor must have a
+    unique owner. Relocate its payload rather than editing another channel.
+    """
+
+    def __init__(self, data):
+        self.doc, binary = _glb_chunks(data)
+        doc, n = self.doc, len(binary)
+        _require(
+            len(doc["buffers"]) == 1
+            and 0 <= n - doc["buffers"][0]["byteLength"] <= 3
+            and not any("uri" in x for x in doc["buffers"] + doc.get("images", []))
+            and not any(doc.get(k) for k in ("skins", "animations"))
+            and all(
+                k.startswith("KHR_materials_") or k == "KHR_texture_transform"
+                for k in doc.get("extensionsUsed", []) + doc.get("extensionsRequired", [])
+            ),
+            "unsupported_scene",
+        )
+        self.views = []
+        for view in doc["bufferViews"]:
+            pos = view.get("byteOffset", 0)
+            end = pos + view["byteLength"]
+            _require(view["buffer"] == 0 and 0 <= pos < end <= n, "invalid_view")
+            self.views.append(binary[pos:end])
+        # Bound amplification if many views point at the same bytes.
+        _require(sum(map(len, self.views)) <= 2 * n, "view_budget")
+        for image in doc.get("images", []):
+            _require(0 <= image["bufferView"] < len(self.views), "bad_image_view")
+        self.parts = [p for m in doc["meshes"] for p in m["primitives"]]
+        _require(0 < len(self.parts) <= 4096, "invalid_primitive_count")
+        self.arrays = {}
+        self.faces = []
+        self.rows = {ZERO_AREA: [], REPEATED: []}
+        count = vertices = 0
+        unsafe = blended = empty = False
+        for part in self.parts:
+            _require(
+                part.get("mode", 4) == 4
+                and "indices" in part
+                and not part.get("targets")
+                and not part.get("extensions"),
+                "unsupported_primitive",
+            )
+            attrs = part["attributes"]
+            _require(
+                len(attrs) <= 32
+                and all(
+                    re.fullmatch("POSITION|NORMAL|TANGENT|(?:TEXCOORD|COLOR)_[0-9]+", k)
+                    for k in attrs
+                ),
+                "unsupported_attribute",
+            )
+            xyz = self._array(attrs["POSITION"])
+            indices = self._array(part["indices"])
+            count += len(indices) // 3
+            vertices += len(xyz)
+            _require(
+                xyz.shape[1] == 3
+                and xyz.dtype.kind == "f"
+                and indices.shape[1] == 1
+                and indices.dtype.kind == "u"
+                and len(indices) % 3 == 0
+                and indices.max() < len(xyz)
+                and count <= 500_000
+                and vertices <= 1_500_000,
+                "invalid_index_budget",
+            )
+            for key, i in attrs.items():
+                if key != "POSITION":
+                    _require(len(self._array(i)) == len(xyz), "invalid_attribute_count")
+            mat = {}
+            if "material" in part:
+                _require(0 <= part["material"] < len(doc["materials"]), "invalid_material")
+                mat = doc["materials"][part["material"]]
+            blended |= mat.get("alphaMode", "OPAQUE") != "OPAQUE" or any(
+                key in mat.get("extensions", {})
+                for key in ("KHR_materials_transmission", "KHR_materials_volume")
+            )
+            faces = indices.reshape(-1, 3)
+            self.faces.append(faces)
+            zero, repeated = _index_rows(xyz, faces)
+            self.rows[ZERO_AREA].append(zero)
+            self.rows[REPEATED].append(repeated)
+            empty |= len(zero) == len(faces)
+            # Compact only newly orphaned attributes. Refuse pre-existing
+            # loose vertices so they cannot be silently deleted as collateral.
+            unsafe |= len(np.unique(faces)) != len(xyz)
+        self.facts = {
+            "indexed_static": True,
+            "face_count": count,
+            "vertex_count": vertices,
+            "material_count": len(doc.get("materials", [])),
+            "has_textures": bool(doc.get("textures")),
+            "has_uv": any("TEXCOORD_0" in p["attributes"] for p in self.parts),
+            "empty_primitive": empty,
+            "unsafe_compaction": unsafe,
+            "blended_material": blended,
+            "dynamic_geometry": False,
+            **{field: sum(map(len, self.rows[k])) for k, field in INDEX_COUNTS.items()},
+        }
+
+    def _array(self, i):
+        _require(type(i) is int and i >= 0 and i not in self.arrays, "shared_accessors")
+        a = self.doc["accessors"][i]
+        j = a["bufferView"]
+        _require(
+            0 <= j < len(self.views)
+            and not a.get("sparse")
+            and not (a.get("normalized") and a["type"] == "SCALAR"),
+            "unsupported_accessor",
+        )
+        dt = np.dtype({5121: "u1", 5123: "<u2", 5125: "<u4", 5126: "<f4"}[a["componentType"]])
+        width = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[a["type"]]
+        stride = self.doc["bufferViews"][j].get("byteStride", dt.itemsize * width)
+        offset = a.get("byteOffset", 0)
+        _require(
+            0 < a["count"] <= 1_500_000
+            and offset >= 0
+            and stride >= width * dt.itemsize
+            and offset + (a["count"] - 1) * stride + dt.itemsize * width <= len(self.views[j]),
+            "invalid_accessor",
+        )
+        arr = np.ndarray((a["count"], width), dt, self.views[j], offset, (stride, dt.itemsize))
+        _require(np.isfinite(arr).all(), "nonfinite_channel")
+        self.arrays[i] = arr
+        return arr
+
+    @property
+    def mesh(self):
+        return {"primitives": [f.tolist() for f in self.faces]}
+
+    @property
+    def params(self):
+        return {_ACTIONS[k]: v for k, v in self.rows.items()}
+
+    def encode(self, proposal):
+        doc = copy.deepcopy(self.doc)
+        views = list(self.views)
+        owners = Counter(a.get("bufferView") for a in doc["accessors"] + doc.get("images", []))
+
+        def write(i, values):
+            a = doc["accessors"][i]
+            j = a["bufferView"]
+            if owners[j] > 1 or len(views[j]) != self.arrays[i].nbytes:
+                a["bufferView"] = j = len(views)
+                doc["bufferViews"].append({"buffer": 0})
+                views.append(None)
+                a.pop("byteOffset", None)
+            doc["bufferViews"][j].pop("byteStride", None)
+            views[j] = values.tobytes()
+            a["count"] = len(values)
+            for key, fn in (("min", np.min), ("max", np.max)):
+                if key in a:
+                    a[key] = fn(values, axis=0).tolist()
+
+        for p, old, raw in zip(self.parts, self.faces, proposal["primitives"], strict=True):
+            f = np.asarray(raw)
+            _require(
+                f.ndim == 2
+                and f.shape[1] == 3
+                and f.dtype.kind in "iu"
+                and f.min() >= 0
+                and f.max() <= old.max(),
+                "invalid_proposed_faces",
+            )
+            if np.array_equal(f, old):
+                continue
+            if len(np.unique(f)) < len(np.unique(old)):
+                ids, inv = np.unique(f, return_inverse=True)
+                for i in p["attributes"].values():
+                    write(i, self.arrays[i][ids])
+                f = inv.reshape(-1, 3)
+            write(p["indices"], f.astype(old.dtype).reshape(-1, 1))
+        buf = bytearray()
+        for view, payload in zip(doc["bufferViews"], views, strict=True):
+            view.update(byteOffset=len(buf), byteLength=len(payload))
+            buf.extend(payload)
+            buf.extend(b"\0" * (-len(buf) % 4))
+        doc["buffers"][0]["byteLength"] = len(buf)
+        head = json.dumps(doc, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+        head += b" " * (-len(head) % 4)
+        return (
+            struct.pack("<4sIII4s", b"glTF", 2, 28 + len(head) + len(buf), len(head), b"JSON")
+            + head
+            + struct.pack("<I4s", len(buf), b"BIN\0")
+            + buf
+        )
+
+    def verify(self, after, spec):
+        """Check retained *ordered corners* in every channel on reimport.
+
+        Identical positions and corner attributes imply identical UV Jacobians
+        and projected positions on all retained faces, including open surfaces.
+        """
+        family = spec.target_cluster.defect_signature
+        n = self.facts["face_count"]
+        delta = self.facts[INDEX_COUNTS[family]]
+        _require(delta / n <= spec.max_face_change_ratio, "face_change_limit")
+        _require(after.facts[INDEX_COUNTS[family]] == 0, "target_unresolved")
+        for key in ("nodes", "scenes", "meshes", "materials", "textures", "samplers", "images"):
+            _require(self.doc.get(key) == after.doc.get(key), "scene_regression")
+        for image in self.doc.get("images", []):
+            j = image["bufferView"]
+            _require(self.views[j] == after.views[j], "texture_regression")
+        for part, f, g, rows in zip(
+            self.parts, self.faces, after.faces, self.rows[family], strict=True
+        ):
+            retained = np.delete(f, rows, axis=0)
+            ids = np.unique(retained)
+            compacted = len(ids) < len(np.unique(f))
+            _require(np.array_equal(ids[g] if compacted else g, retained), "unexpected_faces")
+            for i in part["attributes"].values():
+                expected = self.arrays[i][ids] if compacted else self.arrays[i]
+                _require(np.array_equal(expected, after.arrays[i]), "attribute_regression")
+        return {"removed_faces": delta, "retained_faces": n - delta, "max_reprojection_error": 0.0}
+
+
+def audit_indexed_glb(data: bytes) -> dict:
+    """Audit the surviving branch without image decoding, URI resolution or scene flattening."""
+    return _IndexedScene(data).facts
 
 
 def _intersections(vertices, faces):
@@ -956,6 +1254,7 @@ class SynthesizedOperator(BaseOp):
     Supply trusted evidence in record.extra["operator_evidence"]. Non-geometric
     authorizations must include source_sha256 for the exact input branch. The
     verifier supports static single-primitive embedded GLB and triangle-only OBJ.
+    Index-only repairs also support multiple independent embedded GLB primitives.
     Optional independent_check(path) runs on both files and must return watertight,
     self_intersection_ratio, uv_jacobian_ratio and reprojection_error.
     """
@@ -1015,8 +1314,16 @@ class SynthesizedOperator(BaseOp):
             evidence = surviving_audit(record.to_dict())
             branch = evidence.get("source_sha256")
             _require(branch is None or branch == digest, "stale_provenance")
-            before = _read_surface(data, suffix)
-            facts, params = _measure(before, family, evidence)
+            indexed = family in INDEX_COUNTS
+            if indexed:
+                _require(suffix == ".glb", "unsupported_format")
+                before = _IndexedScene(data)
+                facts, params = before.facts.copy(), before.params
+                for key in COUNTEREXAMPLES[family]:
+                    facts[key] |= bool(evidence.get(key))
+            else:
+                before = _read_surface(data, suffix)
+                facts, params = _measure(before, family, evidence)
             self.output_dir.mkdir(parents=True, exist_ok=True)
             with tempfile.TemporaryDirectory(dir=self.output_dir) as folder:
                 temp = Path(folder)
@@ -1032,9 +1339,10 @@ class SynthesizedOperator(BaseOp):
                         self.memory_mb,
                     )
 
-                status, proposal = replay(facts, params, before.mesh)
+                original = before.mesh
+                status, proposal = replay(facts, params, original)
                 event["triggered"] = status == "triggered"
-                event["attempted_mutation"] = proposal != before.mesh
+                event["attempted_mutation"] = proposal != original
                 _require(status == "triggered", status)
                 _require(event["attempted_mutation"], "no_change")
                 _require(not negative_control, "negative_control_mutation")
@@ -1043,21 +1351,31 @@ class SynthesizedOperator(BaseOp):
                     and record.extra.get("decision") != "accepted",
                     "already_accepted",
                 )
-                _require(family == NORMALS or branch == digest, "missing_provenance")
+                _require(indexed or family == NORMALS or branch == digest, "missing_provenance")
                 _require(mechanism_allowed(family, facts), "unverified_target")
                 stage = temp / ("branch" + suffix)
                 staged = before.encode(proposal)
                 stage.write_bytes(staged)
-                after = _read_surface(stage.read_bytes(), suffix)
-                axis_target = None
-                if family == AXIS:
-                    axis_target = np.asarray(before.mesh["v"]) @ np.asarray(params["rotation"]).T
-                post, next_params = _measure(after, family, evidence, axis_target)
-                _, second = replay(post, next_params, after.mesh)
-                _require(second == after.mesh, "not_idempotent")
+                if indexed:
+                    after = _IndexedScene(stage.read_bytes())
+                    post, next_params = after.facts, after.params
+                else:
+                    after = _read_surface(stage.read_bytes(), suffix)
+                    axis_target = None
+                    if family == AXIS:
+                        axis_target = (
+                            np.asarray(before.mesh["v"]) @ np.asarray(params["rotation"]).T
+                        )
+                    post, next_params = _measure(after, family, evidence, axis_target)
+                reloaded = after.mesh
+                _, second = replay(post, next_params, reloaded)
+                _require(second == reloaded, "not_idempotent")
+                event["idempotent"] = True
                 _require(not mechanism_allowed(family, post), "target_unresolved")
-                event["metrics"] = _verify(
-                    before, after, spec, facts, post, params, proposal["ids"]
+                event["metrics"] = (
+                    before.verify(after, spec)
+                    if indexed
+                    else _verify(before, after, spec, facts, post, params, proposal["ids"])
                 )
                 if self.independent_check is not None:
                     _external_metrics(self.independent_check, source, stage)
@@ -1150,6 +1468,42 @@ def evaluate_cohort(
     }
 
 
+def paired_acceptance(baseline: Mapping[str, bool], candidate: Mapping[str, bool]):
+    """Compare one decision per independent lineage on identical locked IDs.
+
+    The two discordant cell probabilities have marginal binomial intervals.
+    Subtract simultaneous 97.5% Clopper-Pearson bounds for a conservative
+    paired 95% interval, including trials with no discordances.
+    """
+    from scipy.stats import beta
+
+    _require(bool(baseline) and baseline.keys() == candidate.keys(), "unmatched_lineage")
+    _require(
+        all(type(x) is bool for arm in (baseline, candidate) for x in arm.values()),
+        "missing_decision",
+    )
+    n = len(baseline)
+    wins = sum(candidate[k] and not old for k, old in baseline.items())
+    losses = sum(old and not candidate[k] for k, old in baseline.items())
+
+    def bounds(k):
+        return (
+            0.0 if not k else float(beta.ppf(0.0125, k, n - k + 1)),
+            1.0 if k == n else float(beta.ppf(0.9875, k + 1, n - k)),
+        )
+
+    low, high = bounds(wins)
+    left, right = bounds(losses)
+    return {
+        "n": n,
+        "wins": wins,
+        "losses": losses,
+        "net": wins - losses,
+        "gain_pp": 100 * (wins - losses) / n,
+        "ci95_pp": (100 * (low - right), 100 * (high - left)),
+    }
+
+
 def cost_ledger(fixed, per_asset, replay, net_unique: Mapping[int, tuple[int, int]]):
     """Exact costs. For each N give (operator, per-asset L2) net accepted
     unique counts after subtracting baseline-only wins. None means no benefit.
@@ -1166,9 +1520,16 @@ def cost_ledger(fixed, per_asset, replay, net_unique: Mapping[int, tuple[int, in
         rows[n] = {
             "operator_total": total,
             "l2_total": baseline,
+            "operator_per_input": total / n,
+            "l2_per_input": a,
             "operator_net": op,
             "l2_net": l2,
             "operator_per_net": total / op if op > 0 else None,
             "l2_per_net": baseline / l2 if l2 > 0 else None,
         }
-    return {"break_even": fixed / (a - b) if equal and a > b else None, "scenarios": rows}
+    crossing = fixed / (a - b) if a > b else None
+    return {
+        "input_break_even": crossing,
+        "break_even": crossing if equal else None,
+        "scenarios": rows,
+    }

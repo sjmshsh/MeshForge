@@ -32,11 +32,19 @@ from meshforge.coding_ops.cluster_miner import (
     DEBRIS,
     DUPLICATE,
     NORMALS,
+    REPEATED,
     TINY,
     UV,
+    ZERO_AREA,
     mechanism_allowed,
 )
-from meshforge.coding_ops.operator_synth import _geometry, _read_surface
+from meshforge.coding_ops.operator_synth import (
+    _geometry,
+    _index_rows,
+    _read_surface,
+    audit_indexed_glb,
+    paired_acceptance,
+)
 from meshforge.contracts import AssetRecord
 from meshforge.ops.base import BaseOp, list_ops
 
@@ -691,3 +699,150 @@ def test_exact_economics_unequal_yields_and_no_gain():
     assert result["scenarios"][100]["operator_total"] == 101
     with pytest.raises(ValueError):
         cost_ledger(-1, 1, 2, counts)
+
+
+def _index_fixture(*, repeated=False, collinear=False, alpha="OPAQUE", shared=False):
+    """Two primitives with identical local indices and an embedded texture."""
+    png, _ = _textured_glb()
+    n = struct.unpack_from("<I", png, 12)[0]
+    doc = json.loads(png[20 : 20 + n])
+    image = doc["bufferViews"][-1]
+    start = n + 28 + image["byteOffset"]
+    texture = png[start : start + image["byteLength"]]
+    doc["bufferViews"], doc["accessors"] = [], []
+    doc["materials"][0]["alphaMode"] = alpha
+    doc["nodes"][0]["scale"] = [-1, 2, 1]
+    payload = bytearray()
+
+    def add(data, kind):
+        index = len(doc["accessors"])
+        array = np.asarray(data, dtype="<u2" if kind == "SCALAR" else "<f4")
+        doc["accessors"].append(
+            {
+                "bufferView": index,
+                "count": len(array),
+                "componentType": 5123 if kind == "SCALAR" else 5126,
+                "type": kind,
+            }
+        )
+        doc["bufferViews"].append(
+            {"buffer": 0, "byteOffset": len(payload), "byteLength": array.nbytes}
+        )
+        payload.extend(array.tobytes())
+        payload.extend(b"\0" * (-len(payload) % 4))
+        return index
+
+    parts = []
+    for i in range(2):
+        xyz = [[0, 0, 0]] + [[1, j, 0] for j in range(62)]
+        faces = [[0, j, j + 1] for j in range(1, 62)]
+        faces.append([0, 2, 1])  # opposite winding is intentional
+        if i == 1 and collinear:
+            xyz.append([1, 0.5, 0])
+            faces.insert(8, [1, len(xyz) - 1, 2])
+        if i == 0 and repeated:
+            faces.insert(37, [2, 0, 1])  # cyclic shift of first triangle
+        pos = add(xyz, "VEC3")
+        uv = add(np.asarray(xyz)[:, :2] / 64, "VEC2")
+        indices = add(np.ravel(faces), "SCALAR")
+        parts.append(
+            {"attributes": {"POSITION": pos, "TEXCOORD_0": uv}, "indices": indices, "material": 0}
+        )
+    if shared:
+        # Distinct index accessors in one shared view, as in many raw GLBs.
+        first, last = (p["indices"] for p in parts)
+        src, dst = (doc["bufferViews"][j] for j in (first, last))
+        doc["accessors"][last].update(
+            bufferView=first, byteOffset=dst["byteOffset"] - src["byteOffset"]
+        )
+        src["byteLength"] = dst["byteOffset"] + dst["byteLength"] - src["byteOffset"]
+    doc["meshes"][0]["primitives"] = parts
+    doc["images"][0]["bufferView"] = len(doc["bufferViews"])
+    doc["bufferViews"].append({"buffer": 0, "byteOffset": len(payload), "byteLength": len(texture)})
+    payload.extend(texture)
+    payload.extend(b"\0" * (-len(payload) % 4))
+    doc["buffers"][0]["byteLength"] = len(payload)
+    header = json.dumps(doc, sort_keys=True, separators=(",", ":")).encode()
+    header += b" " * (-len(header) % 4)
+    return (
+        struct.pack("<4sIII4s", b"glTF", 2, 28 + len(payload) + len(header), len(header), b"JSON")
+        + header
+        + struct.pack("<I4s", len(payload), b"BIN\0")
+        + payload
+    )
+
+
+@pytest.mark.parametrize("family", [ZERO_AREA, REPEATED])
+def test_indexed_corner_recovery_and_replay(tmp_path, family):
+    clean = _index_fixture()
+    blob = _index_fixture(collinear=family == ZERO_AREA, repeated=family == REPEATED)
+    facts = audit_indexed_glb(blob)
+    assert facts["face_count"] == 125 and mechanism_allowed(family, facts)
+    assert not mechanism_allowed(family, {**facts, "face_count": 99})
+    assert not mechanism_allowed(family, {**facts, "empty_primitive": None})
+    assert not mechanism_allowed(family, audit_indexed_glb(clean))
+    row = _record(tmp_path, blob, {})
+    op = SynthesizedOperator(reference_operator(family), tmp_path / "branches")
+    result = op.process(row)
+    event = _event(result)
+    assert event["changed"] and event["idempotent"], event
+    assert event["metrics"]["removed_faces"] == 1
+    assert Path(result.repair.repaired_mesh_path).read_bytes() == clean
+    assert Path(row.mesh_path).read_bytes() == blob
+    second = op.process(_record(tmp_path, clean, {}, key="clean"))
+    assert _event(second)["reason"] == "not_triggered"
+
+
+def test_indexed_shared_view_and_ineligible_edits(tmp_path):
+    op = SynthesizedOperator(reference_operator(REPEATED), tmp_path / "out")
+    _rejected(op, _record(tmp_path, _index_fixture(), {"repeated_count": 2}), "not_triggered")
+    blended = _record(tmp_path, _index_fixture(repeated=True, alpha="BLEND"), {})
+    _rejected(op, blended, "reject_predicate")
+    forced = replace(op.spec, reject_predicate_code="False", code_sha256="")
+    _rejected(SynthesizedOperator(forced, tmp_path / "out"), blended, "unverified_target")
+    mixed = _record(tmp_path, _index_fixture(repeated=True, collinear=True), {})
+    overreach = replace(
+        op.spec, transform_code="deduplicate_triangles()\ndrop_zero_area()", code_sha256=""
+    )
+    _rejected(SynthesizedOperator(overreach, tmp_path / "out"), mixed, "unexpected_faces")
+    shared = _record(tmp_path, _index_fixture(repeated=True, shared=True), {})
+    _rejected(op, shared, "negative_control_mutation", negative_control=True)
+    result = op.process(shared)
+    assert _event(result)["changed"], _event(result)
+    assert (
+        audit_indexed_glb(Path(result.repair.repaired_mesh_path).read_bytes())["repeated_count"]
+        == 0
+    )
+
+
+def test_indexed_exact_area_not_float_threshold():
+    # A nonzero float32 height below a typical geometric epsilon is still real.
+    v = np.array([[0, 0, 0], [1, 0, 0], [1, 1e-30, 0], [1, 0, 0]], dtype=np.float32)
+    f = np.array([[0, 1, 2], [0, 3, 2], [1, 2, 0], [2, 1, 0], [0, 1, 3]])
+    assert _index_rows(v, f) == ([4], [2])
+
+
+def test_fenced_local_json_is_still_schema_checked(split):
+    raw = json.dumps(_reply(split.cluster.key))
+    spec = synthesize_operator(split, lambda prompt: f"```json\n{raw}\n```")
+    assert spec.operator_id == "offline-test"
+    with pytest.raises(ValueError):
+        synthesize_operator(split, lambda prompt: f"```json\n{raw}\n```\nmore")
+
+
+def test_paired_acceptance_counts_losses_and_keeps_uncertainty():
+    old = {"a": False, "b": True, "c": False, "d": False}
+    new = {"a": True, "b": False, "c": True, "d": False}
+    pair = paired_acceptance(old, new)
+    assert (pair["wins"], pair["losses"], pair["gain_pp"]) == (2, 1, 25.0)
+    assert pair["ci95_pp"][0] < 25 < pair["ci95_pp"][1]
+    tie = paired_acceptance(old, old)
+    assert tie["ci95_pp"][0] < 0 < tie["ci95_pp"][1]
+    with pytest.raises(ValueError, match="unmatched"):
+        paired_acceptance(old, {"a": True})
+    with pytest.raises(ValueError, match="missing_decision"):
+        paired_acceptance(old, {**old, "a": None})
+    result = cost_ledger(2, 1, "0.25", {n: (n, 0) for n in (50, 100, 500)})
+    assert result["break_even"] is None
+    assert result["input_break_even"] == Fraction(8, 3)
+    assert result["scenarios"][100]["operator_per_input"] == Fraction(27, 100)

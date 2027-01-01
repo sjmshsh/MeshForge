@@ -22,7 +22,11 @@ UV = "uv_texture_slot_mismatch"
 DUPLICATE = "duplicate_offset_shells"
 AXIS = "bad_axis_transform"
 DEBRIS = "orphan_loose_floaters"
-FAMILIES = (NORMALS, UV, DUPLICATE, AXIS, DEBRIS)
+ZERO_AREA = "exact_zero_area_triangles"
+REPEATED = "repeated_oriented_index_triangles"
+INDEX_COUNTS = {ZERO_AREA: "zero_area_count", REPEATED: "repeated_count"}
+INDEX_LIMIT = 0.01
+FAMILIES = (NORMALS, UV, DUPLICATE, AXIS, DEBRIS, ZERO_AREA, REPEATED)
 TINY = 1e-4
 COUNTEREXAMPLES = {
     NORMALS: ("open_boundary", "thin_sheet", "cloth", "double_sided", "nested_cavity"),
@@ -30,6 +34,8 @@ COUNTEREXAMPLES = {
     DUPLICATE: ("symmetric_parts", "cabinet_doors", "functional_part"),
     AXIS: ("pca_guess", "ambiguous_axis", "symmetric_parts"),
     DEBRIS: ("functional_part", "symmetric_parts", "cabinet_doors"),
+    ZERO_AREA: ("empty_primitive", "unsafe_compaction", "dynamic_geometry"),
+    REPEATED: ("empty_primitive", "blended_material", "dynamic_geometry"),
 }
 
 
@@ -115,6 +121,15 @@ def mechanism_allowed(family: str, facts: dict) -> bool:
     """Require positive evidence, even for explicitly labelled rows."""
     if any(facts.get(k) for k in COUNTEREXAMPLES[family]):
         return False
+    if family in INDEX_COUNTS:
+        n, k = facts.get("face_count"), facts.get(INDEX_COUNTS[family])
+        return (
+            facts.get("indexed_static") is True
+            and all(facts.get(key) is False for key in COUNTEREXAMPLES[family])
+            and type(k) is int
+            and type(n) is int
+            and 0 < k <= n * INDEX_LIMIT
+        )
     if family == NORMALS:
         v = facts.get("signed_volume")
         return (
