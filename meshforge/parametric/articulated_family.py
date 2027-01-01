@@ -40,6 +40,16 @@ from scipy.spatial.transform import Rotation
 
 Family = Literal["cabinet_door", "drawer_unit", "flip_lid_box"]
 Label = Literal["body", "door", "drawer", "lid", "handle", "shelf", "leg"]
+PART_CLASSES = ("body", "moving_panel", "handle")
+PART_CLASS_ID = {
+    "body": 0,
+    "shelf": 0,
+    "leg": 0,
+    "door": 1,
+    "drawer": 1,
+    "lid": 1,
+    "handle": 2,
+}
 Vec = tuple[float, float, float]
 Params = dict[str, float | int]
 Schema = dict[str, tuple[float | int, float | int]]
@@ -130,6 +140,172 @@ class ArticulatedInstance:
             key: self.parts[key].mesh.copy().apply_transform(matrix)
             for key, matrix in self.transforms(state).items()
         }
+
+
+def counterfactual_render_spec(
+    obj: ArticulatedInstance,
+    *,
+    directions: tuple[Vec, ...] = ((0.62, -1, 0.46), (-0.75, -1, 0.68)),
+    margin: float = 0.06,
+) -> dict:
+    """Build a JSON-ready, metric, +Z-up orthographic rig for square sensor renders.
+
+    Camera directions point from the subject toward the camera. The camera looks
+    down local -Z. Fit the union of all three poses once per view, including
+    extended drawers and off-center hinges. The index pass reserves 0 for air.
+    """
+    if not directions or not 0 < margin < 0.5:
+        raise ValueError("need views and a fractional margin in (0, 0.5)")
+    _validate_contract(obj)
+    parts = [
+        {
+            "id": i,
+            "name": name,
+            "label": part.semantic_label,
+            "class_id": PART_CLASS_ID[part.semantic_label],
+            "vertices": part.mesh.vertices.tolist(),
+            "faces": part.mesh.faces.tolist(),
+            "material": dict(part.material_recipe),
+        }
+        for i, (name, part) in enumerate(obj.parts.items(), 1)
+    ]
+    poses, bounds = [], []
+    for fraction in (0.0, 0.5, 1.0):
+        state = obj.state_at(fraction)
+        transforms = obj.transforms(state)
+        bounds.append(_vertices_at(obj, state).reshape(-1, 3))
+        poses.append(
+            {
+                "fraction": fraction,
+                "state": state,
+                "transforms": [transforms[p["name"]].tolist() for p in parts],
+            }
+        )
+    vertices = np.vstack(bounds)
+    cameras = []
+    for direction in directions:
+        z = np.asarray(direction, dtype=float)
+        if z.shape != (3,) or not np.isfinite(z).all() or not z.any():
+            raise ValueError("need a finite direction not parallel to world up")
+        z = z / np.abs(z).max()
+        z = z / np.linalg.norm(z)
+        x = np.cross([0, 0, 1], z)
+        if np.linalg.norm(x) < 1e-8:
+            raise ValueError("camera direction must not be parallel to world up")
+        x /= np.linalg.norm(x)
+        frame = np.stack([x, np.cross(z, x), z], axis=1)
+        view = vertices @ frame
+        lo, hi = view.min(axis=0), view.max(axis=0)
+        scale = float((hi - lo)[:2].max() / (1 - 2 * margin))
+        position = (hi + lo) * 0.5
+        position[2] = hi[2] + scale
+        camera = np.eye(4)
+        camera[:3, :3] = frame
+        camera[:3, 3] = frame @ position
+        cameras.append({"camera_to_world": camera.tolist(), "ortho_scale": scale})
+    return {
+        "blueprint": obj.blueprint_id,
+        "seed": obj.seed,
+        "parts": parts,
+        "poses": poses,
+        "cameras": cameras,
+    }
+
+
+def part_confusion(truth: np.ndarray, prediction: np.ndarray) -> np.ndarray:
+    """Count the three class pairs per asset, with truth on the row axis."""
+    actual, predicted = np.asarray(truth), np.asarray(prediction)
+    n = len(PART_CLASSES)
+    if not actual.size or actual.shape != predicted.shape or actual.ndim != 1:
+        raise ValueError("provide aligned nonempty vectors of point labels")
+    for labels in (actual, predicted):
+        if labels.dtype.kind not in "iu" or labels.min() < 0 or labels.max() >= n:
+            raise ValueError("expected integer labels from the shared part taxonomy")
+    codes = actual.astype(np.int64) * n + predicted.astype(np.int64)
+    return np.bincount(codes, minlength=n * n).reshape(n, n)
+
+
+def paired_part_transfer(
+    confusion: Mapping[str, np.ndarray],
+    groups: list[str],
+    *,
+    reference: str,
+    draws: int = 10_000,
+    seed: int = 0,
+) -> dict:
+    """Compare fixed training seeds on a common, ordered test set.
+
+    Input axes are training seed, test item, truth and prediction. Group repeated
+    observations by physical object, or variants by unseen template. Pool point
+    counts before computing class IoU. Bootstrap whole groups with replacement
+    using identical selections for every seed and arm. Only classes with truth
+    support in the draw count toward that draw's macro average.
+    """
+    if reference not in confusion or draws < 2 or not groups:
+        raise ValueError("need a reference arm, test groups and at least two draws")
+    keys, indices = np.unique(groups, return_inverse=True)
+    if len(keys) < 2:
+        raise ValueError("need at least two independent test groups")
+    n = len(PART_CLASSES)
+    support = None
+    grouped = {}
+    for name, values in confusion.items():
+        counts = np.asarray(values)
+        if (
+            counts.ndim != 4
+            or counts.shape[0] < 2
+            or counts.shape[1:] != (len(groups), n, n)
+            or counts.dtype.kind not in "iu"
+            or np.any(counts < 0)
+        ):
+            raise ValueError("expected nonnegative counts for seeds, items and class pairs")
+        current = counts.sum(axis=-1)
+        if support is None:
+            support = np.broadcast_to(current[0], current.shape)
+        if not np.array_equal(current, support) or not current.sum(axis=-1).all():
+            raise ValueError("unpaired point counts or empty test item")
+        grouped[name] = np.stack(
+            [counts[:, indices == i].sum(axis=1) for i in range(len(keys))]
+        ).astype(float)
+
+    def scores(counts):
+        tp = counts.diagonal(axis1=-2, axis2=-1)
+        actual = counts.sum(axis=-1)
+        union = actual + counts.sum(axis=-2) - tp
+        iou = np.divide(tp, union, out=np.zeros_like(tp), where=actual > 0)
+        return iou.sum(axis=-1) / (actual > 0).sum(axis=-1), iou
+
+    weights = np.random.default_rng(seed).multinomial(
+        len(keys), np.full(len(keys), 1 / len(keys)), size=draws
+    )
+    samples, report = {}, {}
+    for name, matrix in grouped.items():
+        totals = matrix.sum(axis=0)
+        if not totals.sum(axis=-1).all():
+            raise ValueError("full test set must contain all part classes")
+        macro, per_class = scores(totals)
+        boot, _ = scores(np.tensordot(weights, matrix, axes=1))
+        samples[name] = boot.mean(axis=1)
+        report[name] = {
+            "per_seed": macro.tolist(),
+            "class_iou": dict(zip(PART_CLASSES, per_class.mean(axis=0).tolist())),
+            "mean": float(macro.mean()),
+            "sd": float(macro.std(ddof=1)),
+            "ci95": np.quantile(samples[name], [0.025, 0.975]).tolist(),
+        }
+    for name, row in report.items():
+        row["delta"] = row["mean"] - report[reference]["mean"]
+        row["paired_ci95"] = np.quantile(
+            samples[name] - samples[reference], [0.025, 0.975]
+        ).tolist()
+    return {
+        "arms": report,
+        "reference": reference,
+        "groups": len(keys),
+        "items": len(groups),
+        "draws": draws,
+        "bootstrap_seed": seed,
+    }
 
 
 def procedural_pbr(kind: str, seed: int) -> dict:
@@ -1562,9 +1738,10 @@ def _sandbox(source: str):
                 and isinstance(statement.value, ast.Call)
                 and isinstance(statement.value.func, ast.Name)
                 and statement.value.func.id in _COMMANDS
-                and not statement.value.keywords
             ):
                 call = statement.value
+                if call.keywords:
+                    raise ValueError(f"positional arguments only at line {statement.lineno}")
                 getattr(b, call.func.id)(*(value(x) for x in call.args))
             else:
                 raise ValueError(f"unsafe statement at line {statement.lineno}")
@@ -1575,16 +1752,35 @@ def _sandbox(source: str):
 _PROMPT = """Write a single Python function def build(params, seed) with no return.
 Only simple assignments, numbers, strings for identifiers, None, literal xyz tuples,
 params["key"], seed, arithmetic + - * / and these positional commands are allowed.
-box(name,label,parent,lo,hi,kind="wood") adds a solid with min and max xyz triples.
-case(front,bottom,top,roof=True,kind="wood") creates body root, sides, back and optional roof.
+box(name,label,parent,lo,hi,kind) adds a solid with min and max xyz triples.
+case(front,bottom,top,roof,kind) creates body root, sides, back and optional roof.
+All arguments are POSITIONAL. Example: case(0.08, 0, 0.9, True, "wood").
+Case fills positive X from 0 to width_m, positive Y from front to depth_m,
+positive Z from bottom to top. Wall thickness panel_m extends inward.
+The case root is named "body". Child boxes must use an existing parent name.
 handle(parent,center_x,center_z,width) adds a pull extending to y=0 from y=pull_clearance_m+0.012.
 joint(name,kind,parent,child,origin,axis,travel) uses a unit direction and positive limit.
 Use revolute for door or lid, prismatic for drawer. Materials are wood, paint, glass or metal.
 Labels are body, door, drawer, lid, handle, shelf, leg. Emit parent before child.
 Closed bounds including pulls are (0,0,0) through (width_m,depth_m,height_m).
 Front is -Y, up is +Z. Do not overlap solids. Use 0.003 m gaps around moving parts.
-No other calls, attributes, loops, imports, decorators, annotations or markdown.
+The schema gives ranges. Each params["key"] already holds a sampled number.
+No other calls, attributes, loops, imports, decorators, annotations or keyword arguments.
+Output code only. No markdown, prose or explanation, even on repair.
 """
+
+
+def _coder_source(reply: str) -> str:
+    """Allow one fenced answer with surrounding prose. Never combine code blocks."""
+    source = reply.strip()
+    if "```" in source:
+        blocks = source.split("```")
+        if len(blocks) != 3:
+            raise ValueError("return one program in a single code block")
+        language, _, source = blocks[1].partition("\n")
+        if language.strip().lower() not in ("", "py", "python"):
+            raise ValueError("expected Python source")
+    return source.strip()
 
 
 @dataclass
@@ -1668,11 +1864,10 @@ class AgentBlueprintSynthesizer:
         history = []
         feedback = ""
         for _ in range(max_repairs + 1):
-            source = self.model(prompt + feedback).strip()
-            if source.startswith("```") and source.endswith("```"):
-                source = source.split("\n", 1)[-1][:-3].strip()
+            source = self.model(prompt + feedback)
             failures = []
             try:
+                source = _coder_source(source)
                 bp = ParametricBlueprint(
                     blueprint_id,
                     family,
@@ -1697,7 +1892,10 @@ class AgentBlueprintSynthesizer:
             if not failures:
                 return bp
             history.append("\n".join(failures))
-            feedback = f"\nRepair this program:\n{source[:8192]}\nDev checks:\n{history[-1]}"
+            feedback = (
+                f"\nRepair this program:\n{source[:8192]}\nDev checks:\n{history[-1]}"
+                "\nCorrect the cause and return only the complete def build(params, seed)."
+            )
         raise ValueError("blueprint failed dev checks: " + " | ".join(history))
 
 

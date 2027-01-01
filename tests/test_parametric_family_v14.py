@@ -28,6 +28,12 @@ from meshforge.parametric import (
     validate_articulated_instance,
     verify_flattened,
 )
+from meshforge.parametric.articulated_family import (
+    PART_CLASS_ID,
+    counterfactual_render_spec,
+    paired_part_transfer,
+    part_confusion,
+)
 
 
 def build(key="floor_cabinet", seed=17):
@@ -388,3 +394,92 @@ def test_benchmark_includes_duplicate_rejections_in_denominator():
     assert metrics["holdout"]["glb_round_trips"] == 9
     assert metrics["cost_model"]["programs_per_accepted"] == 1
     json.dumps(metrics, allow_nan=False)
+
+
+@pytest.mark.parametrize("name", ["sideboard", "pedestal", "toolbox", "hamper"])
+def test_counterfactual_rig_includes_entire_motion_and_persistent_ids(name):
+    obj = build(name)
+    spec = json.loads(json.dumps(counterfactual_render_spec(obj), allow_nan=False))
+    assert [p["id"] for p in spec["parts"]] == list(range(1, 1 + len(obj.parts)))
+    assert [p["name"] for p in spec["parts"]] == list(obj.parts)
+    assert {p["class_id"] for p in spec["parts"]} == {0, 1, 2}
+    assert [p["fraction"] for p in spec["poses"]] == [0, 0.5, 1]
+    for pose in spec["poses"]:
+        state = obj.state_at(pose["fraction"])
+        assert pose["state"] == state
+        meshes = obj.posed_meshes(state)
+        for part, motion in zip(spec["parts"], pose["transforms"], strict=True):
+            posed = meshes[part["name"]]
+            assert part["class_id"] == PART_CLASS_ID[part["label"]]
+            assert np.array_equal(part["faces"], posed.faces)
+            v = trimesh.transform_points(part["vertices"], np.array(motion))
+            np.testing.assert_allclose(v, posed.vertices, atol=1e-9)
+            for camera in spec["cameras"]:
+                world = np.array(camera["camera_to_world"])
+                assert np.linalg.det(world) == pytest.approx(1)
+                view = trimesh.transform_points(v, np.linalg.inv(world))
+                assert view[:, 2].max() < 0
+                assert abs(view[:, :2]).max() <= 0.44 * camera["ortho_scale"] + 1e-9
+
+
+@pytest.mark.parametrize("direction", [(0, 0, 1), (0, 0, 0), (1, math.nan, 0)])
+def test_counterfactual_rig_rejects_degenerate_cameras(direction):
+    with pytest.raises(ValueError, match="direction"):
+        counterfactual_render_spec(build(), directions=(direction,))
+    with pytest.raises(ValueError, match="margin"):
+        counterfactual_render_spec(build(), margin=0.5)
+
+
+def test_coder_prose_still_goes_through_sandbox():
+    ref = BLUEPRINTS["dresser"]
+    source = MockCoder()("Family drawer_unit").strip()
+    wrapped = f"Here is the revision.\n```python\n{source}\n```\nFixed the overlap."
+    named = wrapped.replace("case(p, 0, h)", "case(p, 0, h, roof=True)")
+    model = MockCoder((named, wrapped))
+    bp = AgentBlueprintSynthesizer(model).synthesize("agent", ref.family, ref.param_schema)
+    assert bp.source == source
+    assert "positional arguments only" in model.calls[1]
+    for answer in (wrapped + wrapped, wrapped.replace("case(p, 0, h)", "import os")):
+        with pytest.raises(ValueError, match="dev checks"):
+            AgentBlueprintSynthesizer(MockCoder((answer,))).synthesize(
+                "agent", ref.family, ref.param_schema, max_repairs=0
+            )
+
+
+def test_class_iou_and_paired_group_bootstrap():
+    truth = np.array([0, 0, 1, 2], dtype=np.uint8)
+    perfect = part_confusion(truth, truth)
+    missed = part_confusion(truth, [0, 0, 1, 0])
+    assert missed.tolist() == [[2, 0, 0], [0, 1, 0], [1, 0, 0]]
+    base = np.tile(missed, (3, 4, 1, 1))
+    changed = base.copy()
+    changed[:, :2] = perfect
+    arms = {"base": base, "same": base.copy(), "changed": changed}
+    groups = ["a", "a", "b", "b"]
+    report = paired_part_transfer(arms, groups, reference="base", seed=6, draws=256)
+    assert report == paired_part_transfer(arms, groups, reference="base", seed=6, draws=256)
+    assert report["groups"] == 2
+    assert report["arms"]["same"]["paired_ci95"] == [0, 0]
+    assert report["arms"]["base"]["mean"] == pytest.approx(5 / 9)
+    assert report["arms"]["changed"]["mean"] == pytest.approx((0.8 + 1 + 0.5) / 3)
+    assert report["arms"]["changed"]["paired_ci95"] == pytest.approx([0, 4 / 9])
+    json.dumps(report, allow_nan=False)
+    changed[1, 0, 0, 0] += 1
+    with pytest.raises(ValueError, match="unpaired"):
+        paired_part_transfer(arms, groups, reference="base")
+
+
+def test_bootstrap_keeps_sparse_physical_objects_paired():
+    two = part_confusion([0, 1], [0, 1])
+    three = part_confusion([0, 1, 2], [0, 1, 2])
+    counts = np.stack([[two, three], [two, three]])
+    scores = paired_part_transfer({"a": counts}, ["item1", "item2"], reference="a")
+    assert scores["arms"]["a"]["ci95"] == [1, 1]
+    with pytest.raises(ValueError, match="all part classes"):
+        paired_part_transfer({"a": np.tile(two, (2, 2, 1, 1))}, ["a", "b"], reference="a")
+
+
+@pytest.mark.parametrize("labels", [[0, -1], [0, 3], [0.0, 1.0], [], [[1, 2]], [1]])
+def test_reject_malformed_point_labels(labels):
+    with pytest.raises(ValueError):
+        part_confusion([0, 1], labels)
