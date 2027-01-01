@@ -1,0 +1,2502 @@
+{
+  "schema": "meshforge.retopo_uv_v13.comparison.1",
+  "summary": {
+    "all": {
+      "original": {
+        "assets": 40,
+        "zero_intersection_count": 15,
+        "intersection_pass_count": 21,
+        "closed_count": 21,
+        "accepted_count": null,
+        "accepted_zero_intersection_count": null,
+        "rejections_by_reason": {},
+        "voxel_count": 0,
+        "regularized_count": 0,
+        "metrics": {
+          "face_count": {
+            "n": 40,
+            "mean": 12979.0,
+            "median": 9373.0,
+            "p95": 34446.19999999999
+          },
+          "triangle_count": {
+            "n": 40,
+            "mean": 12979.0,
+            "median": 9373.0,
+            "p95": 34446.19999999999
+          },
+          "quad_face_ratio": {
+            "n": 40,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "sliver_face_ratio": {
+            "n": 40,
+            "mean": 0.1353382289887486,
+            "median": 0.04150649678860735,
+            "p95": 0.5820940048533448
+          },
+          "edge_length_cv": {
+            "n": 40,
+            "mean": 1.5762957489811769,
+            "median": 1.0757685676068525,
+            "p95": 3.601727197440036
+          },
+          "sharp_edge_count": {
+            "n": 40,
+            "mean": 3991.475,
+            "median": 3117.0,
+            "p95": 9595.74999999997
+          },
+          "sharp_retention": {
+            "n": 40,
+            "mean": 1.0,
+            "median": 1.0,
+            "p95": 1.0
+          },
+          "estimated_tokens": {
+            "n": 40,
+            "mean": 116813.0,
+            "median": 84359.0,
+            "p95": 310017.79999999993
+          },
+          "self_intersection_ratio": {
+            "n": 40,
+            "mean": 0.13263532222700347,
+            "median": 0.00043578154459530325,
+            "p95": 0.5894096552118075
+          },
+          "uv_jacobian_p50": {
+            "n": 38,
+            "mean": 1.455081485410352,
+            "median": 1.068956740364707,
+            "p95": 2.5145740098851013
+          },
+          "uv_jacobian_p95": {
+            "n": 34,
+            "mean": 67.57469045423862,
+            "median": 1.2612475708613105,
+            "p95": 11.614379259615282
+          },
+          "uv_bad_face_ratio": {
+            "n": 40,
+            "mean": 0.10360491378043787,
+            "median": 0.0004491581909389595,
+            "p95": 0.5645798816062236
+          },
+          "uv_atlas_utilization": {
+            "n": 40,
+            "mean": 0.4620892183517463,
+            "median": 0.41961585829429243,
+            "p95": 0.7784232637130699
+          },
+          "uv_overlap_ratio": {
+            "n": 40,
+            "mean": 0.3003612437281729,
+            "median": 5.20519558220737e-06,
+            "p95": 1.0
+          },
+          "uv_out_of_bounds_ratio": {
+            "n": 40,
+            "mean": 0.1434916993202537,
+            "median": 0.0,
+            "p95": 0.5752977635409902
+          },
+          "surface_hausdorff_ratio": {
+            "n": 40,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "surface_chamfer_ratio": {
+            "n": 40,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "hausdorff_ratio": {
+            "n": 40,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "chamfer_ratio": {
+            "n": 40,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "psnr_db": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "p95": null
+          },
+          "ssim": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "p95": null
+          },
+          "wall_s": {
+            "n": 40,
+            "mean": 0.17109146519214846,
+            "median": 0.14979643386323005,
+            "p95": 0.31370369311189267
+          }
+        }
+      },
+      "legacy": {
+        "assets": 40,
+        "zero_intersection_count": 25,
+        "intersection_pass_count": 27,
+        "closed_count": 39,
+        "accepted_count": 33,
+        "accepted_zero_intersection_count": 24,
+        "rejections_by_reason": {
+          "low_psnr": 4,
+          "low_ssim": 6,
+          "not_watertight": 1
+        },
+        "voxel_count": 40,
+        "regularized_count": 0,
+        "metrics": {
+          "face_count": {
+            "n": 40,
+            "mean": 1928.25,
+            "median": 2000.0,
+            "p95": 2000.0
+          },
+          "triangle_count": {
+            "n": 40,
+            "mean": 1928.25,
+            "median": 2000.0,
+            "p95": 2000.0
+          },
+          "quad_face_ratio": {
+            "n": 40,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "sliver_face_ratio": {
+            "n": 40,
+            "mean": 0.07700496234210624,
+            "median": 0.05880208333333334,
+            "p95": 0.19436532567049802
+          },
+          "edge_length_cv": {
+            "n": 40,
+            "mean": 1.0087084576755687,
+            "median": 0.8081749325379652,
+            "p95": 1.9831473696578135
+          },
+          "sharp_edge_count": {
+            "n": 40,
+            "mean": 868.65,
+            "median": 898.5,
+            "p95": 1619.5999999999997
+          },
+          "sharp_retention": {
+            "n": 40,
+            "mean": 0.5394123700569912,
+            "median": 0.5910353403871961,
+            "p95": 0.8964014550109953
+          },
+          "estimated_tokens": {
+            "n": 40,
+            "mean": 17356.25,
+            "median": 18002.0,
+            "p95": 18002.0
+          },
+          "self_intersection_ratio": {
+            "n": 40,
+            "mean": 0.012179075507309902,
+            "median": 0.0,
+            "p95": 0.046264672124047064
+          },
+          "uv_jacobian_p50": {
+            "n": 40,
+            "mean": 1.113076792000988,
+            "median": 1.1181704511661434,
+            "p95": 1.1950115149118596
+          },
+          "uv_jacobian_p95": {
+            "n": 40,
+            "mean": 1.441734470994552,
+            "median": 1.4512142065596478,
+            "p95": 1.5514223094276889
+          },
+          "uv_bad_face_ratio": {
+            "n": 40,
+            "mean": 3.775252525252525e-05,
+            "median": 0.0,
+            "p95": 2.4999999999998578e-05
+          },
+          "uv_atlas_utilization": {
+            "n": 40,
+            "mean": 0.5125649467674297,
+            "median": 0.5158938069267145,
+            "p95": 0.8018803213665668
+          },
+          "uv_overlap_ratio": {
+            "n": 40,
+            "mean": 2.287974919562709e-06,
+            "median": 1.2561811843419109e-18,
+            "p95": 9.226974528417756e-06
+          },
+          "uv_out_of_bounds_ratio": {
+            "n": 40,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "surface_hausdorff_ratio": {
+            "n": 40,
+            "mean": 0.05208791797566697,
+            "median": 0.025860664952407696,
+            "p95": 0.16201247864007456
+          },
+          "surface_chamfer_ratio": {
+            "n": 40,
+            "mean": 0.006209709233260936,
+            "median": 0.0025613504497442067,
+            "p95": 0.01597503398361169
+          },
+          "hausdorff_ratio": {
+            "n": 40,
+            "mean": 0.0948574855162235,
+            "median": 0.0745773799775112,
+            "p95": 0.2133539888186601
+          },
+          "chamfer_ratio": {
+            "n": 40,
+            "mean": 0.014121399363995334,
+            "median": 0.009313302550064222,
+            "p95": 0.027082613925767853
+          },
+          "psnr_db": {
+            "n": 40,
+            "mean": 29.887079457377556,
+            "median": 32.05786251535559,
+            "p95": 39.206961808255905
+          },
+          "ssim": {
+            "n": 40,
+            "mean": 0.9197247656392531,
+            "median": 0.9676208500614738,
+            "p95": 0.9915558394331834
+          },
+          "wall_s": {
+            "n": 40,
+            "mean": 8.189108778681838,
+            "median": 5.807512921630405,
+            "p95": 17.674440451350492
+          }
+        },
+        "accepted_only": {
+          "sharp_retention": {
+            "n": 33,
+            "mean": 0.6174868392941048,
+            "median": 0.6485868188345282,
+            "p95": 0.8995148123231639
+          },
+          "uv_jacobian_p95": {
+            "n": 33,
+            "mean": 1.432924606329755,
+            "median": 1.455551514537743,
+            "p95": 1.5330652221702101
+          },
+          "uv_atlas_utilization": {
+            "n": 33,
+            "mean": 0.5345609168942589,
+            "median": 0.5303345210957817,
+            "p95": 0.8068672526915597
+          },
+          "sliver_face_ratio": {
+            "n": 33,
+            "mean": 0.06681036736812576,
+            "median": 0.044044044044044044,
+            "p95": 0.1833013443640124
+          },
+          "triangle_count": {
+            "n": 33,
+            "mean": 1971.939393939394,
+            "median": 2000.0,
+            "p95": 2000.0
+          },
+          "surface_hausdorff_ratio": {
+            "n": 33,
+            "mean": 0.0317324882910561,
+            "median": 0.021038168293178613,
+            "p95": 0.09060029940354741
+          },
+          "surface_chamfer_ratio": {
+            "n": 33,
+            "mean": 0.002919143573605319,
+            "median": 0.001802031565019746,
+            "p95": 0.008930049902634426
+          },
+          "psnr_db": {
+            "n": 33,
+            "mean": 32.04248613622706,
+            "median": 32.98140788591215,
+            "p95": 39.883018384648615
+          },
+          "ssim": {
+            "n": 33,
+            "mean": 0.9517224811036992,
+            "median": 0.9722840806295334,
+            "p95": 0.9918499910415784
+          }
+        },
+        "sharp_retention_wins_vs_legacy": 0,
+        "uv_p95_reduction_on_finite_pairs": {
+          "n": 34,
+          "mean": -0.030044358804171518,
+          "median": -0.15186087636789358,
+          "p95": 0.7509654192910129
+        },
+        "uv_p95_reduced_count_finite": 8,
+        "uv_p95_unbounded_to_finite_count": 6,
+        "sliver_reduced_count": 19,
+        "all_candidates_within_2k": true,
+        "locked_comparison_views": 4
+      },
+      "quad_flow": {
+        "assets": 40,
+        "zero_intersection_count": 12,
+        "intersection_pass_count": 14,
+        "closed_count": 17,
+        "accepted_count": 7,
+        "accepted_zero_intersection_count": 7,
+        "rejections_by_reason": {
+          "self_intersection_limit": 26,
+          "hausdorff_limit": 23,
+          "not_watertight": 23,
+          "degenerate_geometry": 21,
+          "uv_overlap": 6,
+          "low_psnr": 3,
+          "low_ssim": 4,
+          "invalid_atlas": 1,
+          "new_self_intersections": 1
+        },
+        "voxel_count": 28,
+        "regularized_count": 10,
+        "metrics": {
+          "face_count": {
+            "n": 40,
+            "mean": 1839.825,
+            "median": 1885.0,
+            "p95": 2042.4499999999998
+          },
+          "triangle_count": {
+            "n": 40,
+            "mean": 3679.65,
+            "median": 3770.0,
+            "p95": 4084.8999999999996
+          },
+          "quad_face_ratio": {
+            "n": 40,
+            "mean": 1.0,
+            "median": 1.0,
+            "p95": 1.0
+          },
+          "sliver_face_ratio": {
+            "n": 40,
+            "mean": 0.00803288608584965,
+            "median": 0.0016826783747754014,
+            "p95": 0.012996938675652775
+          },
+          "edge_length_cv": {
+            "n": 40,
+            "mean": 0.20927947068595953,
+            "median": 0.1794610194855838,
+            "p95": 0.3141561708607176
+          },
+          "sharp_edge_count": {
+            "n": 40,
+            "mean": 731.275,
+            "median": 723.0,
+            "p95": 1343.5999999999997
+          },
+          "sharp_retention": {
+            "n": 40,
+            "mean": 0.4100072639545083,
+            "median": 0.3676080719960889,
+            "p95": 0.8625849402922315
+          },
+          "estimated_tokens": {
+            "n": 40,
+            "mean": 33118.85,
+            "median": 33932.0,
+            "p95": 36766.1
+          },
+          "self_intersection_ratio": {
+            "n": 40,
+            "mean": 0.039738020749065295,
+            "median": 0.003153500833954363,
+            "p95": 0.09330359183697388
+          },
+          "uv_jacobian_p50": {
+            "n": 40,
+            "mean": 1.0722817554305262,
+            "median": 1.0652226573932233,
+            "p95": 1.1856683972345834
+          },
+          "uv_jacobian_p95": {
+            "n": 40,
+            "mean": 1.506871018339918,
+            "median": 1.4767107209149826,
+            "p95": 1.7238048787338505
+          },
+          "uv_bad_face_ratio": {
+            "n": 40,
+            "mean": 0.004325017054907474,
+            "median": 0.0021810485171809067,
+            "p95": 0.010422548973563138
+          },
+          "uv_atlas_utilization": {
+            "n": 40,
+            "mean": 0.5629852591346266,
+            "median": 0.583148710599477,
+            "p95": 0.7673075769602251
+          },
+          "uv_overlap_ratio": {
+            "n": 40,
+            "mean": 0.0014132976952968294,
+            "median": 0.00020244601099362846,
+            "p95": 0.005708773492831071
+          },
+          "uv_out_of_bounds_ratio": {
+            "n": 40,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "surface_hausdorff_ratio": {
+            "n": 40,
+            "mean": 0.19280205285250396,
+            "median": 0.07140583075318549,
+            "p95": 0.27941768038527615
+          },
+          "surface_chamfer_ratio": {
+            "n": 40,
+            "mean": 0.011795592538595951,
+            "median": 0.003928389139898269,
+            "p95": 0.038900031805763194
+          },
+          "hausdorff_ratio": {
+            "n": 40,
+            "mean": 0.22768939137226163,
+            "median": 0.09724765793868041,
+            "p95": 0.27946341677208025
+          },
+          "chamfer_ratio": {
+            "n": 40,
+            "mean": 0.02677678477843399,
+            "median": 0.012757924530306542,
+            "p95": 0.059713000238897064
+          },
+          "psnr_db": {
+            "n": 40,
+            "mean": 28.326632440445756,
+            "median": 29.447159503772923,
+            "p95": 38.12475169711659
+          },
+          "ssim": {
+            "n": 40,
+            "mean": 0.892961567837404,
+            "median": 0.9470400345917148,
+            "p95": 0.991000948370583
+          },
+          "wall_s": {
+            "n": 40,
+            "mean": 6.621108837157953,
+            "median": 6.206321341567673,
+            "p95": 9.491674314998077
+          }
+        },
+        "accepted_only": {
+          "sharp_retention": {
+            "n": 7,
+            "mean": 0.6594964940352797,
+            "median": 0.850962599846275,
+            "p95": 0.8904135576378409
+          },
+          "uv_jacobian_p95": {
+            "n": 7,
+            "mean": 1.1666899374967696,
+            "median": 1.0463976234040075,
+            "p95": 1.4277994585438576
+          },
+          "uv_atlas_utilization": {
+            "n": 7,
+            "mean": 0.6868836805616204,
+            "median": 0.7033437766915936,
+            "p95": 0.8168497212635095
+          },
+          "sliver_face_ratio": {
+            "n": 7,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "triangle_count": {
+            "n": 7,
+            "mean": 3967.4285714285716,
+            "median": 3936.0,
+            "p95": 4122.6
+          },
+          "surface_hausdorff_ratio": {
+            "n": 7,
+            "mean": 0.016232452155354835,
+            "median": 0.010755662370997178,
+            "p95": 0.03060752889985276
+          },
+          "surface_chamfer_ratio": {
+            "n": 7,
+            "mean": 0.0010127521252176481,
+            "median": 0.0007415599387224709,
+            "p95": 0.002151219833822245
+          },
+          "psnr_db": {
+            "n": 7,
+            "mean": 36.225001553489726,
+            "median": 36.42250132684537,
+            "p95": 39.514067773192025
+          },
+          "ssim": {
+            "n": 7,
+            "mean": 0.9833239078053635,
+            "median": 0.9834788654264812,
+            "p95": 0.9923303757056127
+          }
+        },
+        "sharp_retention_wins_vs_legacy": 9,
+        "uv_p95_reduction_on_finite_pairs": {
+          "n": 34,
+          "mean": -0.09839956496820447,
+          "median": -0.11636492444237125,
+          "p95": 0.7724675456895471
+        },
+        "uv_p95_reduced_count_finite": 12,
+        "uv_p95_unbounded_to_finite_count": 6,
+        "sliver_reduced_count": 39,
+        "all_candidates_within_2k": false,
+        "locked_comparison_views": 4
+      },
+      "native_lowpoly": {
+        "assets": 40,
+        "zero_intersection_count": 22,
+        "intersection_pass_count": 22,
+        "closed_count": 27,
+        "accepted_count": 18,
+        "accepted_zero_intersection_count": 18,
+        "rejections_by_reason": {
+          "self_intersection_limit": 18,
+          "hausdorff_limit": 15,
+          "not_watertight": 2,
+          "invalid_atlas": 1,
+          "low_psnr": 3,
+          "low_ssim": 3
+        },
+        "voxel_count": 27,
+        "regularized_count": 0,
+        "metrics": {
+          "face_count": {
+            "n": 40,
+            "mean": 1991.225,
+            "median": 1998.0,
+            "p95": 1998.0
+          },
+          "triangle_count": {
+            "n": 40,
+            "mean": 1991.225,
+            "median": 1998.0,
+            "p95": 1998.0
+          },
+          "quad_face_ratio": {
+            "n": 40,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "sliver_face_ratio": {
+            "n": 40,
+            "mean": 0.06722200672411231,
+            "median": 0.0574908661810425,
+            "p95": 0.16400899125176863
+          },
+          "edge_length_cv": {
+            "n": 40,
+            "mean": 1.0352478702738857,
+            "median": 0.932735134387289,
+            "p95": 1.9412368026569025
+          },
+          "sharp_edge_count": {
+            "n": 40,
+            "mean": 1045.325,
+            "median": 1052.5,
+            "p95": 1816.75
+          },
+          "sharp_retention": {
+            "n": 40,
+            "mean": 0.7024784276680834,
+            "median": 0.7440725138086743,
+            "p95": 0.9890149100785539
+          },
+          "estimated_tokens": {
+            "n": 40,
+            "mean": 17923.025,
+            "median": 17984.0,
+            "p95": 17984.0
+          },
+          "self_intersection_ratio": {
+            "n": 40,
+            "mean": 0.006063016042676068,
+            "median": 0.0,
+            "p95": 0.0391525157007768
+          },
+          "uv_jacobian_p50": {
+            "n": 40,
+            "mean": 1.1110425930220829,
+            "median": 1.1195810728164044,
+            "p95": 1.180792981507797
+          },
+          "uv_jacobian_p95": {
+            "n": 40,
+            "mean": 1.4392836135749532,
+            "median": 1.4510083195469958,
+            "p95": 1.5313799103916166
+          },
+          "uv_bad_face_ratio": {
+            "n": 40,
+            "mean": 1.2619888944977284e-05,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "uv_atlas_utilization": {
+            "n": 40,
+            "mean": 0.4878708729853526,
+            "median": 0.5077755083123918,
+            "p95": 0.7489485366200259
+          },
+          "uv_overlap_ratio": {
+            "n": 40,
+            "mean": 2.408296935580244e-06,
+            "median": 8.969784973695445e-19,
+            "p95": 1.6662091833622457e-05
+          },
+          "uv_out_of_bounds_ratio": {
+            "n": 40,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "surface_hausdorff_ratio": {
+            "n": 40,
+            "mean": 0.05063143973975985,
+            "median": 0.020710975555339555,
+            "p95": 0.2213183317914276
+          },
+          "surface_chamfer_ratio": {
+            "n": 40,
+            "mean": 0.0037453750362428967,
+            "median": 0.0015004727021143333,
+            "p95": 0.007747121831314376
+          },
+          "hausdorff_ratio": {
+            "n": 40,
+            "mean": 0.10538498635873682,
+            "median": 0.08665037256374471,
+            "p95": 0.2215243773303214
+          },
+          "chamfer_ratio": {
+            "n": 40,
+            "mean": 0.010979218938334893,
+            "median": 0.008386926845784513,
+            "p95": 0.01789228364557552
+          },
+          "psnr_db": {
+            "n": 40,
+            "mean": 31.752356714997607,
+            "median": 33.61140183044769,
+            "p95": 42.4601936980756
+          },
+          "ssim": {
+            "n": 40,
+            "mean": 0.9305809970567026,
+            "median": 0.9711970355581385,
+            "p95": 0.9957986697138197
+          },
+          "wall_s": {
+            "n": 40,
+            "mean": 5.869462620723061,
+            "median": 5.629905311972834,
+            "p95": 8.810037780145649
+          }
+        },
+        "accepted_only": {
+          "sharp_retention": {
+            "n": 18,
+            "mean": 0.8790814088855012,
+            "median": 0.9207981103705893,
+            "p95": 0.9933943873165636
+          },
+          "uv_jacobian_p95": {
+            "n": 18,
+            "mean": 1.4393890384384425,
+            "median": 1.472415748862076,
+            "p95": 1.5330149373657878
+          },
+          "uv_atlas_utilization": {
+            "n": 18,
+            "mean": 0.54424009934043,
+            "median": 0.533627187737299,
+            "p95": 0.8122080345934822
+          },
+          "sliver_face_ratio": {
+            "n": 18,
+            "mean": 0.04446547415819293,
+            "median": 0.028028028028028028,
+            "p95": 0.11121121121121105
+          },
+          "triangle_count": {
+            "n": 18,
+            "mean": 1997.888888888889,
+            "median": 1998.0,
+            "p95": 1998.0
+          },
+          "surface_hausdorff_ratio": {
+            "n": 18,
+            "mean": 0.00662254046148114,
+            "median": 0.0032599483598522313,
+            "p95": 0.019821435417087665
+          },
+          "surface_chamfer_ratio": {
+            "n": 18,
+            "mean": 0.0006853535563624297,
+            "median": 0.0006114880379869329,
+            "p95": 0.0014026685208773325
+          },
+          "psnr_db": {
+            "n": 18,
+            "mean": 38.38301510779172,
+            "median": 37.954149813560434,
+            "p95": 45.81474068406358
+          },
+          "ssim": {
+            "n": 18,
+            "mean": 0.9877074036910892,
+            "median": 0.9905381007904024,
+            "p95": 0.9961545471723795
+          }
+        },
+        "sharp_retention_wins_vs_legacy": 37,
+        "uv_p95_reduction_on_finite_pairs": {
+          "n": 34,
+          "mean": -0.038675726631011105,
+          "median": -0.1575930988489589,
+          "p95": 0.7505798331685136
+        },
+        "uv_p95_reduced_count_finite": 8,
+        "uv_p95_unbounded_to_finite_count": 6,
+        "sliver_reduced_count": 16,
+        "all_candidates_within_2k": true,
+        "locked_comparison_views": 4
+      }
+    },
+    "gso": {
+      "original": {
+        "assets": 20,
+        "zero_intersection_count": 13,
+        "intersection_pass_count": 19,
+        "closed_count": 18,
+        "accepted_count": null,
+        "accepted_zero_intersection_count": null,
+        "rejections_by_reason": {},
+        "voxel_count": 0,
+        "regularized_count": 0,
+        "metrics": {
+          "face_count": {
+            "n": 20,
+            "mean": 14807.9,
+            "median": 12411.0,
+            "p95": 30072.800000000017
+          },
+          "triangle_count": {
+            "n": 20,
+            "mean": 14807.9,
+            "median": 12411.0,
+            "p95": 30072.800000000017
+          },
+          "quad_face_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "sliver_face_ratio": {
+            "n": 20,
+            "mean": 0.02132475227995297,
+            "median": 0.008478911345501883,
+            "p95": 0.06872037519494456
+          },
+          "edge_length_cv": {
+            "n": 20,
+            "mean": 0.7882940272370895,
+            "median": 0.738809361862305,
+            "p95": 1.1884051539357385
+          },
+          "sharp_edge_count": {
+            "n": 20,
+            "mean": 3440.95,
+            "median": 1855.5,
+            "p95": 9595.750000000007
+          },
+          "sharp_retention": {
+            "n": 20,
+            "mean": 1.0,
+            "median": 1.0,
+            "p95": 1.0
+          },
+          "estimated_tokens": {
+            "n": 20,
+            "mean": 133273.1,
+            "median": 111701.0,
+            "p95": 270657.2000000002
+          },
+          "self_intersection_ratio": {
+            "n": 20,
+            "mean": 0.00016504508172561586,
+            "median": 0.0,
+            "p95": 0.0006959223465050928
+          },
+          "uv_jacobian_p50": {
+            "n": 20,
+            "mean": 1.0602597131293168,
+            "median": 1.072028799453272,
+            "p95": 1.0944301346409333
+          },
+          "uv_jacobian_p95": {
+            "n": 20,
+            "mean": 1.246656642684916,
+            "median": 1.2544553338128566,
+            "p95": 1.3355679745713935
+          },
+          "uv_bad_face_ratio": {
+            "n": 20,
+            "mean": 0.00035385451121710935,
+            "median": 0.00012328129873367982,
+            "p95": 0.0011073714018853369
+          },
+          "uv_atlas_utilization": {
+            "n": 20,
+            "mean": 0.411551024853947,
+            "median": 0.3606982779765979,
+            "p95": 0.6610197811748735
+          },
+          "uv_overlap_ratio": {
+            "n": 20,
+            "mean": 3.4445506919766785e-06,
+            "median": 1.3776904971594804e-08,
+            "p95": 7.5545180580596035e-06
+          },
+          "uv_out_of_bounds_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "surface_hausdorff_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "surface_chamfer_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "hausdorff_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "chamfer_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "psnr_db": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "p95": null
+          },
+          "ssim": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "p95": null
+          },
+          "wall_s": {
+            "n": 20,
+            "mean": 0.1607282907119952,
+            "median": 0.14422180748078972,
+            "p95": 0.24873471150640408
+          }
+        }
+      },
+      "legacy": {
+        "assets": 20,
+        "zero_intersection_count": 17,
+        "intersection_pass_count": 17,
+        "closed_count": 20,
+        "accepted_count": 19,
+        "accepted_zero_intersection_count": 17,
+        "rejections_by_reason": {
+          "low_ssim": 1
+        },
+        "voxel_count": 20,
+        "regularized_count": 0,
+        "metrics": {
+          "face_count": {
+            "n": 20,
+            "mean": 1975.9,
+            "median": 2000.0,
+            "p95": 2000.0
+          },
+          "triangle_count": {
+            "n": 20,
+            "mean": 1975.9,
+            "median": 2000.0,
+            "p95": 2000.0
+          },
+          "quad_face_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "sliver_face_ratio": {
+            "n": 20,
+            "mean": 0.05214870869056858,
+            "median": 0.017,
+            "p95": 0.22259118773946363
+          },
+          "edge_length_cv": {
+            "n": 20,
+            "mean": 0.7256685691631808,
+            "median": 0.7176406756423342,
+            "p95": 1.0231419931931816
+          },
+          "sharp_edge_count": {
+            "n": 20,
+            "mean": 696.95,
+            "median": 745.5,
+            "p95": 1181.3
+          },
+          "sharp_retention": {
+            "n": 20,
+            "mean": 0.6528131563369622,
+            "median": 0.6914476345634777,
+            "p95": 0.8917571106184264
+          },
+          "estimated_tokens": {
+            "n": 20,
+            "mean": 17785.1,
+            "median": 18002.0,
+            "p95": 18002.0
+          },
+          "self_intersection_ratio": {
+            "n": 20,
+            "mean": 0.0013708180154187414,
+            "median": 0.0,
+            "p95": 0.0026702107279693655
+          },
+          "uv_jacobian_p50": {
+            "n": 20,
+            "mean": 1.112398130400155,
+            "median": 1.1311281369221027,
+            "p95": 1.1634549189719667
+          },
+          "uv_jacobian_p95": {
+            "n": 20,
+            "mean": 1.4427683255493604,
+            "median": 1.4576759068523244,
+            "p95": 1.5080734777958082
+          },
+          "uv_bad_face_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "uv_atlas_utilization": {
+            "n": 20,
+            "mean": 0.5545791649847072,
+            "median": 0.5434804228929628,
+            "p95": 0.8018803213665668
+          },
+          "uv_overlap_ratio": {
+            "n": 20,
+            "mean": 3.1237629048710736e-06,
+            "median": 1.887891207020126e-18,
+            "p95": 5.63605031187602e-06
+          },
+          "uv_out_of_bounds_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "surface_hausdorff_ratio": {
+            "n": 20,
+            "mean": 0.026513679591167242,
+            "median": 0.01935128286929578,
+            "p95": 0.08531875425864083
+          },
+          "surface_chamfer_ratio": {
+            "n": 20,
+            "mean": 0.002375901926547333,
+            "median": 0.0015674183023845795,
+            "p95": 0.005775754529783754
+          },
+          "hausdorff_ratio": {
+            "n": 20,
+            "mean": 0.064250970756395,
+            "median": 0.06564877753800984,
+            "p95": 0.09325283143307392
+          },
+          "chamfer_ratio": {
+            "n": 20,
+            "mean": 0.008968311782331628,
+            "median": 0.008589988844165689,
+            "p95": 0.012046464082467975
+          },
+          "psnr_db": {
+            "n": 20,
+            "mean": 33.26368576217475,
+            "median": 34.02656787905441,
+            "p95": 39.20696180825591
+          },
+          "ssim": {
+            "n": 20,
+            "mean": 0.9606159470327993,
+            "median": 0.9799601260237789,
+            "p95": 0.9915558394331834
+          },
+          "wall_s": {
+            "n": 20,
+            "mean": 6.110764790337998,
+            "median": 5.807512921630405,
+            "p95": 8.120146604115144
+          }
+        },
+        "accepted_only": {
+          "sharp_retention": {
+            "n": 19,
+            "mean": 0.682657169372821,
+            "median": 0.691727655281718,
+            "p95": 0.8937188949084226
+          },
+          "uv_jacobian_p95": {
+            "n": 19,
+            "mean": 1.4432909999121577,
+            "median": 1.4598002991669061,
+            "p95": 1.508510063309473
+          },
+          "uv_atlas_utilization": {
+            "n": 19,
+            "mean": 0.5729534562218308,
+            "median": 0.5528512361518706,
+            "p95": 0.8025927401272801
+          },
+          "sliver_face_ratio": {
+            "n": 19,
+            "mean": 0.04329829791586368,
+            "median": 0.0165,
+            "p95": 0.13155495495495464
+          },
+          "triangle_count": {
+            "n": 19,
+            "mean": 1997.4736842105262,
+            "median": 2000.0,
+            "p95": 2000.0
+          },
+          "surface_hausdorff_ratio": {
+            "n": 19,
+            "mean": 0.02305227364222195,
+            "median": 0.017972542879295235,
+            "p95": 0.06376484179487504
+          },
+          "surface_chamfer_ratio": {
+            "n": 19,
+            "mean": 0.0017058237943505163,
+            "median": 0.001531991722699474,
+            "p95": 0.0033617414238295874
+          },
+          "psnr_db": {
+            "n": 19,
+            "mean": 33.95676969384763,
+            "median": 34.111849606067736,
+            "p95": 39.30354131916915
+          },
+          "ssim": {
+            "n": 19,
+            "mean": 0.9731918734646975,
+            "median": 0.9806223968001564,
+            "p95": 0.9915978610915256
+          }
+        },
+        "sharp_retention_wins_vs_legacy": 0,
+        "uv_p95_reduction_on_finite_pairs": {
+          "n": 20,
+          "mean": -0.15898465581335075,
+          "median": -0.16844459865284156,
+          "p95": -0.08383500591426633
+        },
+        "uv_p95_reduced_count_finite": 0,
+        "uv_p95_unbounded_to_finite_count": 0,
+        "sliver_reduced_count": 4,
+        "all_candidates_within_2k": true,
+        "locked_comparison_views": 4
+      },
+      "quad_flow": {
+        "assets": 20,
+        "zero_intersection_count": 7,
+        "intersection_pass_count": 8,
+        "closed_count": 13,
+        "accepted_count": 5,
+        "accepted_zero_intersection_count": 5,
+        "rejections_by_reason": {
+          "self_intersection_limit": 12,
+          "hausdorff_limit": 9,
+          "not_watertight": 7,
+          "degenerate_geometry": 5,
+          "uv_overlap": 2,
+          "low_ssim": 1,
+          "new_self_intersections": 1
+        },
+        "voxel_count": 10,
+        "regularized_count": 3,
+        "metrics": {
+          "face_count": {
+            "n": 20,
+            "mean": 1849.05,
+            "median": 1923.0,
+            "p95": 2022.5
+          },
+          "triangle_count": {
+            "n": 20,
+            "mean": 3698.1,
+            "median": 3846.0,
+            "p95": 4045.0
+          },
+          "quad_face_ratio": {
+            "n": 20,
+            "mean": 1.0,
+            "median": 1.0,
+            "p95": 1.0
+          },
+          "sliver_face_ratio": {
+            "n": 20,
+            "mean": 0.001646380873208313,
+            "median": 0.0006700657675043147,
+            "p95": 0.006776843917720503
+          },
+          "edge_length_cv": {
+            "n": 20,
+            "mean": 0.15425757378888838,
+            "median": 0.13021712127475604,
+            "p95": 0.3121607259277011
+          },
+          "sharp_edge_count": {
+            "n": 20,
+            "mean": 598.15,
+            "median": 626.0,
+            "p95": 1084.1000000000001
+          },
+          "sharp_retention": {
+            "n": 20,
+            "mean": 0.4476458273887557,
+            "median": 0.44258380420342547,
+            "p95": 0.8625849402922315
+          },
+          "estimated_tokens": {
+            "n": 20,
+            "mean": 33284.9,
+            "median": 34616.0,
+            "p95": 36407.0
+          },
+          "self_intersection_ratio": {
+            "n": 20,
+            "mean": 0.009475086267389044,
+            "median": 0.002655274832694188,
+            "p95": 0.054068512641045646
+          },
+          "uv_jacobian_p50": {
+            "n": 20,
+            "mean": 1.0772407830229083,
+            "median": 1.0845676233381494,
+            "p95": 1.1605222964268527
+          },
+          "uv_jacobian_p95": {
+            "n": 20,
+            "mean": 1.4316063533084473,
+            "median": 1.4945842049763858,
+            "p95": 1.6707690617410549
+          },
+          "uv_bad_face_ratio": {
+            "n": 20,
+            "mean": 0.002373903276478984,
+            "median": 0.001645730812397479,
+            "p95": 0.00913337913375021
+          },
+          "uv_atlas_utilization": {
+            "n": 20,
+            "mean": 0.592856889705364,
+            "median": 0.5894286634762236,
+            "p95": 0.769400579272385
+          },
+          "uv_overlap_ratio": {
+            "n": 20,
+            "mean": 0.0005352947262788597,
+            "median": 0.00010553990973604204,
+            "p95": 0.0018928203774575118
+          },
+          "uv_out_of_bounds_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "surface_hausdorff_ratio": {
+            "n": 20,
+            "mean": 0.07738038280340648,
+            "median": 0.03330950120609133,
+            "p95": 0.20890034345627495
+          },
+          "surface_chamfer_ratio": {
+            "n": 20,
+            "mean": 0.005368399975950318,
+            "median": 0.002408852942560458,
+            "p95": 0.01993282315012534
+          },
+          "hausdorff_ratio": {
+            "n": 20,
+            "mean": 0.09371371865595153,
+            "median": 0.06724902703742962,
+            "p95": 0.2090170217965805
+          },
+          "chamfer_ratio": {
+            "n": 20,
+            "mean": 0.013348250736891025,
+            "median": 0.011159793769666635,
+            "p95": 0.02402214970948892
+          },
+          "psnr_db": {
+            "n": 20,
+            "mean": 31.152383637386105,
+            "median": 31.963547204348153,
+            "p95": 38.124751697116594
+          },
+          "ssim": {
+            "n": 20,
+            "mean": 0.9493388206455808,
+            "median": 0.967316317692648,
+            "p95": 0.9877167117346072
+          },
+          "wall_s": {
+            "n": 20,
+            "mean": 6.870716571691446,
+            "median": 6.8234904789133,
+            "p95": 9.491674314998093
+          }
+        },
+        "accepted_only": {
+          "sharp_retention": {
+            "n": 5,
+            "mean": 0.5739696615809322,
+            "median": 0.850962599846275,
+            "p95": 0.8726339836413213
+          },
+          "uv_jacobian_p95": {
+            "n": 5,
+            "mean": 1.1925678408911116,
+            "median": 1.0463976234040075,
+            "p95": 1.4298184656707793
+          },
+          "uv_atlas_utilization": {
+            "n": 5,
+            "mean": 0.6994523394720611,
+            "median": 0.7033437766915936,
+            "p95": 0.8167746496913986
+          },
+          "sliver_face_ratio": {
+            "n": 5,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "triangle_count": {
+            "n": 5,
+            "mean": 3975.6,
+            "median": 3936.0,
+            "p95": 4106.0
+          },
+          "surface_hausdorff_ratio": {
+            "n": 5,
+            "mean": 0.019575491279153912,
+            "median": 0.02084326459877917,
+            "p95": 0.030809642498889383
+          },
+          "surface_chamfer_ratio": {
+            "n": 5,
+            "mean": 0.001093015840480132,
+            "median": 0.0007415599387224709,
+            "p95": 0.0022387580114809893
+          },
+          "psnr_db": {
+            "n": 5,
+            "mean": 35.247440336216854,
+            "median": 35.31022990367812,
+            "p95": 38.68780340687342
+          },
+          "ssim": {
+            "n": 5,
+            "mean": 0.9818292102928592,
+            "median": 0.9834788654264812,
+            "p95": 0.9902992592551727
+          }
+        },
+        "sharp_retention_wins_vs_legacy": 4,
+        "uv_p95_reduction_on_finite_pairs": {
+          "n": 20,
+          "mean": -0.14573326121508906,
+          "median": -0.15745440586975495,
+          "p95": 0.08476331744540343
+        },
+        "uv_p95_reduced_count_finite": 5,
+        "uv_p95_unbounded_to_finite_count": 0,
+        "sliver_reduced_count": 19,
+        "all_candidates_within_2k": false,
+        "locked_comparison_views": 4
+      },
+      "native_lowpoly": {
+        "assets": 20,
+        "zero_intersection_count": 16,
+        "intersection_pass_count": 16,
+        "closed_count": 19,
+        "accepted_count": 15,
+        "accepted_zero_intersection_count": 15,
+        "rejections_by_reason": {
+          "self_intersection_limit": 4,
+          "hausdorff_limit": 3,
+          "not_watertight": 1,
+          "low_ssim": 1
+        },
+        "voxel_count": 9,
+        "regularized_count": 0,
+        "metrics": {
+          "face_count": {
+            "n": 20,
+            "mean": 1996.05,
+            "median": 1998.0,
+            "p95": 1998.0
+          },
+          "triangle_count": {
+            "n": 20,
+            "mean": 1996.05,
+            "median": 1998.0,
+            "p95": 1998.0
+          },
+          "quad_face_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "sliver_face_ratio": {
+            "n": 20,
+            "mean": 0.05013865320144034,
+            "median": 0.030280280280280278,
+            "p95": 0.20874726181004896
+          },
+          "edge_length_cv": {
+            "n": 20,
+            "mean": 0.773382166828042,
+            "median": 0.7309820358830554,
+            "p95": 1.0072881384840648
+          },
+          "sharp_edge_count": {
+            "n": 20,
+            "mean": 873.9,
+            "median": 971.5,
+            "p95": 1277.6500000000003
+          },
+          "sharp_retention": {
+            "n": 20,
+            "mean": 0.8258996265706491,
+            "median": 0.8733127420749076,
+            "p95": 0.9926172564126299
+          },
+          "estimated_tokens": {
+            "n": 20,
+            "mean": 17966.45,
+            "median": 17984.0,
+            "p95": 17984.0
+          },
+          "self_intersection_ratio": {
+            "n": 20,
+            "mean": 0.0032339767025831344,
+            "median": 0.0,
+            "p95": 0.007137880606487075
+          },
+          "uv_jacobian_p50": {
+            "n": 20,
+            "mean": 1.1123644606866079,
+            "median": 1.119520328375741,
+            "p95": 1.180929678974682
+          },
+          "uv_jacobian_p95": {
+            "n": 20,
+            "mean": 1.4529159045871207,
+            "median": 1.4623610098376978,
+            "p95": 1.5317873117823344
+          },
+          "uv_bad_face_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "uv_atlas_utilization": {
+            "n": 20,
+            "mean": 0.515051993835056,
+            "median": 0.5134531408425098,
+            "p95": 0.7328475892160491
+          },
+          "uv_overlap_ratio": {
+            "n": 20,
+            "mean": 1.7374710795877686e-06,
+            "median": 8.624936416756405e-19,
+            "p95": 7.387091927107569e-06
+          },
+          "uv_out_of_bounds_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "surface_hausdorff_ratio": {
+            "n": 20,
+            "mean": 0.01693801482614615,
+            "median": 0.0038915899313352294,
+            "p95": 0.0623284659895451
+          },
+          "surface_chamfer_ratio": {
+            "n": 20,
+            "mean": 0.0011304775386339844,
+            "median": 0.0007238945123454483,
+            "p95": 0.0027825091249859863
+          },
+          "hausdorff_ratio": {
+            "n": 20,
+            "mean": 0.08687092932789935,
+            "median": 0.07931056504338943,
+            "p95": 0.16677495927212144
+          },
+          "chamfer_ratio": {
+            "n": 20,
+            "mean": 0.007141128622515668,
+            "median": 0.007531251633504986,
+            "p95": 0.009699462929031408
+          },
+          "psnr_db": {
+            "n": 20,
+            "mean": 35.41632789466268,
+            "median": 36.840296964697835,
+            "p95": 42.321972193404946
+          },
+          "ssim": {
+            "n": 20,
+            "mean": 0.9688382400782982,
+            "median": 0.9886155216958141,
+            "p95": 0.9949326902317986
+          },
+          "wall_s": {
+            "n": 20,
+            "mean": 6.052443853276782,
+            "median": 5.835002398001961,
+            "p95": 8.810037780145649
+          }
+        },
+        "accepted_only": {
+          "sharp_retention": {
+            "n": 15,
+            "mean": 0.8866561760993398,
+            "median": 0.9268239777186779,
+            "p95": 0.9945600836724641
+          },
+          "uv_jacobian_p95": {
+            "n": 15,
+            "mean": 1.4568545710509127,
+            "median": 1.470138451290471,
+            "p95": 1.5348563757409681
+          },
+          "uv_atlas_utilization": {
+            "n": 15,
+            "mean": 0.5429836125461097,
+            "median": 0.5575662532029894,
+            "p95": 0.7512961317302188
+          },
+          "sliver_face_ratio": {
+            "n": 15,
+            "mean": 0.045278611945278616,
+            "median": 0.025025025025025027,
+            "p95": 0.12832832832832822
+          },
+          "triangle_count": {
+            "n": 15,
+            "mean": 1998.0,
+            "median": 1998.0,
+            "p95": 1998.0
+          },
+          "surface_hausdorff_ratio": {
+            "n": 15,
+            "mean": 0.006445688529253595,
+            "median": 0.00323569322656045,
+            "p95": 0.019920149048329366
+          },
+          "surface_chamfer_ratio": {
+            "n": 15,
+            "mean": 0.0006825083778430574,
+            "median": 0.000654527431114778,
+            "p95": 0.0013902534742120845
+          },
+          "psnr_db": {
+            "n": 15,
+            "mean": 37.50347296207927,
+            "median": 37.402302834708394,
+            "p95": 43.21022885522963
+          },
+          "ssim": {
+            "n": 15,
+            "mean": 0.9862004419476212,
+            "median": 0.9902702370442311,
+            "p95": 0.9955638435482762
+          }
+        },
+        "sharp_retention_wins_vs_legacy": 20,
+        "uv_p95_reduction_on_finite_pairs": {
+          "n": 20,
+          "mean": -0.1682602466054359,
+          "median": -0.17389824693120748,
+          "p95": -0.07053194750027177
+        },
+        "uv_p95_reduced_count_finite": 0,
+        "uv_p95_unbounded_to_finite_count": 0,
+        "sliver_reduced_count": 0,
+        "all_candidates_within_2k": true,
+        "locked_comparison_views": 4
+      }
+    },
+    "objaverse": {
+      "original": {
+        "assets": 20,
+        "zero_intersection_count": 2,
+        "intersection_pass_count": 2,
+        "closed_count": 3,
+        "accepted_count": null,
+        "accepted_zero_intersection_count": null,
+        "rejections_by_reason": {},
+        "voxel_count": 0,
+        "regularized_count": 0,
+        "metrics": {
+          "face_count": {
+            "n": 20,
+            "mean": 11150.1,
+            "median": 7415.5,
+            "p95": 34446.200000000004
+          },
+          "triangle_count": {
+            "n": 20,
+            "mean": 11150.1,
+            "median": 7415.5,
+            "p95": 34446.200000000004
+          },
+          "quad_face_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "sliver_face_ratio": {
+            "n": 20,
+            "mean": 0.24935170569754422,
+            "median": 0.21166876741540525,
+            "p95": 0.6089395210706391
+          },
+          "edge_length_cv": {
+            "n": 20,
+            "mean": 2.364297470725264,
+            "median": 1.9698795125158712,
+            "p95": 4.008804508468398
+          },
+          "sharp_edge_count": {
+            "n": 20,
+            "mean": 4542.0,
+            "median": 3361.0,
+            "p95": 8160.050000000017
+          },
+          "sharp_retention": {
+            "n": 20,
+            "mean": 1.0,
+            "median": 1.0,
+            "p95": 1.0
+          },
+          "estimated_tokens": {
+            "n": 20,
+            "mean": 100352.9,
+            "median": 66741.5,
+            "p95": 310017.80000000005
+          },
+          "self_intersection_ratio": {
+            "n": 20,
+            "mean": 0.26510559937228134,
+            "median": 0.1945037411851669,
+            "p95": 0.6340641393923971
+          },
+          "uv_jacobian_p50": {
+            "n": 18,
+            "mean": 1.8937723435003913,
+            "median": 1.0328494635575396,
+            "p95": 5.000454113861842
+          },
+          "uv_jacobian_p95": {
+            "n": 14,
+            "mean": 162.32902447074392,
+            "median": 1.527222046231357,
+            "p95": 795.9295128152063
+          },
+          "uv_bad_face_ratio": {
+            "n": 20,
+            "mean": 0.20685597304965864,
+            "median": 0.029047699711778615,
+            "p95": 0.9127577030532037
+          },
+          "uv_atlas_utilization": {
+            "n": 20,
+            "mean": 0.5126274118495456,
+            "median": 0.5221951168971461,
+            "p95": 0.7982681858223449
+          },
+          "uv_overlap_ratio": {
+            "n": 20,
+            "mean": 0.6007190429056538,
+            "median": 0.7525576061402197,
+            "p95": 1.0
+          },
+          "uv_out_of_bounds_ratio": {
+            "n": 20,
+            "mean": 0.2869833986405074,
+            "median": 0.19564979833413834,
+            "p95": 0.7826147737027336
+          },
+          "surface_hausdorff_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "surface_chamfer_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "hausdorff_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "chamfer_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "psnr_db": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "p95": null
+          },
+          "ssim": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "p95": null
+          },
+          "wall_s": {
+            "n": 20,
+            "mean": 0.18145463967230172,
+            "median": 0.15877482143696398,
+            "p95": 0.31370369311189283
+          }
+        }
+      },
+      "legacy": {
+        "assets": 20,
+        "zero_intersection_count": 8,
+        "intersection_pass_count": 10,
+        "closed_count": 19,
+        "accepted_count": 14,
+        "accepted_zero_intersection_count": 7,
+        "rejections_by_reason": {
+          "low_psnr": 4,
+          "low_ssim": 5,
+          "not_watertight": 1
+        },
+        "voxel_count": 20,
+        "regularized_count": 0,
+        "metrics": {
+          "face_count": {
+            "n": 20,
+            "mean": 1880.6,
+            "median": 2000.0,
+            "p95": 2000.0
+          },
+          "triangle_count": {
+            "n": 20,
+            "mean": 1880.6,
+            "median": 2000.0,
+            "p95": 2000.0
+          },
+          "quad_face_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "sliver_face_ratio": {
+            "n": 20,
+            "mean": 0.1018612159936439,
+            "median": 0.1119045393858478,
+            "p95": 0.18517790346907995
+          },
+          "edge_length_cv": {
+            "n": 20,
+            "mean": 1.2917483461879566,
+            "median": 1.29534847018523,
+            "p95": 2.023031693878785
+          },
+          "sharp_edge_count": {
+            "n": 20,
+            "mean": 1040.35,
+            "median": 1050.0,
+            "p95": 1748.7
+          },
+          "sharp_retention": {
+            "n": 20,
+            "mean": 0.42601158377702003,
+            "median": 0.43900548883234625,
+            "p95": 0.8964014550109953
+          },
+          "estimated_tokens": {
+            "n": 20,
+            "mean": 16927.4,
+            "median": 18002.0,
+            "p95": 18002.0
+          },
+          "self_intersection_ratio": {
+            "n": 20,
+            "mean": 0.022987332999201065,
+            "median": 0.001005050505050505,
+            "p95": 0.0765078965053765
+          },
+          "uv_jacobian_p50": {
+            "n": 20,
+            "mean": 1.113755453601821,
+            "median": 1.0975727557257167,
+            "p95": 1.1976525828359892
+          },
+          "uv_jacobian_p95": {
+            "n": 20,
+            "mean": 1.4407006164397438,
+            "median": 1.4387881606017905,
+            "p95": 1.5672986598589216
+          },
+          "uv_bad_face_ratio": {
+            "n": 20,
+            "mean": 7.55050505050505e-05,
+            "median": 0.0,
+            "p95": 0.0005255050505050509
+          },
+          "uv_atlas_utilization": {
+            "n": 20,
+            "mean": 0.4705507285501523,
+            "median": 0.48014066815364626,
+            "p95": 0.7031256198701505
+          },
+          "uv_overlap_ratio": {
+            "n": 20,
+            "mean": 1.4521869342543442e-06,
+            "median": 2.7120588902227e-19,
+            "p95": 9.226974528417764e-06
+          },
+          "uv_out_of_bounds_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "surface_hausdorff_ratio": {
+            "n": 20,
+            "mean": 0.0776621563601667,
+            "median": 0.04847880491528257,
+            "p95": 0.20618015895946484
+          },
+          "surface_chamfer_ratio": {
+            "n": 20,
+            "mean": 0.010043516539974538,
+            "median": 0.004501215176530531,
+            "p95": 0.03402660040043592
+          },
+          "hausdorff_ratio": {
+            "n": 20,
+            "mean": 0.12546400027605198,
+            "median": 0.12175014949950916,
+            "p95": 0.24085669517932132
+          },
+          "chamfer_ratio": {
+            "n": 20,
+            "mean": 0.01927448694565904,
+            "median": 0.013982644316280993,
+            "p95": 0.051605078613569035
+          },
+          "psnr_db": {
+            "n": 20,
+            "mean": 26.51047315258036,
+            "median": 24.777691038821942,
+            "p95": 36.40731808080394
+          },
+          "ssim": {
+            "n": 20,
+            "mean": 0.8788335842457069,
+            "median": 0.8621090427663118,
+            "p95": 0.9804430253738069
+          },
+          "wall_s": {
+            "n": 20,
+            "mean": 10.267452767025679,
+            "median": 6.119729427038692,
+            "p95": 30.65104414595991
+          }
+        },
+        "accepted_only": {
+          "sharp_retention": {
+            "n": 14,
+            "mean": 0.5290413913301327,
+            "median": 0.5626662358723602,
+            "p95": 0.8990700469928541
+          },
+          "uv_jacobian_p95": {
+            "n": 14,
+            "mean": 1.4188559293250655,
+            "median": 1.4099370309923653,
+            "p95": 1.5555907159071733
+          },
+          "uv_atlas_utilization": {
+            "n": 14,
+            "mean": 0.48245675637826846,
+            "median": 0.48014066815364626,
+            "p95": 0.7499839183389087
+          },
+          "sliver_face_ratio": {
+            "n": 14,
+            "mean": 0.09871960448190999,
+            "median": 0.1029045393858478,
+            "p95": 0.18249312306101345
+          },
+          "triangle_count": {
+            "n": 14,
+            "mean": 1937.2857142857142,
+            "median": 2000.0,
+            "p95": 2000.0
+          },
+          "surface_hausdorff_ratio": {
+            "n": 14,
+            "mean": 0.04351277960018815,
+            "median": 0.031049365916494057,
+            "p95": 0.12035573737188066
+          },
+          "surface_chamfer_ratio": {
+            "n": 14,
+            "mean": 0.004565791845451123,
+            "median": 0.0031542485193272237,
+            "p95": 0.013922712537077112
+          },
+          "psnr_db": {
+            "n": 14,
+            "mean": 29.44452987945629,
+            "median": 30.25935624991629,
+            "p95": 38.00201800779271
+          },
+          "ssim": {
+            "n": 14,
+            "mean": 0.9225854486137729,
+            "median": 0.9603732064117363,
+            "p95": 0.9850273218059102
+          }
+        },
+        "sharp_retention_wins_vs_legacy": 0,
+        "uv_p95_reduction_on_finite_pairs": {
+          "n": 14,
+          "mean": 0.15415606549465596,
+          "median": 0.09637964307050574,
+          "p95": 0.9615823000456865
+        },
+        "uv_p95_reduced_count_finite": 8,
+        "uv_p95_unbounded_to_finite_count": 6,
+        "sliver_reduced_count": 15,
+        "all_candidates_within_2k": true,
+        "locked_comparison_views": 4
+      },
+      "quad_flow": {
+        "assets": 20,
+        "zero_intersection_count": 5,
+        "intersection_pass_count": 6,
+        "closed_count": 4,
+        "accepted_count": 2,
+        "accepted_zero_intersection_count": 2,
+        "rejections_by_reason": {
+          "self_intersection_limit": 14,
+          "hausdorff_limit": 14,
+          "not_watertight": 16,
+          "degenerate_geometry": 16,
+          "uv_overlap": 4,
+          "low_psnr": 3,
+          "low_ssim": 3,
+          "invalid_atlas": 1
+        },
+        "voxel_count": 18,
+        "regularized_count": 7,
+        "metrics": {
+          "face_count": {
+            "n": 20,
+            "mean": 1830.6,
+            "median": 1847.0,
+            "p95": 2043.7
+          },
+          "triangle_count": {
+            "n": 20,
+            "mean": 3661.2,
+            "median": 3694.0,
+            "p95": 4087.4
+          },
+          "quad_face_ratio": {
+            "n": 20,
+            "mean": 1.0,
+            "median": 1.0,
+            "p95": 1.0
+          },
+          "sliver_face_ratio": {
+            "n": 20,
+            "mean": 0.014419391298490987,
+            "median": 0.0034468244399843938,
+            "p95": 0.027263151401119783
+          },
+          "edge_length_cv": {
+            "n": 20,
+            "mean": 0.2643013675830307,
+            "median": 0.20446071706713564,
+            "p95": 0.403749135072781
+          },
+          "sharp_edge_count": {
+            "n": 20,
+            "mean": 864.4,
+            "median": 792.5,
+            "p95": 1468.6000000000006
+          },
+          "sharp_retention": {
+            "n": 20,
+            "mean": 0.372368700520261,
+            "median": 0.316904681711237,
+            "p95": 0.852099371154088
+          },
+          "estimated_tokens": {
+            "n": 20,
+            "mean": 32952.8,
+            "median": 33248.0,
+            "p95": 36788.6
+          },
+          "self_intersection_ratio": {
+            "n": 20,
+            "mean": 0.07000095523074155,
+            "median": 0.006415880247315327,
+            "p95": 0.14831063877586742
+          },
+          "uv_jacobian_p50": {
+            "n": 20,
+            "mean": 1.0673227278381439,
+            "median": 1.0337529821892475,
+            "p95": 1.1875734301819398
+          },
+          "uv_jacobian_p95": {
+            "n": 20,
+            "mean": 1.5821356833713887,
+            "median": 1.4548634719366247,
+            "p95": 2.28240362987451
+          },
+          "uv_bad_face_ratio": {
+            "n": 20,
+            "mean": 0.006276130833335963,
+            "median": 0.003737395327784344,
+            "p95": 0.016910197184655903
+          },
+          "uv_atlas_utilization": {
+            "n": 20,
+            "mean": 0.5331136285638892,
+            "median": 0.568015075071636,
+            "p95": 0.6876769571056472
+          },
+          "uv_overlap_ratio": {
+            "n": 20,
+            "mean": 0.0022913006643147994,
+            "median": 0.0003469695685624605,
+            "p95": 0.0070088585274159145
+          },
+          "uv_out_of_bounds_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "surface_hausdorff_ratio": {
+            "n": 20,
+            "mean": 0.30822372290160144,
+            "median": 0.0998666879125672,
+            "p95": 0.4681741125148091
+          },
+          "surface_chamfer_ratio": {
+            "n": 20,
+            "mean": 0.018222785101241586,
+            "median": 0.005232138763697785,
+            "p95": 0.0686104508942463
+          },
+          "hausdorff_ratio": {
+            "n": 20,
+            "mean": 0.3616650640885717,
+            "median": 0.1663716896884865,
+            "p95": 0.46828412690615817
+          },
+          "chamfer_ratio": {
+            "n": 20,
+            "mean": 0.04020531881997695,
+            "median": 0.03139305550297239,
+            "p95": 0.09909633926884096
+          },
+          "psnr_db": {
+            "n": 20,
+            "mean": 25.50088124350541,
+            "median": 23.82020262177499,
+            "p95": 37.80799561136935
+          },
+          "ssim": {
+            "n": 20,
+            "mean": 0.8365843150292271,
+            "median": 0.8484006490655471,
+            "p95": 0.9913310127143699
+          },
+          "wall_s": {
+            "n": 20,
+            "mean": 6.371501102624461,
+            "median": 6.04956931353081,
+            "p95": 8.429058392380835
+          }
+        },
+        "accepted_only": {
+          "sharp_retention": {
+            "n": 2,
+            "mean": 0.8733135751711483,
+            "median": 0.8733135751711483,
+            "p95": 0.8945277791882085
+          },
+          "uv_jacobian_p95": {
+            "n": 2,
+            "mean": 1.1019951790109148,
+            "median": 1.1019951790109148,
+            "p95": 1.1842052517484036
+          },
+          "uv_atlas_utilization": {
+            "n": 2,
+            "mean": 0.6554620332855186,
+            "median": 0.6554620332855186,
+            "p95": 0.7743391233324959
+          },
+          "sliver_face_ratio": {
+            "n": 2,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "triangle_count": {
+            "n": 2,
+            "mean": 3947.0,
+            "median": 3947.0,
+            "p95": 4068.5
+          },
+          "surface_hausdorff_ratio": {
+            "n": 2,
+            "mean": 0.007874854345857132,
+            "median": 0.007874854345857132,
+            "p95": 0.010467581568483174
+          },
+          "surface_chamfer_ratio": {
+            "n": 2,
+            "mean": 0.0008120928370614385,
+            "median": 0.0008120928370614385,
+            "p95": 0.001298487142756793
+          },
+          "psnr_db": {
+            "n": 2,
+            "mean": 38.668904596671915,
+            "median": 38.668904596671915,
+            "p95": 39.52981358197448
+          },
+          "ssim": {
+            "n": 2,
+            "mean": 0.9870606515866243,
+            "median": 0.9870606515866243,
+            "p95": 0.9923212004653397
+          }
+        },
+        "sharp_retention_wins_vs_legacy": 5,
+        "uv_p95_reduction_on_finite_pairs": {
+          "n": 14,
+          "mean": -0.030779998901226475,
+          "median": 0.09809104705856136,
+          "p95": 0.9449123987116794
+        },
+        "uv_p95_reduced_count_finite": 7,
+        "uv_p95_unbounded_to_finite_count": 6,
+        "sliver_reduced_count": 20,
+        "all_candidates_within_2k": false,
+        "locked_comparison_views": 4
+      },
+      "native_lowpoly": {
+        "assets": 20,
+        "zero_intersection_count": 6,
+        "intersection_pass_count": 6,
+        "closed_count": 8,
+        "accepted_count": 3,
+        "accepted_zero_intersection_count": 3,
+        "rejections_by_reason": {
+          "self_intersection_limit": 14,
+          "hausdorff_limit": 12,
+          "not_watertight": 1,
+          "invalid_atlas": 1,
+          "low_psnr": 3,
+          "low_ssim": 2
+        },
+        "voxel_count": 18,
+        "regularized_count": 0,
+        "metrics": {
+          "face_count": {
+            "n": 20,
+            "mean": 1986.4,
+            "median": 1996.5,
+            "p95": 1998.0
+          },
+          "triangle_count": {
+            "n": 20,
+            "mean": 1986.4,
+            "median": 1996.5,
+            "p95": 1998.0
+          },
+          "quad_face_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "sliver_face_ratio": {
+            "n": 20,
+            "mean": 0.08430536024678428,
+            "median": 0.09329980470920068,
+            "p95": 0.14074179349141336
+          },
+          "edge_length_cv": {
+            "n": 20,
+            "mean": 1.2971135737197297,
+            "median": 1.3906945462555125,
+            "p95": 2.124597334999754
+          },
+          "sharp_edge_count": {
+            "n": 20,
+            "mean": 1216.75,
+            "median": 1165.0,
+            "p95": 1847.8500000000001
+          },
+          "sharp_retention": {
+            "n": 20,
+            "mean": 0.5790572287655179,
+            "median": 0.6124458226022331,
+            "p95": 0.9204062656158313
+          },
+          "estimated_tokens": {
+            "n": 20,
+            "mean": 17879.6,
+            "median": 17970.5,
+            "p95": 17984.0
+          },
+          "self_intersection_ratio": {
+            "n": 20,
+            "mean": 0.008892055382769,
+            "median": 0.0017543912571536882,
+            "p95": 0.03915251570077682
+          },
+          "uv_jacobian_p50": {
+            "n": 20,
+            "mean": 1.1097207253575578,
+            "median": 1.1195810728164044,
+            "p95": 1.1679600168516882
+          },
+          "uv_jacobian_p95": {
+            "n": 20,
+            "mean": 1.4256513225627856,
+            "median": 1.4347723292794923,
+            "p95": 1.5251646984596068
+          },
+          "uv_bad_face_ratio": {
+            "n": 20,
+            "mean": 2.523977788995457e-05,
+            "median": 0.0,
+            "p95": 2.5239777889954928e-05
+          },
+          "uv_atlas_utilization": {
+            "n": 20,
+            "mean": 0.4606897521356493,
+            "median": 0.4666120963445131,
+            "p95": 0.7520338645612221
+          },
+          "uv_overlap_ratio": {
+            "n": 20,
+            "mean": 3.0791227915727197e-06,
+            "median": 1.4037598398006069e-18,
+            "p95": 2.3020898390328926e-05
+          },
+          "uv_out_of_bounds_ratio": {
+            "n": 20,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "surface_hausdorff_ratio": {
+            "n": 20,
+            "mean": 0.08432486465337355,
+            "median": 0.05865650314245787,
+            "p95": 0.27743569000987517
+          },
+          "surface_chamfer_ratio": {
+            "n": 20,
+            "mean": 0.006360272533851809,
+            "median": 0.00292713225669228,
+            "p95": 0.010694012384459089
+          },
+          "hausdorff_ratio": {
+            "n": 20,
+            "mean": 0.1238990433895743,
+            "median": 0.11472322873012346,
+            "p95": 0.28135055524885744
+          },
+          "chamfer_ratio": {
+            "n": 20,
+            "mean": 0.014817309254154119,
+            "median": 0.010780893994183412,
+            "p95": 0.02757741481278207
+          },
+          "psnr_db": {
+            "n": 20,
+            "mean": 28.088385535332534,
+            "median": 24.99913277423451,
+            "p95": 42.49932475665055
+          },
+          "ssim": {
+            "n": 20,
+            "mean": 0.892323754035107,
+            "median": 0.8860297555762504,
+            "p95": 0.9957986697138197
+          },
+          "wall_s": {
+            "n": 20,
+            "mean": 5.686481388169341,
+            "median": 4.856140178977512,
+            "p95": 8.48967199987965
+          }
+        },
+        "accepted_only": {
+          "sharp_retention": {
+            "n": 3,
+            "mean": 0.8412075728163081,
+            "median": 0.8692305985013092,
+            "p95": 0.9079158176120925
+          },
+          "uv_jacobian_p95": {
+            "n": 3,
+            "mean": 1.3520613753760922,
+            "median": 1.48948125443406,
+            "p95": 1.521116179020417
+          },
+          "uv_atlas_utilization": {
+            "n": 3,
+            "mean": 0.5505225333120318,
+            "median": 0.4045234598931877,
+            "p95": 0.8186450946237511
+          },
+          "sliver_face_ratio": {
+            "n": 3,
+            "mean": 0.04039978522276451,
+            "median": 0.04104104104104104,
+            "p95": 0.07444478546682955
+          },
+          "triangle_count": {
+            "n": 3,
+            "mean": 1997.3333333333333,
+            "median": 1998.0,
+            "p95": 1998.0
+          },
+          "surface_hausdorff_ratio": {
+            "n": 3,
+            "mean": 0.007506800122618867,
+            "median": 0.004025196051835997,
+            "p95": 0.015348482742435771
+          },
+          "surface_chamfer_ratio": {
+            "n": 3,
+            "mean": 0.0006995794489592917,
+            "median": 0.0005301949174613293,
+            "p95": 0.0012687364574376393
+          },
+          "psnr_db": {
+            "n": 3,
+            "mean": 42.78072583635399,
+            "median": 42.28981718174597,
+            "p95": 46.060953530028456
+          },
+          "ssim": {
+            "n": 3,
+            "mean": 0.995242212408429,
+            "median": 0.995790866804193,
+            "p95": 0.9959313191774731
+          }
+        },
+        "sharp_retention_wins_vs_legacy": 17,
+        "uv_p95_reduction_on_finite_pairs": {
+          "n": 14,
+          "mean": 0.14644501618959574,
+          "median": 0.08439996698261336,
+          "p95": 0.9618994854115419
+        },
+        "uv_p95_reduced_count_finite": 8,
+        "uv_p95_unbounded_to_finite_count": 6,
+        "sliver_reduced_count": 16,
+        "all_candidates_within_2k": true,
+        "locked_comparison_views": 4
+      }
+    }
+  },
+  "legacy_policy_check": {
+    "passed_old_and_native_geometry": 23,
+    "passed_old_above_intersection_bound": 7
+  },
+  "method": {
+    "target_faces": 2000,
+    "uv_grid_rows": 512,
+    "bake_resolution": 512,
+    "bake_samples": 2,
+    "comparison_resolution": 256,
+    "comparison_samples": 4,
+    "comparison_views": 4,
+    "channels": [
+      "albedo",
+      "normal",
+      "roughness",
+      "metallic"
+    ],
+    "gate": {
+      "self_intersection_ratio": 0.001,
+      "max_surface_hausdorff_ratio": 0.05,
+      "max_uv_overlap_ratio": 0.001,
+      "min_psnr_db": 20,
+      "min_ssim": 0.8,
+      "min_quad_ratio": 0.8,
+      "rules": "Reject rising intersection ratios, an open replacement of a closed source, non-watertight QuadriFlow, degenerate faces or invalid atlas. Check exported GLB and native quad mesh. Native budget is a hard ceiling."
+    },
+    "metrics": {
+      "population": "All 40 candidate geometries per method before rollback. Legacy uses its own acceptance policy. Original metrics are measured after flattening and unit normalization. All ratio fields use fractions. Quad mesh statistics are measured on the native DCC topology, also checked from saved Blender libraries. The legacy and native profiles are measured after GLB round trip. Deviation uses the GLB for all profiles and includes a separate DCC result for QuadriFlow.",
+      "sharp_retention": "Fraction of source sharp-edge length whose edge midpoint lies within 1% of source diagonal of a candidate sharp segment aligned within 30 degrees, ignoring orientation. Sharp means a manifold dihedral over 30 degrees.",
+      "distances": "Exact discrete Hausdorff and symmetric mean unsquared Chamfer on all unique vertices of nondegenerate triangles, in normalized source units. Suffix ratio divides by source AABB diagonal. Surface metrics query all these vertices against opposite triangles in both directions. No random sampling or continuous supremum claim.",
+      "uv": "Condition number from the calibrated tangent-to-UV Jacobian. Nearest-rank P50/P95, null for unbounded stretch. Unit-square union per material averaged across atlases, exact horizontal span intersections across 512 scanlines. Multiply covered area divided by occupied area. OOB is the fraction of corners outside the square.",
+      "latency": "Seconds in persistent Blender. Original is load, flatten, inspect. Each algorithm includes loading, cleaning, four-map cage baking, export, paired four-view evaluation, and diagnostics. Excludes startup, canonical conversion, stopped attempts and development trials. Case-specific retries documented in report.",
+      "token_estimate": "9 quantized XYZ face tokens per loop triangle plus BOS and EOS. No learned or compressed codec was executed."
+    }
+  },
+  "mixed_directory": {
+    "summary": {
+      "total": 6,
+      "format_counts": {
+        "fbx": 1,
+        "glb": 1,
+        "obj": 1,
+        "ply": 1,
+        "stl": 1,
+        "usd": 1
+      },
+      "ready": 6,
+      "converted": 5,
+      "cached": 0,
+      "passthrough": 1,
+      "failed": 0,
+      "errors": []
+    },
+    "reused": {
+      "total": 6,
+      "format_counts": {
+        "fbx": 1,
+        "glb": 1,
+        "obj": 1,
+        "ply": 1,
+        "stl": 1,
+        "usd": 1
+      },
+      "ready": 6,
+      "converted": 0,
+      "cached": 5,
+      "passthrough": 1,
+      "failed": 0,
+      "errors": []
+    },
+    "cold_s": 1.9360664091072977,
+    "warm_s": 0.00207414198666811,
+    "load_error_count": 0
+  },
+  "peak": {
+    "load1": 5.8837890625,
+    "ram_gib": 351.53123474121094,
+    "ram_pct": 23.293606307282587,
+    "gpu_mib": 2535,
+    "gpu_c": 35,
+    "blenders": 2
+  }
+}

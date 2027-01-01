@@ -1,0 +1,409 @@
+{
+  "streaming": {
+    "batch_size": 256,
+    "method": "Repeated real metadata with unique IDs. Both readers validate AssetRecord. Single fresh process per row count and method. Readback separately timed.",
+    "series": [
+      {
+        "n": 3048,
+        "legacy": {
+          "input_bytes": 2768220,
+          "kind": "old",
+          "n": 3048,
+          "output_bytes": 2269184,
+          "parts": 1,
+          "readback_s": 0.00024411501362919807,
+          "rows": 3048,
+          "rss_mib": 144.29296875,
+          "s": 0.2654058320913464,
+          "start_rss_mib": 74.09375,
+          "with_check_rss_mib": 144.29296875
+        },
+        "streaming": {
+          "input_bytes": 2768220,
+          "kind": "stream",
+          "n": 3048,
+          "output_bytes": 782336,
+          "parts": 12,
+          "readback_s": 0.016988478135317564,
+          "rows": 3048,
+          "rss_mib": 125.36328125,
+          "s": 0.1613219161517918,
+          "start_rss_mib": 75.1953125,
+          "with_check_rss_mib": 127.38671875
+        }
+      },
+      {
+        "n": 10000,
+        "legacy": {
+          "input_bytes": 9084425,
+          "kind": "old",
+          "n": 10000,
+          "output_bytes": 6025216,
+          "parts": 1,
+          "readback_s": 0.00043731206096708775,
+          "rows": 10000,
+          "rss_mib": 198.80859375,
+          "s": 0.4859488138463348,
+          "start_rss_mib": 73.1171875,
+          "with_check_rss_mib": 198.80859375
+        },
+        "streaming": {
+          "input_bytes": 9084425,
+          "kind": "stream",
+          "n": 10000,
+          "output_bytes": 2539520,
+          "parts": 40,
+          "readback_s": 0.054330042097717524,
+          "rows": 10000,
+          "rss_mib": 125.6015625,
+          "s": 0.28798076999373734,
+          "start_rss_mib": 75.3671875,
+          "with_check_rss_mib": 127.625
+        }
+      },
+      {
+        "n": 50000,
+        "legacy": {
+          "input_bytes": 45411337,
+          "kind": "old",
+          "n": 50000,
+          "output_bytes": 27455488,
+          "parts": 1,
+          "readback_s": 0.001172949792817235,
+          "rows": 50000,
+          "rss_mib": 524.05859375,
+          "s": 2.003086491022259,
+          "start_rss_mib": 73.4375,
+          "with_check_rss_mib": 524.05859375
+        },
+        "streaming": {
+          "input_bytes": 45411337,
+          "kind": "stream",
+          "n": 50000,
+          "output_bytes": 12656640,
+          "parts": 196,
+          "readback_s": 0.2954234981443733,
+          "rows": 50000,
+          "rss_mib": 126.37890625,
+          "s": 1.06125925690867,
+          "start_rss_mib": 74.203125,
+          "with_check_rss_mib": 126.37890625
+        }
+      },
+      {
+        "n": 100000,
+        "legacy": {
+          "input_bytes": 90815803,
+          "kind": "old",
+          "n": 100000,
+          "output_bytes": 54202368,
+          "parts": 1,
+          "readback_s": 0.001708009047433734,
+          "rows": 100000,
+          "rss_mib": 937.47265625,
+          "s": 3.8867151280865073,
+          "start_rss_mib": 75.1484375,
+          "with_check_rss_mib": 937.47265625
+        },
+        "streaming": {
+          "input_bytes": 90815803,
+          "kind": "stream",
+          "n": 100000,
+          "output_bytes": 25296896,
+          "parts": 391,
+          "readback_s": 0.6006859799381346,
+          "rows": 100000,
+          "rss_mib": 125.3203125,
+          "s": 2.0251236469484866,
+          "start_rss_mib": 75.06640625,
+          "with_check_rss_mib": 125.3203125
+        }
+      }
+    ]
+  },
+  "ann": {
+    "embeddings": {
+      "count": 3041,
+      "rss_mib": 63.01171875,
+      "seconds": 14.10434042615816,
+      "source_assets": 3048
+    },
+    "method": "3,041 production rows followed by whole permutations and isotropic Gaussian perturbations of relative RMS 0.05. Exact within-component edge intersections verified on a second ANN run.",
+    "seeds": {
+      "resample": 913,
+      "dino_noise": 41,
+      "uni3d_noise": 42,
+      "lsh": 42
+    },
+    "dino_dim": 768,
+    "uni3d_dim": 1024,
+    "shape_weight": 0.5,
+    "threshold": 0.96,
+    "backend": "NumPy LSH",
+    "tables": 24,
+    "bits": [
+      14,
+      16,
+      18,
+      19
+    ],
+    "neighbors_per_table": 64,
+    "exact_block": 256,
+    "paired": [
+      {
+        "n": 3048,
+        "pairwise_s": 0.047408397076651454,
+        "ann_s": 0.03177044400945306,
+        "speedup": 1.492217013477855,
+        "pairwise_rss_mib": 95.77734375,
+        "ann_rss_mib": 104.78515625,
+        "candidates": 11812,
+        "clusters": 3018,
+        "labels_matched": 3048,
+        "verified_edges": 31,
+        "strict_exact_edges": 31,
+        "strict_common": 31,
+        "strict_edge_recall": 1.0,
+        "legacy_edges": 31,
+        "legacy_edge_recall": 1.0,
+        "cluster_pair_recall": 1.0,
+        "exact_cluster_pairs": 32,
+        "precision": 1.0,
+        "verification_process_peak_mib": 118.171875
+      },
+      {
+        "n": 10000,
+        "pairwise_s": 0.45124716497957706,
+        "ann_s": 0.10511489794589579,
+        "speedup": 4.292894478305452,
+        "pairwise_rss_mib": 237.671875,
+        "ann_rss_mib": 207.16015625,
+        "candidates": 54058,
+        "clusters": 3018,
+        "labels_matched": 10000,
+        "verified_edges": 12009,
+        "strict_exact_edges": 12009,
+        "strict_common": 12009,
+        "strict_edge_recall": 1.0,
+        "legacy_edges": 12009,
+        "legacy_edge_recall": 1.0,
+        "cluster_pair_recall": 1.0,
+        "exact_cluster_pairs": 12041,
+        "precision": 1.0,
+        "verification_process_peak_mib": 267.6328125
+      },
+      {
+        "n": 50000,
+        "pairwise_s": 11.34859458799474,
+        "ann_s": 1.0739231908228248,
+        "speedup": 10.567417376748896,
+        "pairwise_rss_mib": 1065.359375,
+        "ann_rss_mib": 785.3828125,
+        "candidates": 867649,
+        "clusters": 3018,
+        "labels_matched": 50000,
+        "verified_edges": 392121,
+        "strict_exact_edges": 392147,
+        "strict_common": 392121,
+        "strict_edge_recall": 0.9999336983325131,
+        "legacy_edges": 392147,
+        "legacy_edge_recall": 0.9999336983325131,
+        "cluster_pair_recall": 1.0,
+        "exact_cluster_pairs": 393131,
+        "precision": 1.0,
+        "verification_process_peak_mib": 1129.5390625
+      },
+      {
+        "n": 100000,
+        "pairwise_s": 43.23679710691795,
+        "ann_s": 3.3303963080979884,
+        "speedup": 12.98247809180727,
+        "pairwise_rss_mib": 2091.16015625,
+        "ann_rss_mib": 1511.0703125,
+        "candidates": 2954527,
+        "clusters": 3018,
+        "labels_matched": 100000,
+        "verified_edges": 1617245,
+        "strict_exact_edges": 1617312,
+        "strict_common": 1617245,
+        "strict_edge_recall": 0.9999585732375695,
+        "legacy_edges": 1617312,
+        "legacy_edge_recall": 0.9999585732375695,
+        "cluster_pair_recall": 1.0,
+        "exact_cluster_pairs": 1621379,
+        "precision": 1.0,
+        "verification_process_peak_mib": 2152.234375
+      }
+    ],
+    "dino_only": [
+      {
+        "n": 3048,
+        "pairwise_s": 0.02556432504206896,
+        "ann_s": 0.018742875894531608,
+        "speedup": 1.36394890442227,
+        "pairwise_rss_mib": 60.90625,
+        "ann_rss_mib": 75.26171875,
+        "candidates": 13302,
+        "clusters": 3010,
+        "labels_matched": 3048,
+        "verified_edges": 48,
+        "strict_exact_edges": 48,
+        "strict_common": 48,
+        "strict_edge_recall": 1.0,
+        "legacy_edges": 48,
+        "legacy_edge_recall": 1.0,
+        "cluster_pair_recall": 1.0,
+        "exact_cluster_pairs": 90,
+        "precision": 1.0,
+        "verification_process_peak_mib": 76.03515625
+      },
+      {
+        "n": 10000,
+        "pairwise_s": 0.24259586608968675,
+        "ann_s": 0.06525479699485004,
+        "speedup": 3.717670995265415,
+        "pairwise_rss_mib": 123.171875,
+        "ann_rss_mib": 123.70703125,
+        "candidates": 66298,
+        "clusters": 3010,
+        "labels_matched": 10000,
+        "verified_edges": 12156,
+        "strict_exact_edges": 12156,
+        "strict_common": 12156,
+        "strict_edge_recall": 1.0,
+        "legacy_edges": 12156,
+        "legacy_edge_recall": 1.0,
+        "cluster_pair_recall": 1.0,
+        "exact_cluster_pairs": 12660,
+        "precision": 1.0,
+        "verification_process_peak_mib": 123.1171875
+      },
+      {
+        "n": 50000,
+        "pairwise_s": 6.220461335033178,
+        "ann_s": 0.7060586339794099,
+        "speedup": 8.81012006038946,
+        "pairwise_rss_mib": 498.203125,
+        "ann_rss_mib": 389.8515625,
+        "candidates": 1028118,
+        "clusters": 3010,
+        "labels_matched": 50000,
+        "verified_edges": 395096,
+        "strict_exact_edges": 395152,
+        "strict_common": 395096,
+        "strict_edge_recall": 0.9998582823824756,
+        "legacy_edges": 395152,
+        "legacy_edge_recall": 0.9998582823824756,
+        "cluster_pair_recall": 1.0,
+        "exact_cluster_pairs": 408349,
+        "precision": 1.0,
+        "verification_process_peak_mib": 391.9765625
+      },
+      {
+        "n": 100000,
+        "pairwise_s": 25.052967898081988,
+        "ann_s": 2.3021583028603345,
+        "speedup": 10.88238279138091,
+        "pairwise_rss_mib": 944.515625,
+        "ann_rss_mib": 721.99609375,
+        "candidates": 3327924,
+        "clusters": 3010,
+        "labels_matched": 100000,
+        "verified_edges": 1628326,
+        "strict_exact_edges": 1629687,
+        "strict_common": 1628326,
+        "strict_edge_recall": 0.9991648703094521,
+        "legacy_edges": 1629690,
+        "legacy_edge_recall": 0.9991630310058969,
+        "cluster_pair_recall": 1.0,
+        "exact_cluster_pairs": 1684112,
+        "precision": 1.0,
+        "verification_process_peak_mib": 788.3046875
+      }
+    ]
+  },
+  "audit": {
+    "real_assets": 3048,
+    "source_bytes": 16327951127,
+    "additional_corrupt_copies": 5,
+    "kill": {
+      "disk_bytes": 442368,
+      "peak_mib": 193.77734375,
+      "processed": 1536,
+      "published_not_committed": 6,
+      "seconds": 95.55890032812022
+    },
+    "resume": {
+      "before": 1280,
+      "disk_bytes": 761856,
+      "latency_ms": [
+        1.7279345775023103,
+        15.158171753864742
+      ],
+      "matched_ids": true,
+      "peak_mib": 172.125,
+      "processed": 3309,
+      "quarantine": {
+        "short GLB": 5
+      },
+      "recheck": {
+        "committed": 3053,
+        "partitions": 12,
+        "quarantined": 0,
+        "skipped": 3053,
+        "written": 0
+      },
+      "recovered": {
+        "committed": 3053,
+        "partitions": 12,
+        "quarantined": 5,
+        "skipped": 1280,
+        "written": 1768
+      },
+      "seconds": 86.42233725613914,
+      "source": {
+        "gso": 312,
+        "objaverse": 2736,
+        "point_cloud_subset": 6
+      },
+      "total_read_bytes": 17619664914
+    },
+    "total_work_s": 181.98123758425936,
+    "peak_rss_mib": 193.77734375,
+    "max_load1": 1.74267578125,
+    "peak_lake_file_bytes": 761856,
+    "p50_ms": 1.7279345775023103,
+    "p95_ms": 15.158171753864742,
+    "pace_model_ms": [
+      18.720547358194985,
+      250.2140382925669
+    ],
+    "units_note": "Processing latency includes file reads, hashing and primitive checks. Pace model adds scheduled sleep. Timing excludes restart and final idempotence pass.",
+    "first_audit": {
+      "extra_originals_quarantined": 8,
+      "reason": "Six point clouds and two GLB JSON chunks over 8 MiB. Corrected GLB validation and repeated the entire audit."
+    }
+  },
+  "pilot": {
+    "attempted": 8,
+    "valid": 7,
+    "goal": 10000,
+    "rate": 0.712592248839593,
+    "ran_real_10k": false,
+    "required_per_s": 5.793333333333333
+  },
+  "observed": {
+    "samples": 659,
+    "max_load1": 1.74267578125,
+    "max_ram_pct": 3.854894440412515,
+    "max_gpu_temp_c": 33,
+    "max_gpu_vram_pct": 0,
+    "min_free_gib": {
+      "temporary": 1500.8267402648926,
+      "workspace": 2885.0067710876465,
+      "shared": 233389.47185134888
+    },
+    "max_scratch_bytes_sampled": 171048960,
+    "peak_rss_mib": 2152.234375
+  }
+}

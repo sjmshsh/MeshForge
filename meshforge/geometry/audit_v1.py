@@ -152,15 +152,30 @@ def _audit(lib, options):
     _, counts = np.unique(edges, axis=0, return_counts=True)
     low, _, center, radius = lib._bounds(geometries)
     stretch = overlap = 0.0
+    diagnostics = {}
     mesh = geom.obj.data
     if base["has_uv"]:
         loops = np.empty(len(points) * 3, dtype=np.int32)
         mesh.loop_triangles.foreach_get("loops", loops)
         coords = np.empty(len(mesh.loops) * 2, dtype=np.float32)
         mesh.uv_layers.active.data.foreach_get("uv", coords)
+        # Blender runs the geometry directory as standalone modules.
+        if __package__:
+            from meshforge.geometry.retopo_v13 import uv_metrics
+        else:
+            from retopo_v13 import uv_metrics
+
+        corners = coords.reshape(-1, 2)[loops].reshape(-1, 3, 2)
+        diagnostics = uv_metrics(
+            points, corners, geom.material_indices,
+            resolution=int(options.get("atlas_resolution", 512)),
+            stretch_limit=float(options.get("jacobian_limit", 4.0)),
+        )
+        # Preserve the original raster overlap metric and severity policy.
+        diagnostics["uv_atlas_overlap_ratio"] = diagnostics.pop("uv_overlap_ratio")
         stretch, overlap = uv_quality(
             areas,
-            coords.reshape(-1, 2)[loops].reshape(-1, 3, 2),
+            corners,
             geom.material_indices,
             resolution=int(options.get("uv_grid", 256)),
             stretch_limit=float(options.get("stretch_limit", 2.0)),
@@ -177,6 +192,7 @@ def _audit(lib, options):
             "is_watertight",
         )
     }
+    metrics.update(diagnostics)
     metrics.update(
         non_manifold_edges=int(np.count_nonzero(counts > 2)),
         open_boundary_edges=int(np.count_nonzero(counts == 1)),

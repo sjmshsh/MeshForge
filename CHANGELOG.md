@@ -1,5 +1,15 @@
 # Changelog
 
+## [v1.3.0](https://github.com/sjmshsh/MeshForge/releases/tag/v1.3.0)
+
+- `audit` converts mixed directories before inspection and separates conversion failures from load errors. All six tested formats loaded. Add `--extended` for UV Jacobian and atlas measurements.
+- `pbr-complete` bakes six-view candidate materials. Global passes rose from 2/24 projected to 5/24 completed, against 4/24 originals. Masked relighting MAE fell from 0.2082 to 0.1945.
+- `retopo` retains the source on rejection. QuadriFlow passed 7/40 and native low-poly passed 18/40, with zero detected intersections among accepted candidates.
+- `meshforge.streaming` adds transactional Parquet streaming and NodeHealthGuard. At 100K resampled rows, manifest RSS peaked at 125.32 MiB. `stream-dedup` paired ANN recovered 99.99586% of exact edges at 12.98× speedup.
+- `eval-gen3d-synth` tests 10% synthetic draws. Keep pure G for TRELLIS.2-4B. The mix scored 43.966% vs 44.117% native F@2%, a paired −0.152 pp [−0.978, +0.565].
+
+[Technical report](docs/TECHNICAL_REPORT_V1_3.md) · [Aggregate tables](docs/benchmarks/v1_3/) · [Three reproducible figures](scripts/generate_v13_figures.py)
+
 ## [v1.2.0](https://github.com/sjmshsh/MeshForge/releases/tag/v1.2.0)
 
 ### Added

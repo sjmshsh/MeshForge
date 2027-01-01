@@ -42,7 +42,6 @@ _OPTIONAL = (
     "torch",
     "transformers",
 )
-_MESH_EXTENSIONS = {".glb", ".gltf", ".obj", ".fbx", ".ply", ".stl"}
 
 
 @contextmanager
@@ -140,26 +139,32 @@ def run(
         )
 
 
-def _audit_inputs(source: Path) -> list[AssetRecord]:
-    if source.suffix.lower() == ".jsonl" and not source.is_dir():
-        return read_manifest(source)
-    if not source.exists():
-        raise FileNotFoundError(source)
+def _audit_inputs(source: Path, cache: Path, blender_bin: str | None):
+    from meshforge.geometry.auto_ingest import auto_ingest, auto_ingest_directory
+
     if source.is_dir():
-        paths = sorted(
-            path
-            for path in source.rglob("*")
-            if path.is_file() and path.suffix.lower() in _MESH_EXTENSIONS
-        )
+        ready, summary = auto_ingest_directory(source, cache, blender_path=blender_bin)
+        if not summary["total"]:
+            raise ValueError(f"no supported meshes in {source}")
     else:
-        paths = [source] if source.suffix.lower() in _MESH_EXTENSIONS else []
-    if not paths:
-        raise ValueError(f"no supported meshes in {source}")
-    base = source if source.is_dir() else source.parent
-    return [
-        AssetRecord(asset_id=path.relative_to(base).as_posix(), mesh_path=str(path.resolve()))
-        for path in paths
-    ]
+        items = (
+            read_manifest(source)
+            if source.suffix.lower() == ".jsonl"
+            else [AssetRecord(asset_id=source.name, mesh_path=str(source.resolve()))]
+        )
+        ready, errors = [], []
+        for record in items:
+            try:
+                ready.append(auto_ingest(record, cache, blender_path=blender_bin))
+            except (OSError, ValueError, RuntimeError) as exc:
+                errors.append({"original_path": record.mesh_path, "error": str(exc)})
+        summary = {"total": len(items), "ready": len(ready), "failed": len(errors), "errors": errors}
+    # A warm cache has exactly the same content as a cold conversion. Keep the
+    # transient hit flag out of recipe fingerprints so a second audit resumes.
+    for record in ready:
+        if "ingest" in record.extra:
+            record.extra["ingest"].pop("cache_hit", None)
+    return ready, summary
 
 
 @app.command()
@@ -168,18 +173,27 @@ def audit(
     output_dir: Annotated[Path, typer.Option("--output-dir", "-o")] = Path("outputs/audit"),
     blender_bin: Annotated[str | None, typer.Option()] = None,
     resume: Annotated[bool, typer.Option("--resume/--no-resume")] = True,
+    extended: Annotated[bool, typer.Option(help="Include per-face UV Jacobian statistics.")] = False,
 ) -> None:
-    """Run a standalone geometry and material audit."""
+    """Convert mixed input formats, then audit geometry and materials."""
     with _command_errors():
-        spec = Recipe(project="meshforge-audit", pipeline=[RecipeStep(op="mesh_audit")])
+        inputs, summary = _audit_inputs(source, output_dir / "ingest_cache", blender_bin)
+        step = RecipeStep(op="mesh_audit_v1" if extended else "mesh_audit")
+        if extended and blender_bin:
+            step.config["blender_path"] = blender_bin
         records = run_recipe(
-            spec,
-            _audit_inputs(source),
+            Recipe(project="meshforge-audit", pipeline=[step]),
+            inputs,
             output_dir=output_dir,
             blender_bin=blender_bin,
             resume=resume,
         )
-        _emit_json({"assets": len(records), "report": str(output_dir.resolve() / "report.jsonl")})
+        _emit_json({
+            "assets": len(records), "report": str(output_dir.resolve() / "report.jsonl"),
+            "ingest": summary,
+        })
+        if summary["failed"]:
+            raise typer.Exit(1)
 
 
 def summarize_records(records: list[AssetRecord]) -> dict:
@@ -275,6 +289,115 @@ def watertight_bake(
             mesh, output_dir, blender_path=blender_bin, backend=backend,
             bake_resolution=bake_resolution, target_faces=target_faces,
         ))
+
+
+@app.command("pbr-complete")
+def pbr_complete(
+    mesh: Path,
+    output: Annotated[Path, typer.Option("--output", "-o")],
+    reference: Annotated[Path, typer.Option(help="Style reference image.")],
+    weights: Annotated[Path, typer.Option(help="Local Hunyuan Paint PBR weights.")],
+    dino: Annotated[Path, typer.Option(help="Local DINOv2-giant directory.")],
+    seed: int = 0,
+    steps: Annotated[int, typer.Option(min=1)] = 15,
+    view_size: Annotated[int, typer.Option(min=256, max=512)] = 512,
+    texture_size: Annotated[int, typer.Option(min=32, max=2048)] = 768,
+):
+    """Bake a six-view candidate material to a separate GLB with local CUDA models."""
+    with _command_errors():
+        from functools import partial
+
+        from PIL import Image
+
+        from meshforge.geometry.pbr_complete import HunyuanPaint, complete_pbr
+
+        if view_size % 64 or output.resolve() == reference.resolve():
+            raise ValueError("Use a multiple of 64 for view size and a separate output")
+        with Image.open(reference) as image:
+            paint = partial(HunyuanPaint(weights, dino), reference=image, seed=seed, steps=steps)
+            _emit_json(complete_pbr(
+                mesh, output, paint, view_size=view_size, texture_size=texture_size,
+            ))
+
+
+@app.command()
+def retopo(
+    mesh: Path,
+    output_dir: Annotated[Path, typer.Option("--output-dir", "-o")],
+    profile: Annotated[str, typer.Option(help="quad_flow or native_lowpoly")] = "quad_flow",
+    target_faces: int = 2000,
+    max_hausdorff_ratio: float = 0.05,
+    max_self_intersection_ratio: float = 0.001,
+    bake_resolution: int = 512,
+    backend: str = "CPU",
+    blender_bin: str | None = None,
+):
+    """Rebake a mesh in Blender and retain the source on gate failure."""
+    with _command_errors():
+        from meshforge.geometry.retopo_v13 import retopologize_asset
+
+        result = retopologize_asset(
+            mesh, output_dir, profile=profile, target_faces=target_faces,
+            max_hausdorff_ratio=max_hausdorff_ratio,
+            max_self_intersection_ratio=max_self_intersection_ratio,
+            bake_resolution=bake_resolution, backend=backend, blender_path=blender_bin,
+        )
+        _emit_json(result)
+        if result["status"] != "passed":
+            raise typer.Exit(1)
+
+
+@app.command("stream-dedup")
+def stream_dedup(
+    vectors: Annotated[Path, typer.Argument(help="Row-aligned DINO embeddings (.npy).")],
+    output: Annotated[Path, typer.Option("--output", "-o", help="Component labels (.npy).")],
+    shapes: Annotated[Path | None, typer.Option(help="Optional Uni3D embeddings (.npy).")] = None,
+    threshold: float = 0.96,
+    shape_weight: float = 0.5,
+    backend: str = "lsh",
+    batch_size: int = 512,
+    guard: Annotated[bool, typer.Option("--guard", help="Poll NodeHealthGuard during search.")] = False,
+):
+    """Search approximate neighbours and verify edges by cosine before clustering."""
+    with _command_errors():
+        import numpy as np
+
+        from meshforge.streaming import ANNVectorDeduplicator, NodeHealthGuard
+
+        if output.suffix != ".npy" or any(
+            p and output.resolve() == p.resolve() for p in (vectors, shapes)
+        ):
+            raise ValueError("Choose a separate .npy output")
+        search = ANNVectorDeduplicator(
+            threshold, shape_weight=shape_weight, backend=backend, batch_size=batch_size,
+        )
+        output.parent.mkdir(parents=True, exist_ok=True)
+        health = NodeHealthGuard(disk_paths=[output.parent]) if guard else None
+        labels = search.cluster(
+            np.load(vectors, mmap_mode="r", allow_pickle=False),
+            np.load(shapes, mmap_mode="r", allow_pickle=False) if shapes else None,
+            guard=health,
+        )
+        with atomic_output(output, mode="wb") as stream:
+            np.save(stream, labels, allow_pickle=False)
+        _emit_json({
+            "output": str(output), "rows": len(labels), "clusters": len(np.unique(labels)),
+            "backend": search.backend_used, "candidates": search.candidates,
+            "verified_edges": search.verified_edges,
+        })
+
+
+@app.command(
+    "eval-gen3d-synth",
+    add_help_option=False,
+    context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
+)
+def eval_gen3d_synth(ctx: typer.Context):
+    """Run or replay the fixed-dose synthetic TRELLIS.2 geometry comparison."""
+    with _command_errors():
+        from meshforge.eval.gen3d_synth_recipe import main
+
+        main(ctx.args, prog=ctx.command_path)
 
 
 @app.command("prod-v1")

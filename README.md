@@ -4,15 +4,32 @@
 
 **3D training data from source mesh to held-out evaluation · 4D driving replay**
 
-[![Release v1.2.0](https://img.shields.io/badge/release-v1.2.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.2.0)
+[![Release v1.3.0](https://img.shields.io/badge/release-v1.3.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.3.0)
 [![CI](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)](pyproject.toml)
 [![Blender 4.5 LTS](https://img.shields.io/badge/Blender-4.5_LTS-c65d24)](docs/production_v1.md)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-525a9e)](LICENSE)
 
-**English** · [简体中文](README_CN.md) · [Quickstart](#quickstart) · [Playbook report](docs/TECHNICAL_REPORT_V1_2.md) · [4D report](docs/TECHNICAL_REPORT_V1_1.md) · [3D report](docs/TECHNICAL_REPORT_V1.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
+**English** · [简体中文](README_CN.md) · [Quickstart](#quickstart) · [Pipeline report](docs/TECHNICAL_REPORT_V1_3.md) · [Playbook report](docs/TECHNICAL_REPORT_V1_2.md) · [4D report](docs/TECHNICAL_REPORT_V1_1.md) · [3D report](docs/TECHNICAL_REPORT_V1.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
 
 </div>
+
+## v1.3.0 — Training data from import to generator evaluation
+
+**Keep the source until its replacement passes. Keep pure G for TRELLIS.2-4B.** Six-view painting rescued some materials. Neither retopology profile worked reliably across the full sample. The 10% synthetic mix that warranted a retrieval test did not clear the generator adoption thresholds.
+
+| Pipeline decision | Measured result |
+| --- | --- |
+| Convert before audit and keep rollback | **6/6 formats** loaded. QuadriFlow passed **7/40**, native low-poly **18/40**. All 25 accepted candidates had zero detected self-intersections. |
+| Review generated materials | Six-view Hunyuan Paint removed measured front/rear UV overlap. Global passes were **4/24 original, 2/24 projected, 5/24 completed**. Two-light MAE on 12 masked objects fell from 0.2082 to 0.1945. |
+| Stream records, then verify ANN edges | On 100K resampled rows the writer peaked at **125.32 MiB**. Paired search used 1,511.07 MiB, ran **12.98×** faster and recovered **99.99586%** of exact edges. |
+| Test transfer on held-out surfaces | Native F@2% was **43.966%** with 10% synthetic draws and **44.117%** for pure G. The paired change was **−0.152 pp** (95% CI [−0.978, +0.565]). All 768 mixed exports succeeded. |
+
+![Measured material and retopology outcomes](docs/assets/v1_3/surface_gates.png)
+
+Use `meshforge audit --extended` for mixed formats and UV diagnostics. The CLI also adds `pbr-complete`, `retopo`, `stream-dedup` and `eval-gen3d-synth`.
+
+[Technical report and CLI inputs](docs/TECHNICAL_REPORT_V1_3.md) · [Aggregate results](docs/benchmarks/v1_3/) · [Scaling](docs/assets/v1_3/streaming_ann.png) · [Generator intervals](docs/assets/v1_3/trellis2_synth.png) · [Figure script](scripts/generate_v13_figures.py)
 
 ## v1.2.0 — Data Quality & Data Recipe Playbook
 
@@ -86,7 +103,7 @@ MeshForge turns heterogeneous 3D collections into traceable training sets. It ch
 Use a POSIX host with Python 3.10 or newer. The first example needs neither model weights nor Blender. It creates a local GLB, checks the execution plan and verifies a Parquet snapshot against the source bytes.
 
 ```sh
-git clone --branch v1.2.0 https://github.com/sjmshsh/MeshForge.git
+git clone --branch v1.3.0 https://github.com/sjmshsh/MeshForge.git
 cd MeshForge
 python3 -m venv .venv
 . .venv/bin/activate

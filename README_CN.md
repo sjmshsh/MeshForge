@@ -4,15 +4,32 @@
 
 **三维训练数据的构建与评测，从源网格到独立测试集 · 四维行车场景回放**
 
-[![版本 v1.2.0](https://img.shields.io/badge/release-v1.2.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.2.0)
+[![版本 v1.3.0](https://img.shields.io/badge/release-v1.3.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.3.0)
 [![CI](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)](pyproject.toml)
 [![Blender 4.5 LTS](https://img.shields.io/badge/Blender-4.5_LTS-c65d24)](docs/production_v1.md)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-525a9e)](LICENSE)
 
-[English](README.md) · **简体中文** · [快速上手](#快速上手) · [数据配方报告](docs/TECHNICAL_REPORT_V1_2.md) · [4D 报告](docs/TECHNICAL_REPORT_V1_1.md) · [三维报告](docs/TECHNICAL_REPORT_V1.md) · [架构](docs/ARCHITECTURE.md) · [更新日志](CHANGELOG.md)
+[English](README.md) · **简体中文** · [快速上手](#快速上手) · [数据流水线报告](docs/TECHNICAL_REPORT_V1_3.md) · [数据配方报告](docs/TECHNICAL_REPORT_V1_2.md) · [4D 报告](docs/TECHNICAL_REPORT_V1_1.md) · [三维报告](docs/TECHNICAL_REPORT_V1.md) · [架构](docs/ARCHITECTURE.md) · [更新日志](CHANGELOG.md)
 
 </div>
+
+## v1.3.0 — 从网格入库到生成模型验证
+
+**保留原件，候选通过质检后再替换。TRELLIS.2-4B 继续使用纯 G。** 六视图补材质能救回部分样本，两条重拓扑路线都需要回退机制。检索任务上有效的合成数据配方，在生成模型上没有达到采用门槛。
+
+| 数据环节 | 实测结果 |
+| --- | --- |
+| 先转换格式，再审计和重拓扑 | **6/6 种格式**成功加载。QuadriFlow 通过 **7/40**，原生低多边形通过 **18/40**，25 个通过的候选均未检出自相交。 |
+| 对生成材质重新质检 | Hunyuan Paint 六视图方案把正反面 UV 重叠降到 0。原件、单视图投影、六视图补全分别通过 **4/24、2/24、5/24**。另取 12 个遮去材质的物体，两盏新光源下的前景 MAE 从 0.2082 降至 0.1945。 |
+| 清单流式写入，近邻边逐条复核 | 10 万行重采样数据的写入峰值为 **125.32 MiB**。双模态 ANN 峰值为 1,511.07 MiB，加速 **12.98 倍**，找回 **99.99586%** 的精确阈值边。 |
+| 在独立扫描件上验证生成质量 | 合成样本占抽样次数 10% 时，原生 F@2% 为 **43.966%**，纯 G 为 **44.117%**。配对差 **−0.152 个百分点**，95% 置信区间 [−0.978, +0.565]。混合组 768 次导出全部成功。 |
+
+![材质补全与重拓扑的通过率和质量指标](docs/assets/v1_3/surface_gates.png)
+
+用 `meshforge audit --extended` 检查混合格式和 UV。新增命令为 `pbr-complete`、`retopo`、`stream-dedup` 和 `eval-gen3d-synth`。
+
+[技术报告与命令参数](docs/TECHNICAL_REPORT_V1_3.md) · [汇总数据](docs/benchmarks/v1_3/) · [扩展性](docs/assets/v1_3/streaming_ann.png) · [生成质量置信区间](docs/assets/v1_3/trellis2_synth.png) · [绘图脚本](scripts/generate_v13_figures.py)
 
 ## v1.2.0 — 数据质量与数据配方实战指南
 
@@ -86,7 +103,7 @@ MeshForge 将多来源三维资产整理为可追溯的训练集。它检测网�
 在 POSIX 环境中使用 Python 3.10 或更高版本。第一步无需下载模型权重或安装 Blender，即可生成本地 GLB，检查执行计划，并对照源文件验证 Parquet 快照。
 
 ```sh
-git clone --branch v1.2.0 https://github.com/sjmshsh/MeshForge.git
+git clone --branch v1.3.0 https://github.com/sjmshsh/MeshForge.git
 cd MeshForge
 python3 -m venv .venv
 . .venv/bin/activate

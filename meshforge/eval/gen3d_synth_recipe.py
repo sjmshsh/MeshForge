@@ -979,8 +979,8 @@ def replay_recipe(run, baseline):
     return result
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv=None, *, prog=None):
+    parser = argparse.ArgumentParser(prog=prog, description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("prepare", "encode", "train", "generate", "score", "auxiliary", "seal", "replay"):
         cmd = commands.add_parser(name)
