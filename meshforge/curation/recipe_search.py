@@ -25,6 +25,7 @@ import operator
 import os
 import random
 import re
+import statistics
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
@@ -498,7 +499,7 @@ def _ci95(numerators, denominator):
     return limits
 
 
-def _paired(galleries, predictions, seed):
+def _paired(galleries, predictions, seed, reference=FIXED):
     """Paired R@1 contrasts in pp, conditional on fixed galleries and training seeds.
 
     Resample queries within gallery, retaining the same ID for all arms and seeds.
@@ -525,7 +526,7 @@ def _paired(galleries, predictions, seed):
                     for arm in ARMS
                 ]
             )
-            diff = hits - hits[ARMS.index(FIXED)]
+            diff = hits - hits[ARMS.index(reference)]
             by_gallery[name] = [
                 float(Fraction(int(total) * 100, n * len(SEEDS))) for total in diff.sum(axis=1)
             ]
@@ -536,11 +537,54 @@ def _paired(galleries, predictions, seed):
         for j, arm in enumerate(ARMS):
             results[arm][scope] = {
                 "r1_pct": float(points[j]),
-                "delta_pp": float(points[j] - points[ARMS.index(FIXED)]),
+                "delta_pp": float(points[j] - points[ARMS.index(reference)]),
                 "ci95_pp": _ci95(draws[j], denominator),
                 "gallery_delta_pp": {name: values[j] for name, values in by_gallery.items()},
             }
     return results
+
+
+def _locked_statistics(galleries, predictions, seed, fixed):
+    """Summarize the complete gallery × seed grid without re-ranking a subsample.
+
+    SD measures variation between cells, using n−1. The paired query bootstrap
+    conditions on all fitted models. Reuse identical draws for each reference.
+    """
+    scores = {arm: {} for arm in ARMS}
+    for arm in ARMS:
+        for scope in ("overall", "hard"):
+            cells = []
+            for name, rows in galleries.items():
+                ids = [r["asset_id"] for r in rows if scope == "overall" or r["hard"]]
+                for s in SEEDS:
+                    hits = sum(predictions[arm, s, name][i] == 1 for i in ids)
+                    cells.append(Fraction(hits * 100, len(ids)))
+            scores[arm][scope] = cells
+    contrasts = {}
+    for ref in (FIXED, RANDOM, PURE):
+        paired = fixed if ref == FIXED else _paired(galleries, predictions, seed, ref)
+        contrasts[ref] = {}
+        for scope, cells in scores[AGENT].items():
+            differences = [a - b for a, b in zip(cells, scores[ref][scope], strict=True)]
+            contrasts[ref][scope] = {
+                **paired[AGENT][scope],
+                "sd_delta_pp": statistics.stdev(differences),
+            }
+    return {
+        "cells": [[g, s] for g in galleries for s in SEEDS],
+        "arms": {
+            arm: {
+                scope: {
+                    "r1_pct": fixed[arm][scope]["r1_pct"],
+                    "sd_pct": statistics.stdev(cells),
+                    "cell_r1_pct": list(map(float, cells)),
+                }
+                for scope, cells in values.items()
+            }
+            for arm, values in scores.items()
+        },
+        "agent_minus": contrasts,
+    }
 
 
 def _decision(results, challenger):
@@ -608,6 +652,134 @@ def _adapter_digest(adapter):
     return hashlib.sha256(marshal.dumps(portable(code), 2)).hexdigest()
 
 
+class LocalRecipeCoder:
+    """Offline Qwen chat transport. The model receives only the harness's dev JSON.
+
+    The host pins the checkpoint and selects the visible device. There is one
+    generation per proposal, including rejected answers. Preserve the transcript
+    separately from the manifest journal to audit sampling and rejections.
+    """
+
+    system = (
+        "Design training data recipes for text-to-3D retrieval. Use the development replay "
+        "and easy/hard failure counts to improve on earlier attempts. Explore different "
+        "mixtures, then refine the best. Give a distinct mix on every trial. "
+        "Respond with ONE YAML mapping, no explanation or markdown. Required keys are "
+        "recipe_id and source_weights, a mapping of exact source names to numbers. "
+        "Optional filters are minimums applied to ALL sources. Leave enough eligible "
+        "assets in each source to preserve diversity. All complete epochs are shuffled. "
+        "An optional_score_expr string ranks the remaining partial epoch. Omit caps "
+        "unless confident that every repeated draw fits. Never repeat a previous schedule."
+    )
+
+    def __init__(self, checkpoint: Path, *, seed: int, device="cuda:0"):
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+
+        self.seed = seed
+        self.transcript = []
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            checkpoint, local_files_only=True, trust_remote_code=False
+        )
+        self.model = AutoModelForCausalLM.from_pretrained(
+            checkpoint,
+            local_files_only=True,
+            trust_remote_code=False,
+            use_safetensors=True,
+            torch_dtype=torch.bfloat16,
+            device_map={"": device},
+        ).eval()
+
+    def __call__(self, prompt: str) -> str:
+        import torch
+
+        messages = [
+            {"role": "system", "content": self.system},
+            {"role": "user", "content": prompt},
+        ]
+        text = self.tokenizer.apply_chat_template(
+            messages, add_generation_prompt=True, tokenize=False
+        )
+        inputs = self.tokenizer(text, return_tensors="pt", add_special_tokens=False)
+        inputs = inputs.to(self.model.device)
+        length = inputs["input_ids"].shape[1]
+        seed = self.seed + len(self.transcript)
+        with torch.inference_mode():
+            torch.manual_seed(seed)
+            tokens = self.model.generate(
+                **inputs, max_new_tokens=256, do_sample=True, temperature=0.65, top_p=0.9
+            )[0, length:]
+        answer = self.tokenizer.decode(tokens, skip_special_tokens=True).strip()
+        self.transcript.append(
+            {
+                "messages": messages,
+                "seed": seed,
+                "input_tokens": length,
+                "output_tokens": len(tokens),
+                "answer": answer,
+            }
+        )
+        fenced = re.fullmatch(r"```(?:yaml|yml|json)?\s*\n(.*?)\n```", answer, re.DOTALL)
+        return fenced[1] if fenced else answer
+
+
+def _view_indices(indices, assets, views, seed):
+    """Cycle through all orbit views per asset, with seeded starting offsets."""
+    offsets = np.random.default_rng(seed).integers(views, size=assets)
+    for i in indices:
+        yield i * views + int(offsets[i] % views)
+        offsets[i] += 1
+
+
+def fit_recipe_probes(pool, ids, config):
+    """Fit fresh v1 heads on a FrozenPool, honoring the exact ordered DSL draws.
+
+    The standard probe sampler shuffles the entire input pool. Here each draw
+    contributes one caption / image pair and one calibrated depth / normal view.
+    The two heads see identical asset quotas, including repeated exposures.
+    """
+    import torch
+    from torch.nn import functional as F
+
+    from meshforge.eval.geometry_ablation import DenseDecoder
+    from meshforge.eval.retrieval_ablation import DualAdapter, _contrastive_loss
+
+    if len(ids) != config.batch_size * config.steps or pool.views != 4:
+        raise ValueError("expected exact draw budget and four views")
+    lookup = {uid: i for i, uid in enumerate(pool.ids)}
+    if len(lookup) != len(pool.ids) or not lookup.keys() >= set(ids):
+        raise ValueError("expected unique training features for all draws")
+    indices = [lookup[i] for i in ids]
+    dense = list(_view_indices(indices, len(lookup), pool.views, config.seed))
+    torch.manual_seed(config.seed)
+    decoder = DenseDecoder(tuple(x.shape[1] for x in pool.pyramid)).to(pool.device)
+    adapter = DualAdapter(pool.images.shape[1], pool.texts.shape[1]).to(pool.device)
+    losses = {}
+    for name, head, order in (("geometry", decoder, dense), ("retrieval", adapter, indices)):
+        optimizer = torch.optim.AdamW(
+            head.parameters(), lr=config.learning_rate, weight_decay=config.weight_decay
+        )
+        for idx in torch.tensor(order, device=pool.device).split(config.batch_size):
+            if name == "geometry":
+                pred, normals = pool.predict(decoder, idx)
+                depth, target = pool.depth[idx], pool.normal[idx]
+                valid = depth > 0
+                cos = (normals * F.normalize(target, dim=1)).sum(dim=1)
+                loss = F.smooth_l1_loss(pred[valid].log(), depth[valid].log())
+                loss = loss + (1 - cos[target.norm(dim=1) > 0]).mean()
+            else:
+                logits = adapter(pool.images[idx], pool.texts[idx])
+                labels = pool.labels[idx]
+                loss = _contrastive_loss(logits / 0.07, labels[:, None] == labels[None, :])
+            if not torch.isfinite(loss):
+                raise RuntimeError("non-finite loss")
+            optimizer.zero_grad(set_to_none=True)
+            loss.backward()
+            optimizer.step()
+        losses[name] = float(loss.detach())
+    return decoder.eval(), adapter.eval(), losses
+
+
 class RecipeSearchHarness:
     """Run one study per fresh, access-controlled output directory.
 
@@ -617,6 +789,8 @@ class RecipeSearchHarness:
     Supply SHA-256s binding the actual training and judging artifacts, feature
     stores and configs. The host must verify these external artifacts and hold
     exclusive write access to the run directory. Keep the returned audit hash.
+    When supplied, fixed_synthetic_ids pins the v1.2 random 40 from a single
+    generator for the fixed arm alone. Both search arms see the full dev pool.
     """
 
     def __init__(
@@ -634,6 +808,7 @@ class RecipeSearchHarness:
         output_dir: Path,
         trials: int = 12,
         seed: int = 1203,
+        fixed_synthetic_ids: Iterable[str] | None = None,
     ):
         _positive(budget, "budget")
         _positive(trials, "trials")
@@ -658,7 +833,20 @@ class RecipeSearchHarness:
                 if seen & values:
                     raise ValueError(f"cross-split {key} leakage")
                 seen.update(values)
-        _baselines(self._train, budget)
+        self._fixed_ids = None
+        if fixed_synthetic_ids is not None:
+            ids = list(fixed_synthetic_ids)
+            available = {r["asset_id"] for r in self._train if r["source"] == SYNTHETIC[0]}
+            if (
+                len(ids) != 40
+                or len(set(ids)) != 40
+                or not available.issuperset(ids)
+                or sum(r["source"] == REAL for r in self._train) != 180
+                or budget != 360 * 16
+            ):
+                raise ValueError("expected v1.2 roster with 180 real and 40 generator IDs")
+            self._fixed_ids = tuple(sorted(ids))
+        _baselines(self._baseline_pool(), budget)
         if dev_judge is test_judge or (
             hasattr(dev_judge, "__self__")
             and dev_judge.__self__ is getattr(test_judge, "__self__", None)
@@ -676,9 +864,19 @@ class RecipeSearchHarness:
     def lock_sha256(self):
         return self._lock
 
+    def _baseline_pool(self):
+        if self._fixed_ids is None:
+            return self._train
+        return [
+            row
+            for row in self._train
+            if row["source"] == REAL or row["asset_id"] in self._fixed_ids
+        ]
+
     def _protocol(self):
         return {
             "version": 1,
+            **({"fixed_synthetic_ids": self._fixed_ids} if self._fixed_ids is not None else {}),
             "dev_train_sha256": _digest(self._train),
             "dev_val_sha256": _digest(self._val),
             "test_sha256": _digest(self._galleries),
@@ -733,7 +931,8 @@ class RecipeSearchHarness:
             return result
 
     def _develop(self, audit, chat):
-        baselines = _baselines(self._train, self._budget)
+        baseline_pool = self._baseline_pool()
+        baselines = _baselines(baseline_pool, self._budget)
         context = _context(self._train, self._budget)
         query_ids = tuple(r["asset_id"] for r in self._val)
         winners = {}
@@ -748,7 +947,10 @@ class RecipeSearchHarness:
                         recipe = DataRecipeCandidate(**audit.saved["recipe"])
                         method = audit.saved["method"]
                     ids = materialize_training_manifest(
-                        self._train, recipe, self._budget, self._seed
+                        baseline_pool if arm in baselines else self._train,
+                        recipe,
+                        self._budget,
+                        self._seed,
                     )
                 else:
                     recipe, ids, method = _search_trial(
@@ -827,6 +1029,9 @@ class RecipeSearchHarness:
         audit.emit("decision", **decision)
         return {
             **decision,
+            "locked_statistics": _locked_statistics(
+                self._galleries, predictions, self._seed, decision["paired"]
+            ),
             "winners": frozen,
             "lock_sha256": self._lock,
             "history_sha256": audit.head,

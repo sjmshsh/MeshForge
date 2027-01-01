@@ -555,3 +555,207 @@ def test_bootstrap_uses_exact_1000_joint_query_draws_and_equal_gallery_weights()
     result = rs._paired(galleries, predictions, 12)[rs.AGENT]["overall"]
     assert result["ci95_pp"] == pytest.approx(np.quantile(expected, [0.025, 0.975]))
     assert result["delta_pp"] == pytest.approx((1 / 20 + 1 / 80) * 100 / 6)
+
+
+def _roster_study(directory, generator_ids):
+    roster = [
+        training_row(f"{s}-{i}", f"{s}-family-{i}", "item", s)
+        for s, n in zip(rs.SOURCES, (180, 53, 7, 0), strict=True)
+        for i in range(n)
+    ]
+    _, val, tests = features()
+    return study(
+        directory,
+        data=(roster, val, tests),
+        budget=5760,
+        trials=1,
+        fixed_synthetic_ids=generator_ids,
+    )
+
+
+def test_fixed_roster_is_pinned_and_search_has_the_full_training_pool(tmp_path):
+    chosen = [f"{rs.SYNTHETIC[0]}-{i}" for i in range(40)]
+    harness = _roster_study(tmp_path, reversed(chosen))
+    prompts = []
+
+    def suggest(prompt):
+        prompts.append(json.loads(prompt))
+        return json.dumps({"recipe_id": "all", "source_weights": dict.fromkeys(rs.SOURCES[:3], 1)})
+
+    result = harness.run(suggest)
+    events = read_events(harness)
+    real = {f"{rs.REAL}-{i}" for i in range(180)}
+    assert set(events[1]["sampled_ids"]) == real
+    ids = events[2]["sampled_ids"]
+    assert set(ids) == real | set(chosen)
+    assert sum(uid not in real for uid in ids) == 576
+    assert len(set(events[4]["sampled_ids"])) == 240
+    assert prompts[0]["sources"][rs.SYNTHETIC[0]]["count"] == 53
+    assert not any(uid in json.dumps(prompts) for uid in chosen)
+    assert harness.replay(expected_sha256=result["history_sha256"]) == result
+    changed = chosen[1:] + [f"{rs.SYNTHETIC[0]}-40"]
+    assert _roster_study(tmp_path, changed).lock_sha256 != harness.lock_sha256
+    assert _roster_study(tmp_path, chosen).lock_sha256 == harness.lock_sha256
+    with pytest.raises(ValueError, match="invalid replay"):
+        _roster_study(tmp_path, changed).replay()
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        [],
+        ["unknown"],
+        ["agent_pcg"],
+        ["real_curated-1"],
+        ["gen3d_bootstrap-3"],
+        ["parametric_family-1"],
+    ],
+)
+def test_fixed_roster_rejects_missing_repeated_or_wrong_source(tmp_path, extra):
+    chosen = [f"{rs.SYNTHETIC[0]}-{i}" for i in range(39)]
+    with pytest.raises(ValueError, match="v1.2 roster"):
+        _roster_study(tmp_path, chosen + extra)
+
+
+def test_all_agent_contrasts_pair_cells_and_bootstrap_queries(tmp_path):
+    harness = study(tmp_path, trials=2)
+    result = harness.run()["locked_statistics"]
+    events = [e for e in read_events(harness) if e["phase"] == "test"]
+    rng = np.random.default_rng(1203)
+    for scope in ("overall", "hard"):
+        by_arm = {}
+        cells = {}
+        for arm in rs.ARMS:
+            records = {(e["gallery"], e["seed"]): e for e in events if e["arm"] == arm}
+            by_arm[arm] = records
+            cells[arm] = np.array(
+                [records[g, s]["diagnostics"][scope]["r1_pct"] for g, s in result["cells"]]
+            )
+            assert len(cells[arm]) == 9
+            stats = result["arms"][arm][scope]
+            assert stats["cell_r1_pct"] == pytest.approx(cells[arm])
+            assert stats["r1_pct"] == pytest.approx(cells[arm].mean())
+            assert stats["sd_pct"] == pytest.approx(cells[arm].std(ddof=1))
+        draws = {ref: np.zeros(1000) for ref in (rs.PURE, rs.RANDOM, rs.FIXED)}
+        for g in sorted({e["gallery"] for e in events}):
+            row = by_arm[rs.AGENT][g, rs.SEEDS[0]]
+            ids = sorted(row["ranks"] if scope == "overall" else row["hard_ids"])
+            n = len(ids)
+            counts = rng.multinomial(n, [1 / n] * n, size=1000)
+            hits = {
+                arm: np.mean([[grid[g, s]["ranks"][i] == 1 for i in ids] for s in rs.SEEDS], axis=0)
+                for arm, grid in by_arm.items()
+            }
+            for ref in draws:
+                draws[ref] += counts @ (hits[rs.AGENT] - hits[ref]) * 100 / (3 * n)
+        for ref, values in draws.items():
+            contrast = result["agent_minus"][ref][scope]
+            diff = cells[rs.AGENT] - cells[ref]
+            assert contrast["delta_pp"] == pytest.approx(diff.mean())
+            assert contrast["sd_delta_pp"] == pytest.approx(diff.std(ddof=1))
+            assert contrast["ci95_pp"] == pytest.approx(np.quantile(values, [0.025, 0.975]))
+
+
+def test_depth_schedule_retains_each_draw_and_covers_each_orbit():
+    indices = [2, 1, 2, 2, 2, 1, 2, 1, 1]
+    views = list(rs._view_indices(indices, 3, 4, 17))
+    assert views == list(rs._view_indices(indices, 3, 4, 17))
+    assert [i // 4 for i in views] == indices
+    assert set(views) == set(range(4, 12))
+    assert views[0] == views[6]
+
+
+def test_local_coder_keeps_raw_reply_and_unwraps_only_whole_fences(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+
+    torch = pytest.importorskip("torch")
+    valid = "recipe_id: a\nsource_weights: {real_curated: 1}"
+    fenced = f"```yaml\n{valid}\n```"
+    replies = iter([fenced, "ignored text\n" + fenced, valid + "\noptional_score_expr: f()"])
+
+    class Inputs(dict):
+        def to(self, device):
+            return self
+
+    class Tokenizer:
+        def apply_chat_template(self, messages, **options):
+            assert messages[-1] == {"role": "user", "content": "dev JSON"}
+            return "wrapped"
+
+        def __call__(self, text, **options):
+            return Inputs(input_ids=torch.tensor([[1, 2]]))
+
+        def decode(self, ids, **options):
+            assert ids.tolist() == [3]
+            return next(replies)
+
+    class Model:
+        device = "cpu"
+
+        def eval(self):
+            return self
+
+        def generate(self, **options):
+            assert options["max_new_tokens"] == 256
+            return torch.tensor([[1, 2, 3]])
+
+    def local(factory):
+        def load(path, **options):
+            assert options["local_files_only"] and not options["trust_remote_code"]
+            return factory()
+
+        return SimpleNamespace(from_pretrained=load)
+
+    fake = SimpleNamespace(AutoTokenizer=local(Tokenizer), AutoModelForCausalLM=local(Model))
+    monkeypatch.setitem(sys.modules, "transformers", fake)
+    coder = rs.LocalRecipeCoder("offline", seed=7, device="cpu")
+    assert coder("dev JSON") == valid
+    assert coder.transcript[0]["answer"] == fenced
+    for _ in range(2):
+        with pytest.raises(ValueError):
+            DataRecipeCandidate.from_yaml(coder("dev JSON"))
+    assert [t["seed"] for t in coder.transcript] == [7, 8, 9]
+
+
+def test_ordered_manifest_trains_both_probe_heads(tmp_path, monkeypatch):
+    torch = pytest.importorskip("torch")
+    from meshforge.eval import TrainConfig
+    from meshforge.eval.flywheel_v1 import FrozenPool, evaluate_probes
+
+    ids = list("abcd")
+    rng = torch.Generator().manual_seed(32)
+    for uid in ids:
+        bundle = {
+            "key": uid,
+            "caption": uid,
+            "image": torch.rand(8, generator=rng),
+            "text": torch.rand(8, generator=rng),
+            "depth": torch.ones(4, 6, 6),
+            "normal": torch.ones(4, 3, 6, 6),
+            "features": [torch.rand(4, 3, 4, 4, generator=rng)],
+        }
+        torch.save(bundle, tmp_path / f"{uid}.pt")
+    pool = FrozenPool(
+        [{"asset_id": i, "key": i, "caption": i} for i in ids], tmp_path, torch.device("cpu")
+    )
+    config = TrainConfig(seed=7, batch_size=2, steps=3)
+    with pytest.raises(ValueError, match="budget"):
+        rs.fit_recipe_probes(pool, ids, config)
+    with pytest.raises(ValueError, match="training features"):
+        rs.fit_recipe_probes(pool, "abcdxx", config)
+    draws = "dbacdb"
+    seen = []
+    predict = pool.predict
+
+    def track(head, idx):
+        seen.extend(ids[i // 4] for i in idx.tolist())
+        return predict(head, idx)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(pool, "predict", track)
+        decoder, adapter, losses = rs.fit_recipe_probes(pool, draws, config)
+    assert "".join(seen) == draws
+    assert not decoder.training and not adapter.training
+    assert set(losses) == {"retrieval", "geometry"} and np.isfinite(list(losses.values())).all()
+    assert len(evaluate_probes(decoder, adapter, pool)) == 4
