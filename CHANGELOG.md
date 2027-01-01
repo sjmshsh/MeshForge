@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.4.0](https://github.com/sjmshsh/MeshForge/releases/tag/v1.4.0)
+
+- Keep `coding-op` in shadow mode. Generated and expert operators each restored 160/160 controlled meshes and made 0/300 control edits. Two of 576 real rejections passed shadow scoring after L1, with zero strict reimport passes. Production L2 restored 0/20 matched controls.
+- `parametric-family` exports assemblies, matched poses and exact face labels. Twelve templates admitted 761/768 variants. Three guided programs admitted 191/192 at 0.761 model seconds per admission including the pilot. Across 18 fits, exact labels vs SAM2 gained 21.37 pp macro IoU on unseen templates and lost 8.54 pp on five physical objects.
+- `recipe-search` fits ordered four-view probes and verifies locked journals offline. Over three galleries the 12-trial agent reached 44.67% R@1 vs fixed 10% at 42.78% and random search at 45.78%. The paired agent gain of 1.89 pp [−2.67, +6.44] and G2 hard decline of 2.42 pp leave fixed 10% in place.
+
+[Technical report](docs/TECHNICAL_REPORT_V1_4.md) · [Aggregate tables](docs/benchmarks/v1_4/) · [Reproducible figures](scripts/generate_v14_figures.py)
+
 ## [v1.3.0](https://github.com/sjmshsh/MeshForge/releases/tag/v1.3.0)
 
 - `audit` converts mixed directories before inspection and separates conversion failures from load errors. All six tested formats loaded. Add `--extended` for UV Jacobian and atlas measurements.

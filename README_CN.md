@@ -4,15 +4,31 @@
 
 **三维训练数据的构建与评测，从源网格到独立测试集 · 四维行车场景回放**
 
-[![版本 v1.3.0](https://img.shields.io/badge/release-v1.3.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.3.0)
+[![版本 v1.4.0](https://img.shields.io/badge/release-v1.4.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.4.0)
 [![CI](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)](pyproject.toml)
 [![Blender 4.5 LTS](https://img.shields.io/badge/Blender-4.5_LTS-c65d24)](docs/production_v1.md)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-525a9e)](LICENSE)
 
-[English](README.md) · **简体中文** · [快速上手](#快速上手) · [数据流水线报告](docs/TECHNICAL_REPORT_V1_3.md) · [数据配方报告](docs/TECHNICAL_REPORT_V1_2.md) · [4D 报告](docs/TECHNICAL_REPORT_V1_1.md) · [三维报告](docs/TECHNICAL_REPORT_V1.md) · [架构](docs/ARCHITECTURE.md) · [更新日志](CHANGELOG.md)
+[English](README.md) · **简体中文** · [快速上手](#快速上手) · [编程智能体实验](docs/TECHNICAL_REPORT_V1_4.md) · [数据流水线报告](docs/TECHNICAL_REPORT_V1_3.md) · [数据配方报告](docs/TECHNICAL_REPORT_V1_2.md) · [4D 报告](docs/TECHNICAL_REPORT_V1_1.md) · [三维报告](docs/TECHNICAL_REPORT_V1.md) · [架构](docs/ARCHITECTURE.md) · [更新日志](CHANGELOG.md)
 
 </div>
+
+## v1.4.0 — 编程智能体能为三维训练集做什么？
+
+**自动修复先做旁路评估，精确标签要在真实传感器数据上验证，检索任务保留固定 10% 配方。** 这次分别检验代码生成的算子、关节模型和训练配方，判断依据是最后有多少可用数据、模型在独立测试上表现如何。
+
+| 方法 | 实验结论 |
+| --- | --- |
+| [写修复算子](docs/assets/v1_4/operator_shadow.png) | Qwen2.5-Coder 和专家算子各自精确还原 **160/160** 个受控网格，均未误改 **300** 个已通过质检的样本。576 个真实拒收件中，接上 L1 后 **2 个**通过旁路评分，严格重新导入后 **0 个**合格。生产 L2 在配对的 20 个受控样本上还原 **0 个**。 |
+| [写参数化关节模型](docs/assets/v1_4/family_transfer.png) | 12 个模板通过 **761/768** 个变体。另有 3 个给定几何约束的程序通过 **191/192** 个，计入失败试验后每个有效变体用时 **0.761 秒**，仅计模型时间。18 次部件分割训练中，精确标签相对 SAM2 在未见模板上提升 **21.37 个百分点**，在 5 个真实物体的深度帧上下降 **8.54 个百分点**。 |
+| [写训练数据配方](docs/assets/v1_4/recipe_search.png) | 智能体和随机搜索各试 12 次。在 3 个锁定图库上，纯真实、固定 10%、智能体、随机搜索的文本检索 R@1 分别为 **26.00%、42.78%、44.67%、45.78%**。智能体相对固定配方 **+1.89 个百分点**，95% 区间 [−2.67, +6.44]，G2 难例 **−2.42 个百分点**。两种搜索均未达到替换条件。 |
+
+![同一关节模型的三种状态、216 帧 OptiX 反事实渲染统计和部件分割迁移结果](docs/assets/v1_4/family_transfer.png)
+
+运行 `meshforge parametric-family floor_cabinet --seed 17 -o outputs/cabinet`，可在本地导出装配体、三种姿态及逐面标签。使用 `coding-op` 单独保存修复候选，用 `recipe-search` 搜索配方或离线复核选择结果。
+
+[技术报告与命令参数](docs/TECHNICAL_REPORT_V1_4.md) · [汇总数据](docs/benchmarks/v1_4/) · [绘图脚本](scripts/generate_v14_figures.py)
 
 ## v1.3.0 — 从网格入库到生成模型验证
 
@@ -103,7 +119,7 @@ MeshForge 将多来源三维资产整理为可追溯的训练集。它检测网�
 在 POSIX 环境中使用 Python 3.10 或更高版本。第一步无需下载模型权重或安装 Blender，即可生成本地 GLB，检查执行计划，并对照源文件验证 Parquet 快照。
 
 ```sh
-git clone --branch v1.3.0 https://github.com/sjmshsh/MeshForge.git
+git clone --branch v1.4.0 https://github.com/sjmshsh/MeshForge.git
 cd MeshForge
 python3 -m venv .venv
 . .venv/bin/activate

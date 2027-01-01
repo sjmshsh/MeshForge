@@ -4,15 +4,31 @@
 
 **3D training data from source mesh to held-out evaluation · 4D driving replay**
 
-[![Release v1.3.0](https://img.shields.io/badge/release-v1.3.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.3.0)
+[![Release v1.4.0](https://img.shields.io/badge/release-v1.4.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.4.0)
 [![CI](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)](pyproject.toml)
 [![Blender 4.5 LTS](https://img.shields.io/badge/Blender-4.5_LTS-c65d24)](docs/production_v1.md)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-525a9e)](LICENSE)
 
-**English** · [简体中文](README_CN.md) · [Quickstart](#quickstart) · [Pipeline report](docs/TECHNICAL_REPORT_V1_3.md) · [Playbook report](docs/TECHNICAL_REPORT_V1_2.md) · [4D report](docs/TECHNICAL_REPORT_V1_1.md) · [3D report](docs/TECHNICAL_REPORT_V1.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
+**English** · [简体中文](README_CN.md) · [Quickstart](#quickstart) · [Coding experiments](docs/TECHNICAL_REPORT_V1_4.md) · [Pipeline report](docs/TECHNICAL_REPORT_V1_3.md) · [Playbook report](docs/TECHNICAL_REPORT_V1_2.md) · [4D report](docs/TECHNICAL_REPORT_V1_1.md) · [3D report](docs/TECHNICAL_REPORT_V1.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
 
 </div>
+
+## v1.4.0 — What can a coding agent add to a training set?
+
+**Keep generated repairs in shadow evaluation. Test exact labels on real sensors. Retain fixed 10% for retrieval.** We tested three ways to use code in the data pipeline. A controlled repair, a simulated label and a development score each need a downstream check.
+
+| Approach | What held up |
+| --- | --- |
+| [Coding to operator](docs/assets/v1_4/operator_shadow.png) | Qwen2.5-Coder and expert rules each restored **160/160** controlled files and changed **0/300** accepted controls. Of 576 real rejections, **2** passed shadow scoring after L1 and **0** passed strict reimport. Production L2 restored **0/20** on a matched controlled subset. |
+| [Coding to parametric family](docs/assets/v1_4/family_transfer.png) | Twelve blueprints admitted **761/768** variants. Three guided programs admitted **191/192** at **0.761 model s/valid variant** including the failed pilot. Across 18 segmentation fits, exact labels vs SAM2 gained **21.37 pp** macro IoU on unseen templates and lost **8.54 pp** on five real depth objects. |
+| [Coding to data recipe](docs/assets/v1_4/recipe_search.png) | Two 12-trial searches faced three locked galleries. Text-to-3D R@1 was **26.00%** pure real, **42.78%** fixed 10%, **44.67%** agent and **45.78%** random. Agent − fixed was **+1.89 pp** [−2.67, +6.44], with **−2.42 pp** on G2 hard queries. Neither search cleared promotion. |
+
+![Matched joint states, 216 OptiX counterfactual frames and measured part-segmentation transfer](docs/assets/v1_4/family_transfer.png)
+
+Try `meshforge parametric-family floor_cabinet --seed 17 -o outputs/cabinet` for a local assembly with three poses and face labels. Use `coding-op` for shadow candidates and `recipe-search` for training and offline decision replay.
+
+[Technical report and CLI](docs/TECHNICAL_REPORT_V1_4.md) · [Aggregate data](docs/benchmarks/v1_4/) · [Rebuild the figures](scripts/generate_v14_figures.py)
 
 ## v1.3.0 — Training data from import to generator evaluation
 
@@ -103,7 +119,7 @@ MeshForge turns heterogeneous 3D collections into traceable training sets. It ch
 Use a POSIX host with Python 3.10 or newer. The first example needs neither model weights nor Blender. It creates a local GLB, checks the execution plan and verifies a Parquet snapshot against the source bytes.
 
 ```sh
-git clone --branch v1.3.0 https://github.com/sjmshsh/MeshForge.git
+git clone --branch v1.4.0 https://github.com/sjmshsh/MeshForge.git
 cd MeshForge
 python3 -m venv .venv
 . .venv/bin/activate

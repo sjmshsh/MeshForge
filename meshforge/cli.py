@@ -400,6 +400,109 @@ def eval_gen3d_synth(ctx: typer.Context):
         main(ctx.args, prog=ctx.command_path)
 
 
+@app.command("coding-op")
+def coding_op(
+    mesh: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    output_dir: Annotated[Path, typer.Option("--output-dir", "-o")],
+    rule: Annotated[str | None, typer.Option(help="Expert rule: zero-area or repeated.")] = None,
+    spec: Annotated[Path | None, typer.Option(help="Verified operator specification JSON.")] = None,
+    negative_control: bool = False,
+):
+    """Evaluate one shadow repair and leave the original file untouched."""
+    with _command_errors():
+        from meshforge.coding_ops import (
+            SynthesizedOperator,
+            SynthesizedOperatorSpec,
+            reference_operator,
+        )
+        from meshforge.coding_ops.cluster_miner import REPEATED, ZERO_AREA
+
+        if (spec is None) == (rule is None):
+            raise ValueError("Choose exactly one of --rule or --spec")
+        if spec is not None:
+            try:
+                proposal = SynthesizedOperatorSpec.from_dict(json.loads(spec.read_text()))
+            except (KeyError, TypeError, AttributeError) as exc:
+                raise ValueError("Invalid operator specification") from exc
+        else:
+            rules = {"zero-area": ZERO_AREA, "repeated": REPEATED}
+            if rule not in rules:
+                raise ValueError("Expected zero-area or repeated")
+            proposal = reference_operator(rules[rule])
+        operator = SynthesizedOperator(proposal, output_dir, timeout_s=12, memory_mb=512)
+        record = AssetRecord(asset_id=mesh.name, mesh_path=str(mesh.resolve()))
+        result = operator.process(record, negative_control=negative_control)
+        _emit_json({
+            "mode": "shadow",
+            "source": record.mesh_path,
+            "candidate": result.extra.get("effective_mesh_path"),
+            "decision": result.extra["coding_operator"],
+        })
+
+
+@app.command("parametric-family")
+def parametric_family(
+    blueprint: Annotated[str, typer.Argument(help="Blueprint ID, for example floor_cabinet.")],
+    output_dir: Annotated[Path, typer.Option("--output-dir", "-o")],
+    seed: int = 42,
+):
+    """Validate an assembly and export three poses, face labels and matched cameras."""
+    with _command_errors():
+        from dataclasses import asdict
+
+        from meshforge.parametric import (
+            BLUEPRINTS,
+            export_assembly,
+            export_counterfactuals,
+            validate_articulated_instance,
+        )
+        from meshforge.parametric.articulated_family import counterfactual_render_spec
+
+        if blueprint not in BLUEPRINTS:
+            raise ValueError("Choose a blueprint from " + ", ".join(BLUEPRINTS))
+        if output_dir.exists() and any(output_dir.iterdir()):
+            raise ValueError("Choose an empty output directory for each assembly")
+        program = BLUEPRINTS[blueprint]
+        instance = program.build(program.sample_params(seed), seed)
+        check = validate_articulated_instance(instance)
+        if not check.passed:
+            _emit_json({"validation": asdict(check)})
+            raise typer.Exit(1)
+        rig = counterfactual_render_spec(instance)
+        manifest = export_assembly(instance, output_dir)
+        poses = export_counterfactuals(instance, output_dir / "poses")
+        cameras = output_dir / "rig.json"
+        with atomic_output(cameras) as stream:
+            json.dump(rig, stream, allow_nan=False)
+        _emit_json({
+            "manifest": str(manifest), "rig": str(cameras), "validation": asdict(check),
+            "poses": {name: str(path) for name, path in poses.items()},
+        })
+
+
+@app.command("recipe-search")
+def recipe_search(
+    study: Annotated[Path, typer.Argument(help="JSON splits and pinned feature descriptors.")],
+    output_dir: Annotated[Path, typer.Option("--output-dir", "-o")],
+    cache: Annotated[Path | None, typer.Option(help="Directory of four-view .pt bundles.")] = None,
+    checkpoint: Annotated[Path | None, typer.Option(help="Optional local Qwen checkpoint.")] = None,
+    device: str = "cpu",
+    replay: Annotated[str | None, typer.Option(help="Verify a journal against its history SHA-256.")] = None,
+):
+    """Search data mixtures on frozen features or replay a locked decision offline."""
+    with _command_errors():
+        from meshforge.curation.feature_search import run_feature_search
+
+        try:
+            result = run_feature_search(
+                json.loads(study.read_text()), cache or study.parent, output_dir,
+                device=device, checkpoint=checkpoint, replay=replay,
+            )
+        except (TypeError, AttributeError) as exc:
+            raise ValueError(f"Invalid study or feature format: {exc}") from exc
+        _emit_json(result)
+
+
 @app.command("prod-v1")
 def production(config: Path, stage: str, node_rank: int | None = None, merge: bool = False):
     """Run a configured stage on this host, or merge and verify all rank reports."""
