@@ -1,0 +1,376 @@
+{
+  "benchmark": "Procedural dynamic Gaussian curation",
+  "schema_version": 1,
+  "provenance": "Original procedural geometry, synthetic trajectories and controlled perturbations only.",
+  "units": {
+    "length": "metre",
+    "time": "second",
+    "angle": "radian",
+    "iou": "soft alpha intersection over union"
+  },
+  "conventions": {
+    "scale_activation": "linear",
+    "opacity_activation": "linear",
+    "quat_order": "wxyz",
+    "sh_degree": 0,
+    "coord_frame": "object_z_up"
+  },
+  "method": {
+    "alpha_below": 0.02,
+    "max_sigma_m": 0.5,
+    "max_aspect": 60,
+    "core": "largest 26-connected voxel component",
+    "ground": "P01 of visible core centre Z",
+    "lwh": "P99 minus P01 along each core axis",
+    "target": "clean procedural dimensions",
+    "gate": {
+      "minimum_volume_ratio": 0.9,
+      "minimum_per_view_iou": 0.92,
+      "orthographic_planes": [
+        "XY",
+        "XZ",
+        "YZ"
+      ],
+      "pixels_per_side": 96,
+      "registration": "translate core base to zero only"
+    },
+    "retry": "On rollback, start a second proposal from the untouched input without a scale target.",
+    "probe": "Request 75% of each clean dimension. Each control is restored by rollback.",
+    "seed_rule": "For the ordered families car, van, truck, cyclist, take 15 sequential seeds each. Damage starts at 15000, controls at 25000."
+  },
+  "summary": {
+    "defect_cases": 60,
+    "clean_controls": 60,
+    "unchanged_controls": 60,
+    "injected_detached_rows": 9150,
+    "first_pass_accepted": 45,
+    "first_pass_rejected": 15,
+    "first_pass_min_view_iou": {
+      "min": 0.8652316523163168,
+      "p50": 0.962539001928916,
+      "p95": 0.9661516518650042,
+      "max": 0.9697230058606704
+    },
+    "prune_and_ground_retries": 15,
+    "delivered_grounded": 60,
+    "delivered_without_floaters": 60,
+    "delivered_at_target": 45,
+    "delivered_min_view_iou": {
+      "min": 0.9571359247649102,
+      "p50": 0.9647807354506379,
+      "p95": 1.0,
+      "max": 1.0
+    },
+    "delivered_volume_ratio": {
+      "min": 0.9563169937410249,
+      "p50": 0.9804902058833334,
+      "p95": 1.0000000000000002,
+      "max": 1.0000000000000002
+    },
+    "delivered_vs_original_min_view_iou": {
+      "min": 0.8652316523163165,
+      "p50": 0.9999999999999998,
+      "p95": 1.0,
+      "max": 1.0
+    },
+    "before_abs_ground_residual_m": {
+      "min": 0.3,
+      "p50": 0.35,
+      "p95": 0.4,
+      "max": 0.4
+    },
+    "delivered_abs_ground_residual_m": {
+      "min": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "rejected_shrink_probes": 60,
+    "input_rows": 381150,
+    "clean_core_rows": 367200,
+    "removed_rows": 13950,
+    "core_rows_lost": 0,
+    "nonfinite_rows": 120,
+    "dust_rows": 4560,
+    "scale_outliers": 120,
+    "harmful_control_edits": 0,
+    "exact_mask_matches": 60,
+    "broken_track_checks": {
+      "broken_path": 60,
+      "timestamp_order": 60,
+      "timestamp_gap": 60,
+      "dimension_mismatch": 60,
+      "scale_jitter": 60,
+      "pose_jitter": 60
+    },
+    "clean_track_flags": 0,
+    "states_per_track": 24
+  },
+  "by_family": {
+    "car": {
+      "defect_cases": 15,
+      "clean_controls": 15,
+      "unchanged_controls": 15,
+      "injected_detached_rows": 1515,
+      "first_pass_accepted": 15,
+      "first_pass_rejected": 0,
+      "first_pass_min_view_iou": {
+        "min": 0.959193909039373,
+        "p50": 0.964379768767022,
+        "p95": 0.9660496833173199,
+        "max": 0.9660990843215674
+      },
+      "prune_and_ground_retries": 0,
+      "delivered_grounded": 15,
+      "delivered_without_floaters": 15,
+      "delivered_at_target": 15,
+      "delivered_min_view_iou": {
+        "min": 0.959193909039373,
+        "p50": 0.964379768767022,
+        "p95": 0.9660496833173199,
+        "max": 0.9660990843215674
+      },
+      "delivered_volume_ratio": {
+        "min": 0.9563169937410249,
+        "p50": 0.9804902058833331,
+        "p95": 0.9804902058833337,
+        "max": 0.9804902058833338
+      },
+      "delivered_vs_original_min_view_iou": {
+        "min": 0.9999999999999994,
+        "p50": 0.9999999999999998,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "before_abs_ground_residual_m": {
+        "min": 0.3,
+        "p50": 0.3,
+        "p95": 0.4,
+        "max": 0.4
+      },
+      "delivered_abs_ground_residual_m": {
+        "min": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "rejected_shrink_probes": 15,
+      "minimum_iou_by_seed": [
+        0.959193909039373,
+        0.9620471951003386,
+        0.9617961412987084,
+        0.96596780046385,
+        0.9605639289449955,
+        0.9660990843215674,
+        0.9645310447422637,
+        0.9660285114583567,
+        0.9617011740193018,
+        0.9648736460524027,
+        0.9643921571561337,
+        0.9639791523490728,
+        0.9618045334067361,
+        0.9656148012950034,
+        0.964379768767022
+      ]
+    },
+    "van": {
+      "defect_cases": 15,
+      "clean_controls": 15,
+      "unchanged_controls": 15,
+      "injected_detached_rows": 2490,
+      "first_pass_accepted": 15,
+      "first_pass_rejected": 0,
+      "first_pass_min_view_iou": {
+        "min": 0.9625967908089268,
+        "p50": 0.964996552015547,
+        "p95": 0.9671515162979536,
+        "max": 0.967154038882473
+      },
+      "prune_and_ground_retries": 0,
+      "delivered_grounded": 15,
+      "delivered_without_floaters": 15,
+      "delivered_at_target": 15,
+      "delivered_min_view_iou": {
+        "min": 0.9625967908089268,
+        "p50": 0.964996552015547,
+        "p95": 0.9671515162979536,
+        "max": 0.967154038882473
+      },
+      "delivered_volume_ratio": {
+        "min": 0.9563169937410251,
+        "p50": 0.9563169937410255,
+        "p95": 0.9804902058833337,
+        "max": 0.9804902058833337
+      },
+      "delivered_vs_original_min_view_iou": {
+        "min": 0.9999999999999997,
+        "p50": 0.9999999999999999,
+        "p95": 0.9999999999999999,
+        "max": 1.0
+      },
+      "before_abs_ground_residual_m": {
+        "min": 0.3,
+        "p50": 0.4,
+        "p95": 0.4,
+        "max": 0.4
+      },
+      "delivered_abs_ground_residual_m": {
+        "min": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "rejected_shrink_probes": 15,
+      "minimum_iou_by_seed": [
+        0.9646878248488733,
+        0.9625967908089268,
+        0.9656500661041029,
+        0.9650685098860251,
+        0.963068078247571,
+        0.9658425499362975,
+        0.9671504351903024,
+        0.9650074664818968,
+        0.9636127021450444,
+        0.9659424808182383,
+        0.964996552015547,
+        0.9635868869373537,
+        0.9646140907985071,
+        0.967154038882473,
+        0.9635510529492486
+      ]
+    },
+    "truck": {
+      "defect_cases": 15,
+      "clean_controls": 15,
+      "unchanged_controls": 15,
+      "injected_detached_rows": 4890,
+      "first_pass_accepted": 15,
+      "first_pass_rejected": 0,
+      "first_pass_min_view_iou": {
+        "min": 0.9571359247649102,
+        "p50": 0.9622879176297767,
+        "p95": 0.966909136095228,
+        "max": 0.9697230058606704
+      },
+      "prune_and_ground_retries": 0,
+      "delivered_grounded": 15,
+      "delivered_without_floaters": 15,
+      "delivered_at_target": 15,
+      "delivered_min_view_iou": {
+        "min": 0.9571359247649102,
+        "p50": 0.9622879176297767,
+        "p95": 0.966909136095228,
+        "max": 0.9697230058606704
+      },
+      "delivered_volume_ratio": {
+        "min": 0.956316993741025,
+        "p50": 0.9804902058833331,
+        "p95": 0.9804902058833336,
+        "max": 0.9804902058833336
+      },
+      "delivered_vs_original_min_view_iou": {
+        "min": 0.9999999999999996,
+        "p50": 0.9999999999999998,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "before_abs_ground_residual_m": {
+        "min": 0.3,
+        "p50": 0.3,
+        "p95": 0.4,
+        "max": 0.4
+      },
+      "delivered_abs_ground_residual_m": {
+        "min": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "rejected_shrink_probes": 15,
+      "minimum_iou_by_seed": [
+        0.9622879176297767,
+        0.9657031919100384,
+        0.9604198549680258,
+        0.9600578930523054,
+        0.9630768127059942,
+        0.9637798461786728,
+        0.9571359247649102,
+        0.9613691737797276,
+        0.9624812130489052,
+        0.9608438794519532,
+        0.9697230058606704,
+        0.9591454017245072,
+        0.9628979055118886,
+        0.9626816956855815,
+        0.9617257345635413
+      ]
+    },
+    "cyclist": {
+      "defect_cases": 15,
+      "clean_controls": 15,
+      "unchanged_controls": 15,
+      "injected_detached_rows": 255,
+      "first_pass_accepted": 0,
+      "first_pass_rejected": 15,
+      "first_pass_min_view_iou": {
+        "min": 0.8652316523163168,
+        "p50": 0.8729194249319624,
+        "p95": 0.8806288332206818,
+        "max": 0.880916698858385
+      },
+      "prune_and_ground_retries": 15,
+      "delivered_grounded": 15,
+      "delivered_without_floaters": 15,
+      "delivered_at_target": 0,
+      "delivered_min_view_iou": {
+        "min": 1.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "delivered_volume_ratio": {
+        "min": 1.0,
+        "p50": 1.0,
+        "p95": 1.0000000000000002,
+        "max": 1.0000000000000002
+      },
+      "delivered_vs_original_min_view_iou": {
+        "min": 0.8652316523163165,
+        "p50": 0.8729194249319631,
+        "p95": 0.880628833220682,
+        "max": 0.880916698858385
+      },
+      "before_abs_ground_residual_m": {
+        "min": 0.3,
+        "p50": 0.4,
+        "p95": 0.4,
+        "max": 0.4
+      },
+      "delivered_abs_ground_residual_m": {
+        "min": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "rejected_shrink_probes": 15,
+      "minimum_iou_by_seed": [
+        0.8652316523163168,
+        0.8735184899570444,
+        0.8702676084996611,
+        0.8750416461138772,
+        0.8685296338397116,
+        0.8729194249319624,
+        0.8682271185359274,
+        0.8730502844501877,
+        0.87252576801422,
+        0.8787071209252898,
+        0.8691591398590977,
+        0.880916698858385,
+        0.8742434020038771,
+        0.8805054622330947,
+        0.8681207313632918
+      ]
+    }
+  },
+  "max_delivered_dimension_error": 0.02000000000000018
+}

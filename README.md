@@ -4,15 +4,34 @@
 
 **3D training data from source mesh to held-out evaluation · 4D driving replay**
 
-[![Release v1.4.0](https://img.shields.io/badge/release-v1.4.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.4.0)
+[![Release v1.5.0](https://img.shields.io/badge/release-v1.5.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.5.0)
 [![CI](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)](pyproject.toml)
 [![Blender 4.5 LTS](https://img.shields.io/badge/Blender-4.5_LTS-c65d24)](docs/production_v1.md)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-525a9e)](LICENSE)
 
-**English** · [简体中文](README_CN.md) · [Quickstart](#quickstart) · [Coding experiments](docs/TECHNICAL_REPORT_V1_4.md) · [Pipeline report](docs/TECHNICAL_REPORT_V1_3.md) · [Playbook report](docs/TECHNICAL_REPORT_V1_2.md) · [4D report](docs/TECHNICAL_REPORT_V1_1.md) · [3D report](docs/TECHNICAL_REPORT_V1.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
+**English** · [简体中文](README_CN.md) · [Quickstart](#quickstart) · [Driving benchmarks](docs/TECHNICAL_REPORT_V1_5.md) · [Coding experiments](docs/TECHNICAL_REPORT_V1_4.md) · [Pipeline report](docs/TECHNICAL_REPORT_V1_3.md) · [Playbook report](docs/TECHNICAL_REPORT_V1_2.md) · [4D report](docs/TECHNICAL_REPORT_V1_1.md) · [3D report](docs/TECHNICAL_REPORT_V1.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
 
 </div>
+
+## v1.5.0 — Driving data quality and paired replay
+
+**How much does a taller roof change what a detector sees?** Across 48 selected drives, raising a foreground roof by 0.8 m added **35.4 ms** of capped detection lag after visibility began. A virtual controller lost **25.9 cm** of minimum gap. Camera inputs and other actors stayed fixed. The change in first emergency braking time remains uncertain.
+
+| Tool | Result |
+| --- | --- |
+| [Gaussian asset audit](docs/assets/v1_5/3dgs_curation.png) | All 60 damaged procedural clouds were pruned and grounded. **45** reached target size. All 15 cyclist resizes failed the silhouette check and were retried at input scale. All 60 clean controls stayed unchanged. |
+| [Road hazard generator](docs/assets/v1_5/cornercase_conditioning.png) | Frozen FCOS missed **74/101** visible hazards and **8/101** matched cars across six families. Camera views from a clip are correlated. |
+| [Paired replay](docs/assets/v1_5/closedloop_eval.png) | The 95% drive interval for added lag was **10.4–62.5 ms**. On 23 delayed drives, targeted sampling versus original replay changed gap loss by −16.3 cm [−42.7, +0.6]. |
+| [Multi-view clip QC](docs/assets/v1_5/worldmodel_qc.png) | Five checks detected **200/200** injected clip–fault pairs on 40 calibration drives. A separate flicker check flagged two controls. Of 128 clips, **77** entered training and **19** validation, with zero shared drives. |
+
+![Six road hazards with aligned RGB, depth, projected map and boxes, masks and occupancy](docs/assets/v1_5/cornercase_conditioning.png)
+
+Run `meshforge ad-closedloop docs/benchmarks/v1_5/closedloop_eval.json` after installation to reproduce the frozen detector intervals offline. Add `--delayed-only` for the 23 drives with a measured visibility delay.
+
+NVIDIA, [PhysicalAI Autonomous Vehicle Cosmos-Drive-Dreams](https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams/tree/b405b5dea2a4e2e014d7c77d5ea5a28e77febf56), revision `b405b5de`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). MeshForge resampled geometry, fitted roads, added procedural actors and hazards, rendered views and measured the interventions. Hazard lighting uses Poly Haven’s [Wasteland Clouds](https://polyhaven.com/a/wasteland_clouds) (CC0).
+
+[Study design and CLI examples](docs/TECHNICAL_REPORT_V1_5.md) · [Measurements](docs/benchmarks/v1_5/) · [Rebuild the figures](scripts/generate_v15_figures.py)
 
 ## v1.4.0 — What can a coding agent add to a training set?
 
@@ -119,7 +138,7 @@ MeshForge turns heterogeneous 3D collections into traceable training sets. It ch
 Use a POSIX host with Python 3.10 or newer. The first example needs neither model weights nor Blender. It creates a local GLB, checks the execution plan and verifies a Parquet snapshot against the source bytes.
 
 ```sh
-git clone --branch v1.4.0 https://github.com/sjmshsh/MeshForge.git
+git clone --branch v1.5.0 https://github.com/sjmshsh/MeshForge.git
 cd MeshForge
 python3 -m venv .venv
 . .venv/bin/activate
@@ -269,6 +288,10 @@ Run `meshforge COMMAND --help` for defaults. `JOB` is a [production YAML](docs/p
 
 | Command | Effect |
 | :--- | :--- |
+| `ad-gs-audit ASSET --conventions SPEC` | Check raw Gaussian parameters. Add `--repair-output` to write an accepted proposal. |
+| `ad-cornercase SEQUENCE FAMILY -o DIR` | Place a metric hazard and export synchronized camera layouts and occupancy. |
+| `ad-closedloop SOURCE` | Recompute paired replay statistics or supply `--steps` for an observed episode. |
+| `ad-worldmodel-qc SOURCE` | Audit geometry and motion, optionally add `--rgb-index`, then select whole-drive splits. |
 | `sequence-ingest SOURCE OUTPUT [--download]` | Verify pinned CDD inputs and mine pairs. |
 | `sequence-render CONFIG [--node-rank N]` | Render and audit a rank or reconcile ranks with `--merge`. |
 | `sequence-eval SOURCE CHECKPOINT OUTPUT` | Evaluate frozen FCOS or add `--training` for the matched arms. |

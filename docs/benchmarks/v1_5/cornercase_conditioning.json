@@ -1,0 +1,323 @@
+{
+  "dataset": "NVIDIA PhysicalAI Autonomous Vehicle Cosmos-Drive-Dreams",
+  "revision": "b405b5dea2a4e2e014d7c77d5ea5a28e77febf56",
+  "source": "https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams",
+  "license": "CC-BY-4.0",
+  "light": {
+    "source_dataset": "polyhaven",
+    "upstream_url": "https://polyhaven.com/a/wasteland_clouds",
+    "upstream_revision": "18f6f8ce749432b71d38135dfcdd0f5f1d39b1033f513b257cdfdc1d0169d9de",
+    "license_id": "CC0-1.0",
+    "attribution": "wasteland_clouds by polyhaven, CC0-1.0",
+    "allowed_uses": [
+      "research",
+      "commercial",
+      "redistribution",
+      "derivatives"
+    ],
+    "domain": "public_cleanroom",
+    "export_allowed": true
+  },
+  "frames_per_clip": 3,
+  "source_frames": [
+    0,
+    3,
+    6
+  ],
+  "camera_ids": [
+    "camera_front_wide_120fov",
+    "camera_cross_left_120fov",
+    "camera_cross_right_120fov"
+  ],
+  "render": {
+    "engine": "Blender Cycles OptiX",
+    "samples": 8,
+    "resolution": [
+      960,
+      540
+    ],
+    "light": "wasteland_clouds",
+    "blender_version": "4.5.18",
+    "denoise": true,
+    "seed": 23,
+    "light_strength": 0.8
+  },
+  "quality": {
+    "valid_grids": 90,
+    "views": 270,
+    "in_frustum": 104,
+    "positive_visible_area": 101,
+    "fully_occluded": 3,
+    "off_screen": 166,
+    "valid_layouts": 270,
+    "layouts_with_map_lines": 270,
+    "tested_obstacle_pairs": 11509,
+    "collisions": 0,
+    "ground_max_m": 1.939674601628052e-08,
+    "blender_vs_opencv_corner_count": 2016,
+    "projection_p95_px": 0.001163927052338775,
+    "projection_max_px": 0.3482181152373097,
+    "median_road_depth_residual_m": 1.5612532640485455e-05,
+    "min_hazard_voxels": 4,
+    "max_hazard_voxels": 509
+  },
+  "detector": {
+    "model": "fcos_resnet50_fpn_coco",
+    "sha256": "99b0c9b7cfb1527d782db86b91d207f00547c792fb4103fc612b651d0a07b9e7",
+    "score_threshold": 0.5,
+    "min_visible_pixels": 64,
+    "iou": 0.5,
+    "class_agnostic": true,
+    "matching": "tight visible xyxy, paired cameras and timestamps",
+    "views_processed": 540,
+    "by_family": {
+      "fallen_tire": {
+        "hazard": {
+          "eligible": 17,
+          "misses": 15,
+          "miss_rate": 0.882353,
+          "misses_at_score_0_3": 12
+        },
+        "paired_car": {
+          "eligible": 17,
+          "misses": 2,
+          "miss_rate": 0.117647,
+          "misses_at_score_0_3": 1
+        }
+      },
+      "cardboard_cargo_box": {
+        "hazard": {
+          "eligible": 15,
+          "misses": 15,
+          "miss_rate": 1.0,
+          "misses_at_score_0_3": 13
+        },
+        "paired_car": {
+          "eligible": 15,
+          "misses": 3,
+          "miss_rate": 0.2,
+          "misses_at_score_0_3": 1
+        }
+      },
+      "workzone_barrier_cluster": {
+        "hazard": {
+          "eligible": 15,
+          "misses": 13,
+          "miss_rate": 0.866667,
+          "misses_at_score_0_3": 10
+        },
+        "paired_car": {
+          "eligible": 15,
+          "misses": 0,
+          "miss_rate": 0.0,
+          "misses_at_score_0_3": 0
+        }
+      },
+      "open_door_parked_car": {
+        "hazard": {
+          "eligible": 18,
+          "misses": 8,
+          "miss_rate": 0.444444,
+          "misses_at_score_0_3": 1
+        },
+        "paired_car": {
+          "eligible": 18,
+          "misses": 1,
+          "miss_rate": 0.055556,
+          "misses_at_score_0_3": 0
+        },
+        "visible_part": {
+          "eligible": 9,
+          "misses": 9,
+          "miss_rate": 1.0,
+          "misses_at_score_0_3": 9
+        }
+      },
+      "flatbed_overhang_truck": {
+        "hazard": {
+          "eligible": 15,
+          "misses": 8,
+          "miss_rate": 0.533333,
+          "misses_at_score_0_3": 2
+        },
+        "paired_car": {
+          "eligible": 15,
+          "misses": 1,
+          "miss_rate": 0.066667,
+          "misses_at_score_0_3": 0
+        },
+        "visible_part": {
+          "eligible": 15,
+          "misses": 15,
+          "miss_rate": 1.0,
+          "misses_at_score_0_3": 15
+        }
+      },
+      "cargo_tricycle_vru": {
+        "hazard": {
+          "eligible": 21,
+          "misses": 15,
+          "miss_rate": 0.714286,
+          "misses_at_score_0_3": 6
+        },
+        "paired_car": {
+          "eligible": 21,
+          "misses": 1,
+          "miss_rate": 0.047619,
+          "misses_at_score_0_3": 0
+        }
+      }
+    },
+    "hazard_pooled": {
+      "eligible": 101,
+      "misses": 74,
+      "miss_rate": 0.732673,
+      "misses_at_score_0_3": 44
+    },
+    "control_pooled": {
+      "eligible": 101,
+      "misses": 8,
+      "miss_rate": 0.079208,
+      "misses_at_score_0_3": 2
+    },
+    "torchvision": "0.24.0",
+    "short_side_px": 800,
+    "long_side_cap_px": 1333,
+    "frozen": true,
+    "part_target": {
+      "open_door_parked_car": "door pixels after the closed tick",
+      "flatbed_overhang_truck": "load pixels"
+    }
+  },
+  "profiles": [
+    {
+      "scale": 1.03,
+      "lean_deg": 0,
+      "crush": 0.3,
+      "cone_spacing_m": 0.78,
+      "overhang_m": 1.5,
+      "bed_length_m": 1.43,
+      "door_angle_deg": 75
+    },
+    {
+      "scale": 1.1,
+      "lean_deg": 74,
+      "crush": 0.12,
+      "cone_spacing_m": 0.7,
+      "overhang_m": 1.35,
+      "bed_length_m": 1.6,
+      "door_angle_deg": 75
+    },
+    {
+      "scale": 0.96,
+      "lean_deg": 0,
+      "crush": 0.51,
+      "cone_spacing_m": 0.95,
+      "overhang_m": 1.9,
+      "bed_length_m": 1.33,
+      "door_angle_deg": 75
+    },
+    {
+      "scale": 1.0,
+      "lean_deg": 83,
+      "crush": 0.66,
+      "cone_spacing_m": 1,
+      "overhang_m": 1.75,
+      "bed_length_m": 1.53,
+      "door_angle_deg": 75
+    },
+    {
+      "scale": 1.05,
+      "lean_deg": 0,
+      "crush": 0.38,
+      "cone_spacing_m": 0.86,
+      "overhang_m": 1.25,
+      "bed_length_m": 1.74,
+      "door_angle_deg": 75
+    }
+  ],
+  "control": {
+    "asset": "build_vehicle",
+    "lwh_m": [
+      4.6,
+      1.86,
+      1.44
+    ],
+    "placements": "same clip, road plane, camera, pose and timestamp as hazard"
+  },
+  "grid": {
+    "axis_order": "xyz",
+    "origin_m": [
+      -40,
+      -20,
+      -1
+    ],
+    "voxel_size_m": 0.5,
+    "shape": [
+      180,
+      80,
+      12
+    ],
+    "classes": [
+      "empty",
+      "road",
+      "lane",
+      "actor",
+      "hazard",
+      "static"
+    ]
+  },
+  "clip_count": 30,
+  "changes": "Sampled local geometry, road fitting, procedural hazards and traffic, derived renders and measurements.",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "tiles": [
+    {
+      "family": "fallen_tire",
+      "profile": 0,
+      "distance_m": 13.5,
+      "lateral_offset_m": 0.0,
+      "frame_index": 2,
+      "camera_id": "camera_front_wide_120fov"
+    },
+    {
+      "family": "cardboard_cargo_box",
+      "profile": 0,
+      "distance_m": 13.5,
+      "lateral_offset_m": 0.0,
+      "frame_index": 2,
+      "camera_id": "camera_front_wide_120fov"
+    },
+    {
+      "family": "workzone_barrier_cluster",
+      "profile": 1,
+      "distance_m": 16,
+      "lateral_offset_m": 0.65,
+      "frame_index": 2,
+      "camera_id": "camera_front_wide_120fov"
+    },
+    {
+      "family": "open_door_parked_car",
+      "profile": 4,
+      "distance_m": 15,
+      "lateral_offset_m": 0.0,
+      "frame_index": 2,
+      "camera_id": "camera_front_wide_120fov"
+    },
+    {
+      "family": "flatbed_overhang_truck",
+      "profile": 3,
+      "distance_m": 16.5,
+      "lateral_offset_m": 0.0,
+      "frame_index": 2,
+      "camera_id": "camera_front_wide_120fov"
+    },
+    {
+      "family": "cargo_tricycle_vru",
+      "profile": 3,
+      "distance_m": 13.5,
+      "lateral_offset_m": 4.8,
+      "frame_index": 2,
+      "camera_id": "camera_cross_left_120fov"
+    }
+  ]
+}

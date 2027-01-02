@@ -1252,6 +1252,61 @@ def _finish_view(path, shot, index, name, measured):
     return summary
 
 
+def _export_parents(seq, *lights):
+    parents = [seq.rights, PROCEDURAL, *lights]
+    rights = intersect_rights(parents)
+    if (
+        not rights.export_allowed
+        or not {"derivatives", "redistribution"} <= set(rights.allowed_uses)
+        or not public_record_allowed(seq.to_dict())
+    ):
+        raise ValueError("Export denied by source lineage")
+    return parents
+
+
+def _write_manifest(stage, shot, parents, frames, **settings):
+    manifest = {
+        "sequence_id": shot.sequence.sequence_id,
+        "family": shot.frames[0].hazard.family,
+        "parents": [p.to_dict() for p in parents],
+        "distance_m": shot.distance_m,
+        "lateral_offset_m": shot.lateral_offset_m,
+        "frames": frames,
+        **settings,
+    }
+    (stage / "manifest.json").write_text(json.dumps(manifest, allow_nan=False))
+
+
+def export_conditioning(shot: Injection, output_dir: str | Path) -> Path:
+    """Export synchronized CPU layouts, labels and occupancy without a Blender worker."""
+    parents = _export_parents(shot.sequence)
+    out = Path(output_dir)
+    if out.exists():
+        raise FileExistsError(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out.parent) as temporary:
+        stage = Path(temporary) / "conditioning"
+        stage.mkdir()
+        frames = []
+        for i, frame in enumerate(shot.frames):
+            folder = stage / f"{i:06d}"
+            folder.mkdir()
+            np.savez_compressed(folder / "occupancy_3d.npz", **occupancy_3d(shot, i))
+            views = []
+            for camera in frame.cameras:
+                name = render._identifier(camera.sensor_id)
+                view = folder / name
+                view.mkdir()
+                image, labels = layout_conditioning(shot, i, name)
+                image.save(view / "layout.png")
+                (view / "labels.json").write_text(json.dumps(labels, allow_nan=False))
+                views.append(name)
+            frames.append({"index": i, "timestamp_ns": frame.state.timestamp_ns, "views": views})
+        _write_manifest(stage, shot, parents, frames)
+        stage.rename(out)
+    return out
+
+
 class CornerCaseRenderer:
     """One persistent Cycles worker, atomic per-sequence exports and verified CC0 lighting."""
 
@@ -1283,14 +1338,7 @@ class CornerCaseRenderer:
 
     def render(self, shot: Injection, *, name=None) -> Path:
         seq = shot.sequence
-        parents = [seq.rights, PROCEDURAL, self.light]
-        rights = intersect_rights(parents)
-        if (
-            not rights.export_allowed
-            or not {"derivatives", "redistribution"} <= set(rights.allowed_uses)
-            or not public_record_allowed(seq.to_dict())
-        ):
-            raise ValueError("Export denied by source lineage")
+        parents = _export_parents(seq, self.light)
         final = self.pool.root / render._identifier(name or seq.sequence_id)
         if final.exists():
             raise FileExistsError(final)
@@ -1313,17 +1361,14 @@ class CornerCaseRenderer:
                 frames.append(
                     {"index": i, "timestamp_ns": frame.state.timestamp_ns, "views": views}
                 )
-            manifest = {
-                "sequence_id": seq.sequence_id,
-                "family": shot.frames[0].hazard.family,
-                "parents": [p.to_dict() for p in parents],
-                "distance_m": shot.distance_m,
-                "lateral_offset_m": shot.lateral_offset_m,
-                "frames": frames,
-                "samples": self.pool.config["samples"],
-                "backend": self.pool.config["backend"],
-            }
-            (stage / "manifest.json").write_text(json.dumps(manifest, allow_nan=False))
+            _write_manifest(
+                stage,
+                shot,
+                parents,
+                frames,
+                samples=self.pool.config["samples"],
+                backend=self.pool.config["backend"],
+            )
             stage.rename(final)
             return final
         finally:

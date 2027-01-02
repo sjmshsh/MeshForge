@@ -4,15 +4,34 @@
 
 **三维训练数据的构建与评测，从源网格到独立测试集 · 四维行车场景回放**
 
-[![版本 v1.4.0](https://img.shields.io/badge/release-v1.4.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.4.0)
+[![版本 v1.5.0](https://img.shields.io/badge/release-v1.5.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.5.0)
 [![CI](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)](pyproject.toml)
 [![Blender 4.5 LTS](https://img.shields.io/badge/Blender-4.5_LTS-c65d24)](docs/production_v1.md)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-525a9e)](LICENSE)
 
-[English](README.md) · **简体中文** · [快速上手](#快速上手) · [编程智能体实验](docs/TECHNICAL_REPORT_V1_4.md) · [数据流水线报告](docs/TECHNICAL_REPORT_V1_3.md) · [数据配方报告](docs/TECHNICAL_REPORT_V1_2.md) · [4D 报告](docs/TECHNICAL_REPORT_V1_1.md) · [三维报告](docs/TECHNICAL_REPORT_V1.md) · [架构](docs/ARCHITECTURE.md) · [更新日志](CHANGELOG.md)
+[English](README.md) · **简体中文** · [快速上手](#快速上手) · [行车数据实验](docs/TECHNICAL_REPORT_V1_5.md) · [编程智能体实验](docs/TECHNICAL_REPORT_V1_4.md) · [数据流水线报告](docs/TECHNICAL_REPORT_V1_3.md) · [数据配方报告](docs/TECHNICAL_REPORT_V1_2.md) · [4D 报告](docs/TECHNICAL_REPORT_V1_1.md) · [三维报告](docs/TECHNICAL_REPORT_V1.md) · [架构](docs/ARCHITECTURE.md) · [更新日志](CHANGELOG.md)
 
 </div>
+
+## v1.5.0 — 自动驾驶数据质检与配对回放
+
+**前车车顶升高 0.8 米，会让检测器晚多久发现目标？** 在选取的 48 段独立行程中，从目标可见开始计时，检测延迟按 500 毫秒封顶后，平均增加 **35.4 毫秒**。虚拟控制器与目标的最小间距平均减少 **25.9 厘米**。回放中相机画面和其他车辆的轨迹固定，首次紧急制动时间的变化仍不确定。
+
+| 工具 | 实测结果 |
+| --- | --- |
+| [动态高斯资产质检](docs/assets/v1_5/3dgs_curation.png) | 60 个注入缺陷的程序化点云全部完成去噪和贴地，**45 个**恢复到目标尺寸。15 个骑行者模型缩放后轮廓偏差过大，回退后按输入尺寸修复。60 个干净对照均未改动。 |
+| [道路难例生成](docs/assets/v1_5/cornercase_conditioning.png) | 六类难例共 101 组可见配对视图，冻结的 FCOS 漏检 **74 个难例、8 辆对照车**。同一片段内的视图存在相关性。 |
+| [配对回放](docs/assets/v1_5/closedloop_eval.png) | 检测延迟增量的 95% 区间为 **10.4–62.5 毫秒**。在可见时刻推迟的 23 段行程中，针对遮挡难例采样相对原始回放使间距损失变化 −16.3 厘米，区间 [−42.7, +0.6]。 |
+| [多视角片段筛选](docs/assets/v1_5/worldmodel_qc.png) | 在 40 段标定行程上，五项检查检出 **200/200** 组注入故障。单独的闪烁检查标记了两个干净对照。从 128 个片段中选出 **77 个训练样本、19 个验证样本**，两个集合没有共用行程。 |
+
+![六类道路难例的对齐彩色图、深度、地图与投影框、可见掩码和占用栅格](docs/assets/v1_5/cornercase_conditioning.png)
+
+安装后运行 `meshforge ad-closedloop docs/benchmarks/v1_5/closedloop_eval.json` 即可离线复算冻结检测器的配对区间。加上 `--delayed-only` 可单独查看可见时刻推迟的 23 段行程。
+
+几何与标定来自 NVIDIA 的 [PhysicalAI Autonomous Vehicle Cosmos-Drive-Dreams](https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams/tree/b405b5dea2a4e2e014d7c77d5ea5a28e77febf56)，版本 `b405b5de`，许可为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。MeshForge 进行了重采样、路面拟合、程序化建模、难例插入、渲染和统计。难例渲染采用 Poly Haven 的 [Wasteland Clouds](https://polyhaven.com/a/wasteland_clouds)（CC0）光照。
+
+[实验设计和命令示例](docs/TECHNICAL_REPORT_V1_5.md) · [汇总数据](docs/benchmarks/v1_5/) · [绘图脚本](scripts/generate_v15_figures.py)
 
 ## v1.4.0 — 编程智能体能为三维训练集做什么？
 
@@ -119,7 +138,7 @@ MeshForge 将多来源三维资产整理为可追溯的训练集。它检测网�
 在 POSIX 环境中使用 Python 3.10 或更高版本。第一步无需下载模型权重或安装 Blender，即可生成本地 GLB，检查执行计划，并对照源文件验证 Parquet 快照。
 
 ```sh
-git clone --branch v1.4.0 https://github.com/sjmshsh/MeshForge.git
+git clone --branch v1.5.0 https://github.com/sjmshsh/MeshForge.git
 cd MeshForge
 python3 -m venv .venv
 . .venv/bin/activate
@@ -269,6 +288,10 @@ SDXL-Turbo 为 Hunyuan3D-2mini 生成参考图。经减面、外观投影和表�
 
 | 命令 | 用途 |
 | :--- | :--- |
+| `ad-gs-audit ASSET --conventions SPEC` | 检查高斯参数。加上 `--repair-output` 可另存通过质检的修复结果。 |
+| `ad-cornercase SEQUENCE FAMILY -o DIR` | 按实际尺寸放置道路难例，导出同步视图布局和占用栅格。 |
+| `ad-closedloop SOURCE` | 复算配对回放统计量，或通过 `--steps` 评估实际执行的单次轨迹。 |
+| `ad-worldmodel-qc SOURCE` | 检查标定、同步和运动，选用 `--rgb-index` 增加画质检查，再按行程划分数据。 |
 | `sequence-ingest SOURCE OUTPUT [--download]` | 校验固定版本的 CDD 输入并筛选候选对。 |
 | `sequence-render CONFIG [--node-rank N]` | 按节点渲染、质检，或用 `--merge` 合并结果。 |
 | `sequence-eval SOURCE CHECKPOINT OUTPUT` | 用冻结检测器评测，或传入 `--training` 执行四组对比。 |

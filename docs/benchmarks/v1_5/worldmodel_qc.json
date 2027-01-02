@@ -1,0 +1,363 @@
+{
+  "source": {
+    "dataset": "nvidia/PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams",
+    "license_id": "CC-BY-4.0",
+    "revision": "b405b5dea2a4e2e014d7c77d5ea5a28e77febf56",
+    "attribution": "NVIDIA, PhysicalAI Autonomous Vehicle Cosmos-Drive-Dreams. MeshForge local-coordinate geometry, renders, perturbations and aggregate measurements.",
+    "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams/tree/b405b5dea2a4e2e014d7c77d5ea5a28e77febf56",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "baseline": {
+    "camera_samples": 114732,
+    "clips": 128,
+    "clips_per_s": 0.9187628437992603,
+    "curvature": {
+      "curve": 7,
+      "straight": 117,
+      "turn": 4
+    },
+    "density": {
+      "dense": 34,
+      "none": 24,
+      "sparse": 70
+    },
+    "drives": 128,
+    "global_max_rotation_deg": 4.039570355363431e-09,
+    "global_max_translation_m": 8.02658784443274e-11,
+    "issues": {
+      "flicker": 5
+    },
+    "lighting": {
+      "day": 128
+    },
+    "motion": {
+      "curvature_entropy": {
+        "max": 0.7471717568221488,
+        "median": 0,
+        "min": 0,
+        "p95": 0.5268381972913022
+      },
+      "cut_ins": {
+        "max": 4,
+        "median": 0,
+        "min": 0,
+        "p95": 1
+      },
+      "dynamic_actor_count": {
+        "max": 161,
+        "median": 33,
+        "min": 1,
+        "p95": 109.29999999999998
+      },
+      "interaction_score": {
+        "max": 1,
+        "median": 0.5355490513240757,
+        "min": 0,
+        "p95": 1
+      },
+      "mean_abs_curvature": {
+        "max": 0.07173545803398915,
+        "median": 0.00027769288961034406,
+        "min": 0,
+        "p95": 0.014437274927030364
+      },
+      "mean_speed_mps": {
+        "max": 37.465565250861204,
+        "median": 24.296916282953664,
+        "min": 0.0013745263330330552,
+        "p95": 34.99994315099664
+      },
+      "overtakes": {
+        "max": 6,
+        "median": 0,
+        "min": 0,
+        "p95": 3
+      },
+      "static_stop_ratio": {
+        "max": 1,
+        "median": 0,
+        "min": 0,
+        "p95": 0.4691245593262076
+      }
+    },
+    "motion_entropy": {
+      "high": 71,
+      "medium": 57
+    },
+    "overlap_clips": 128,
+    "overlap_p95_px": {
+      "max": 9.654976335543487e-06,
+      "median": 4.401730455846572e-06,
+      "min": 6.228784704767216e-07,
+      "p95": 7.080535612286434e-06
+    },
+    "passed": 123,
+    "rendered_rgb": 2304,
+    "static_stop_clips": 2,
+    "stats_seconds": 139.31778027798282,
+    "timestamps": 38244,
+    "total_overlap_points": 1364720,
+    "track_states": 1119830,
+    "visual": {
+      "flicker_ratio": {
+        "max": 0.13333333333333333,
+        "median": 0,
+        "min": 0,
+        "p95": 0
+      },
+      "frozen_frames": {
+        "max": 4,
+        "median": 0,
+        "min": 0,
+        "p95": 0
+      },
+      "mean_luminance": {
+        "max": 164.75554741753473,
+        "median": 159.0109057956272,
+        "min": 151.27575259738498,
+        "p95": 161.57107904222275
+      },
+      "overexposed_ratio": {
+        "max": 0,
+        "median": 0,
+        "min": 0,
+        "p95": 0
+      },
+      "sharpness": {
+        "max": 1199.6656731499565,
+        "median": 613.5543229844835,
+        "min": 284.8076358371311,
+        "p95": 1003.6943153381345
+      },
+      "underexposed_ratio": {
+        "max": 0,
+        "median": 0,
+        "min": 0,
+        "p95": 0
+      }
+    }
+  },
+  "calibration": {
+    "clean_any": 0,
+    "clean_other_issues": {
+      "flicker": 2
+    },
+    "diagnostics": {
+      "ann_only_hits": 38,
+      "blur_hits": 40,
+      "clean_any_qc_count": 2,
+      "clean_geometric_hits": 0,
+      "degraded_laplacian_variance": {
+        "max": 1.5009049276510875,
+        "median": 1.0340816891855664,
+        "min": 0.7526422606574165,
+        "p95": 1.2581684392359518
+      },
+      "degraded_overexposed_ratio": {
+        "max": 0.7170621141975309,
+        "median": 0.6782085905349794,
+        "min": 0.4974708504801097,
+        "p95": 0.6939807781957303
+      },
+      "frozen_low_tier_count": 40,
+      "geometric_hits_1frame": 39,
+      "geometric_hits_2deg": 40,
+      "geometric_hits_3frame": 39,
+      "geometric_hits_5deg": 40,
+      "overexposure_hits": 40,
+      "skew_ns_1frame": {
+        "max": 33333334,
+        "median": 33333334,
+        "min": 33333334,
+        "p95": 33333334
+      },
+      "skew_ns_3frame": {
+        "max": 100000000,
+        "median": 100000000,
+        "min": 100000000,
+        "p95": 100000000
+      },
+      "transfer_px_2deg": {
+        "max": 18.5856436665272,
+        "median": 15.063508695234553,
+        "min": 13.644399945162021,
+        "p95": 17.418375810519034
+      },
+      "transfer_px_5deg": {
+        "max": 50.022520898623156,
+        "median": 39.640141014307275,
+        "min": 34.92577635843614,
+        "p95": 46.71299215041054
+      },
+      "whole_clip_only_hits": 0
+    },
+    "modes": {
+      "extrinsic_drift": {
+        "clean": 40,
+        "fp": 0,
+        "fpr": 0,
+        "injected": 40,
+        "recall": 1,
+        "tp": 40
+      },
+      "sliding_window_duplicate": {
+        "clean": 40,
+        "fp": 0,
+        "fpr": 0,
+        "injected": 40,
+        "recall": 1,
+        "tp": 40
+      },
+      "static_stop_freeze": {
+        "clean": 40,
+        "fp": 0,
+        "fpr": 0,
+        "injected": 40,
+        "recall": 1,
+        "tp": 40
+      },
+      "timestamp_desync": {
+        "clean": 40,
+        "fp": 0,
+        "fpr": 0,
+        "injected": 40,
+        "recall": 1,
+        "tp": 40
+      },
+      "visual_blur_overexposure": {
+        "clean": 40,
+        "fp": 0,
+        "fpr": 0,
+        "injected": 40,
+        "recall": 1,
+        "tp": 40
+      }
+    },
+    "negative_controls": 40,
+    "seconds": 87.70533930300735,
+    "variants": {
+      "extrinsic_drift_2": {
+        "clean": 40,
+        "fp": 0,
+        "fpr": 0,
+        "injected": 40,
+        "recall": 1,
+        "tp": 40
+      },
+      "extrinsic_drift_5": {
+        "clean": 40,
+        "fp": 0,
+        "fpr": 0,
+        "injected": 40,
+        "recall": 1,
+        "tp": 40
+      },
+      "sliding_window_duplicate": {
+        "clean": 40,
+        "fp": 0,
+        "fpr": 0,
+        "injected": 40,
+        "recall": 1,
+        "tp": 40
+      },
+      "static_stop_freeze": {
+        "clean": 40,
+        "fp": 0,
+        "fpr": 0,
+        "injected": 40,
+        "recall": 1,
+        "tp": 40
+      },
+      "timestamp_desync_1": {
+        "clean": 40,
+        "fp": 0,
+        "fpr": 0,
+        "injected": 40,
+        "recall": 1,
+        "tp": 40
+      },
+      "timestamp_desync_3": {
+        "clean": 40,
+        "fp": 0,
+        "fpr": 0,
+        "injected": 40,
+        "recall": 1,
+        "tp": 40
+      },
+      "visual_blur_overexposure": {
+        "clean": 40,
+        "fp": 0,
+        "fpr": 0,
+        "injected": 40,
+        "recall": 1,
+        "tp": 40
+      }
+    },
+    "all_qc_control_flag_rate": 0.05,
+    "mode_decisions": 200,
+    "mode_hits": 200,
+    "variant_decisions": 280
+  },
+  "protocol": {
+    "ann_backend": "sorted LSH",
+    "cameras": [
+      "camera_front_wide_120fov",
+      "camera_cross_left_120fov",
+      "camera_cross_right_120fov"
+    ],
+    "cosine_threshold": 0.9995,
+    "feature": "DINOv2 Base CLS",
+    "fps": 30,
+    "height": 216,
+    "max_rotation_deg": 1,
+    "max_translation_m": 0.05,
+    "pair_tolerance_px": 2,
+    "renders_per_view": 6,
+    "width": 384,
+    "window_length_frames": 198,
+    "window_stride_frames": 99,
+    "rgb_source": "Procedural renders of public geometry",
+    "controls": "First 40 manifest clips, paired by source. Both severities required when applicable.",
+    "ann_only": "Drive aliases differ. Whole-clip signatures and half-window actor geometry.",
+    "lighting": "Exposure bins measured on geometry renders only.",
+    "reprojection": "Worst per-frame camera-pair p95 of bidirectional pixel errors",
+    "calibration_scope": "The same clips informed rule revisions. No independent holdout."
+  },
+  "recipe": {
+    "budget": 96,
+    "drive_leaks": 0,
+    "funnel": {
+      "accepted": 96,
+      "input": 128,
+      "rejected_budget": 27,
+      "rejected_calibration": 0,
+      "rejected_drive_cap": 0,
+      "rejected_duplicate": 0,
+      "rejected_repeated_id": 0,
+      "rejected_rights": 0,
+      "rejected_static_stop_freeze": 0,
+      "rejected_visual": 5
+    },
+    "max_per_drive": 1,
+    "selected_drives": 96,
+    "split": {
+      "train": 77,
+      "validation": 19
+    },
+    "strata": {
+      "high / dense / curve / day": 1,
+      "high / dense / straight / day": 20,
+      "high / dense / turn / day": 1,
+      "high / none / curve / day": 1,
+      "high / none / straight / day": 1,
+      "high / none / turn / day": 1,
+      "high / sparse / curve / day": 4,
+      "high / sparse / straight / day": 20,
+      "high / sparse / turn / day": 2,
+      "medium / dense / straight / day": 4,
+      "medium / none / curve / day": 1,
+      "medium / none / straight / day": 20,
+      "medium / sparse / straight / day": 20
+    }
+  }
+}

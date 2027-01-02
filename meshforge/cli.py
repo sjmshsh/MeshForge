@@ -503,6 +503,230 @@ def recipe_search(
         _emit_json(result)
 
 
+def _ad_rows(path: Path):
+    """Read one JSON object, an array, or a stream of JSONL records."""
+    with path.open(encoding="utf-8") as stream:
+        if path.suffix.lower() == ".jsonl":
+            rows = (json.loads(line) for line in stream if line.strip())
+        else:
+            data = json.load(stream)
+            rows = data if isinstance(data, list) else [data]
+        for row in rows:
+            if not isinstance(row, dict) or not row:
+                raise ValueError("Expected nonempty JSON objects")
+            yield row
+
+
+@app.command("ad-gs-audit")
+def ad_gs_audit(
+    asset: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    conventions: Annotated[Path, typer.Option(help="GaussianConventions JSON.", exists=True)],
+    track: Annotated[Path | None, typer.Option(help="Ordered states in JSON or JSONL.")] = None,
+    repair_output: Annotated[Path | None, typer.Option(help="New .ply or .splat.")] = None,
+    target_lwh_m: Annotated[
+        tuple[float, float, float] | None, typer.Option(help="Verified length, width and height.")
+    ] = None,
+):
+    """Audit a metric Gaussian asset. Write a separate repair only if every gate passes."""
+    with _command_errors():
+        from dataclasses import asdict
+        from tempfile import TemporaryDirectory
+
+        from meshforge.ad_gs import (
+            GaussianConventions,
+            audit_dynamic_gs_track,
+            audit_gaussian_asset,
+            read_gaussian_asset,
+            repair_gaussian_asset,
+            write_gaussian_asset,
+        )
+
+        if target_lwh_m is not None and repair_output is None:
+            raise ValueError("--target-lwh-m requires --repair-output")
+        spec = json.loads(conventions.read_text())
+        try:
+            schema = GaussianConventions(**spec)
+        except TypeError as exc:
+            raise ValueError("Expected all five GaussianConventions fields") from exc
+        cloud = read_gaussian_asset(asset, schema, strict=False)
+        audit = audit_gaussian_asset(cloud)
+        report = {"audit": asdict(audit)}
+        if track is not None:
+            report["track"] = asdict(audit_dynamic_gs_track(audit, _ad_rows(track)))
+        if repair_output is not None:
+            if repair_output.exists() or repair_output.is_symlink():
+                raise ValueError("Choose a new repair output to preserve the source")
+            repair = repair_gaussian_asset(cloud, target_lwh_m=target_lwh_m)
+            report["repair"] = {
+                "after": asdict(repair.after),
+                "transform": repair.transform.tolist(),
+                "volume_ratio": repair.volume_ratio,
+                "alpha_iou": repair.alpha_iou,
+                "rollback_reasons": repair.rollback_reasons,
+            }
+            if repair.rolled_back:
+                _emit_json(report)
+                raise typer.Exit(1)
+            repair_output.parent.mkdir(parents=True, exist_ok=True)
+            with TemporaryDirectory(dir=repair_output.parent) as tmp:
+                staged = Path(tmp) / repair_output.name
+                write_gaussian_asset(staged, repair.asset)
+                os.link(staged, repair_output)
+            report["output"] = str(repair_output)
+        _emit_json(report)
+
+
+@app.command("ad-cornercase")
+def ad_cornercase(
+    sequence: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    family: Annotated[str, typer.Argument(help="Procedural hazard ID, for example fallen_tire.")],
+    output_dir: Annotated[Path, typer.Option("--output-dir", "-o")],
+    distance_m: float | None = None,
+    lateral_offset_m: float = 0.0,
+    frames: Annotated[int | None, typer.Option(min=1, help="Use the first N ticks.")] = None,
+    follow_ego_path: bool = False,
+    seed: int = 0,
+    light_manifest: Annotated[Path | None, typer.Option(help="Enable Blender rendering.")] = None,
+    light_id: str = "wasteland_clouds",
+):
+    """Place a hazard and export layouts and occupancy, optionally with Cycles passes."""
+    with _command_errors():
+        from meshforge.ad_cornercase import (
+            CornerCaseRenderer,
+            export_conditioning,
+            inject_cornercase_into_sequence,
+        )
+        from meshforge.sequence import SequenceRecord
+
+        clip = SequenceRecord.from_jsonl(sequence.read_text())
+        times = sorted({c.timestamp_ns for c in clip.cameras})
+        if frames is not None and frames > len(times):
+            raise ValueError("Requested more ticks than available")
+        shot = inject_cornercase_into_sequence(
+            clip,
+            family,
+            distance_m=distance_m,
+            lateral_offset_m=lateral_offset_m,
+            follow_ego_path=follow_ego_path,
+            seed=seed,
+            window_timestamps_ns=times[:frames],
+        )
+        if light_manifest is None:
+            output = export_conditioning(shot, output_dir)
+        else:
+            with CornerCaseRenderer(
+                output_dir,
+                light_manifest=light_manifest,
+                light_id=light_id,
+            ) as renderer:
+                output = renderer.render(shot)
+        _emit_json(
+            {
+                "manifest": str(output / "manifest.json"),
+                "family": family,
+                "distance_m": shot.distance_m,
+                "ground_residual_m": shot.ground_residual_m,
+                "frames": len(shot.frames),
+                "views": sum(len(f.cameras) for f in shot.frames),
+            }
+        )
+
+
+@app.command("ad-closedloop")
+def ad_closedloop(
+    source: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    replicates: Annotated[int, typer.Option(min=1)] = 1000,
+    seed: Annotated[int, typer.Option(min=0)] = 41,
+    delayed_only: bool = False,
+    steps: Annotated[
+        bool, typer.Option(help="Score one episode of observed post-step states.")
+    ] = False,
+):
+    """Bootstrap scored A/B drive pairs, or summarize a realized episode with --steps."""
+    with _command_errors():
+        from meshforge.ad_closedloop import episode_metrics, paired_bootstrap
+
+        try:
+            rows = _ad_rows(source)
+            if steps:
+                if delayed_only:
+                    raise ValueError("--delayed-only requires paired replay")
+                _emit_json(episode_metrics(rows))
+                return
+            pairs = (pair for row in rows for pair in row.get("pairs", [row]))
+            if delayed_only:
+                pairs = (row for row in pairs if row["delta_t_vis_ms"] > 0)
+            _emit_json(paired_bootstrap(pairs, replicates=replicates, seed=seed))
+        except (TypeError, AttributeError) as exc:
+            raise ValueError("Invalid replay record") from exc
+
+
+def _ad_rgb_frames(clip, index: Path, samples):
+    import numpy as np
+    from PIL import Image
+
+    grid = {(c.sensor_id, c.timestamp_ns) for c in clip.cameras}
+    for row in samples:
+        key = row["sensor_id"], row["timestamp_ns"]
+        if key not in grid:
+            raise ValueError("Repeated or unknown RGB camera and timestamp")
+        grid.remove(key)
+        with Image.open(index.parent / row["path"]) as image:
+            yield key[0], key[1], np.asarray(image.convert("RGB"))
+
+
+@app.command("ad-worldmodel-qc")
+def ad_worldmodel_qc(
+    source: Annotated[Path, typer.Argument(exists=True, help="Sequence JSON, JSONL or directory.")],
+    budget: Annotated[int | None, typer.Option(min=0)] = None,
+    max_per_drive: Annotated[int, typer.Option(min=1)] = 1,
+    validation_fraction: Annotated[float, typer.Option(min=0, max=1)] = 0.2,
+    rgb_index: Annotated[
+        Path | None, typer.Option(help="Optional sampled RGB index JSONL.")
+    ] = None,
+):
+    """Audit multi-view geometry and motion and build a drive-isolated clip recipe."""
+    with _command_errors():
+        from collections import defaultdict
+        from dataclasses import asdict
+
+        from meshforge.ad_worldmodel import audit_multiview_clip, build_worldmodel_recipe
+        from meshforge.sequence import SequenceRecord
+
+        images = defaultdict(list)
+        audits = []
+        try:
+            if rgb_index is not None:
+                for sample in _ad_rows(rgb_index):
+                    images[sample["clip_id"]].append(sample)
+            paths = sorted(source.glob("*.json")) if source.is_dir() else [source]
+            for path in paths:
+                for row in _ad_rows(path):
+                    clip = SequenceRecord.from_dict(row)
+                    rgb = None
+                    if rgb_index is not None:
+                        rgb = _ad_rgb_frames(clip, rgb_index, images.pop(clip.sequence_id, []))
+                    audits.append(audit_multiview_clip(clip, rgb_frames=rgb))
+        except TypeError as exc:
+            raise ValueError("Invalid clip or RGB index") from exc
+        if not audits or images:
+            raise ValueError("Expected clips and matching RGB index entries")
+        recipe = build_worldmodel_recipe(
+            audits,
+            budget=budget,
+            max_per_drive=max_per_drive,
+            validation_fraction=validation_fraction,
+        )
+        _emit_json(
+            {
+                "audits": [{**asdict(a), "issues": a.issues, "passed": a.passed} for a in audits],
+                "funnel": recipe.funnel,
+                "entries": [asdict(e) for e in recipe.entries],
+                "strata": [{"stratum": k, "count": v} for k, v in sorted(recipe.strata.items())],
+            }
+        )
+
+
 @app.command("prod-v1")
 def production(config: Path, stage: str, node_rank: int | None = None, merge: bool = False):
     """Run a configured stage on this host, or merge and verify all rank reports."""

@@ -1,5 +1,16 @@
 # Changelog
 
+## [v1.5.0](https://github.com/sjmshsh/MeshForge/releases/tag/v1.5.0)
+
+- `ad-gs-audit` checks PLY and splat conventions, tracks and silhouettes. All 60 damaged procedural assets were grounded. The 15 cyclist resizes rolled back and a second pass retained their input scale.
+- `ad-cornercase` exports synchronized camera layouts, metric boxes and occupancy on CPU, with optional Cycles rendering. Frozen FCOS missed 74/101 eligible hazards and 8/101 matched cars.
+- `ad-closedloop` recomputes paired drive intervals or scores observed episode steps. In fixed-camera replay on 48 selected drives, a 0.8 m higher roof added 35.4 ms [10.4, 62.5] of capped lag and reduced minimum gap by 0.259 m [0.136, 0.400]. The first brake timing interval spans zero.
+- `ad-worldmodel-qc` checks rig, time, motion and optional RGB, then assigns whole drives to splits. Five checks detected 200/200 injected clip–fault pairs on the calibration set. Flicker flagged two controls. Selection retained 77 training and 19 validation clips from 128 drives.
+
+NVIDIA, [PhysicalAI Autonomous Vehicle Cosmos-Drive-Dreams](https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams/tree/b405b5dea2a4e2e014d7c77d5ea5a28e77febf56), `b405b5de`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). MeshForge resampled geometry, built procedural scenes, rendered interventions and derived the measurements. Hazard lighting uses Poly Haven’s [Wasteland Clouds](https://polyhaven.com/a/wasteland_clouds) (CC0).
+
+[Technical report](docs/TECHNICAL_REPORT_V1_5.md) · [Aggregate tables](docs/benchmarks/v1_5/) · [Reproducible figures](scripts/generate_v15_figures.py)
+
 ## [v1.4.0](https://github.com/sjmshsh/MeshForge/releases/tag/v1.4.0)
 
 - Keep `coding-op` in shadow mode. Generated and expert operators each restored 160/160 controlled meshes and made 0/300 control edits. Two of 576 real rejections passed shadow scoring after L1, with zero strict reimport passes. Production L2 restored 0/20 matched controls.
