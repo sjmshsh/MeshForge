@@ -108,7 +108,7 @@ def _with_crops(overlay, images, segmentation, width):
         if not mask.any():
             continue
         y, x = np.nonzero(mask)
-        box = (x.min(), y.min(), x.max() + 1, y.max() + 1)
+        box = (int(x.min()), int(y.min()), int(x.max()) + 1, int(y.max()) + 1)
         target = np.asarray(images[best]).copy()
         target[~mask] = [233, 236, 242]
         tile = ImageOps.pad(
