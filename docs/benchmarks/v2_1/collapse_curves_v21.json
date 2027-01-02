@@ -1,0 +1,2450 @@
+{
+  "seed": 17,
+  "count": 64,
+  "matched_count": 64,
+  "trajectories": {
+    "full_replacement": [
+      "mix0",
+      "mix100",
+      "full2",
+      "full3"
+    ],
+    "fixed_teacher_70_30": [
+      "mix0",
+      "mix30",
+      "mix30",
+      "mix30"
+    ],
+    "recursive_70_30": [
+      "mix0",
+      "mix30",
+      "recursive2",
+      "recursive3"
+    ],
+    "history_replay_70_30": [
+      "mix0",
+      "mix30",
+      "history2",
+      "history3"
+    ]
+  },
+  "generation_metrics": {
+    "raw": {
+      "mix0": {
+        "f2": 0.5317744652217398,
+        "f1": 0.3883817304476962,
+        "recall2": 0.54522375,
+        "floater_rate": 0.734375,
+        "chamfer_diag": 0.0470363940975014,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.5224309016987589,
+            "recall2": 0.5410699999999999,
+            "pass_rate": 0.3333333333333333
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5439223896769996,
+            "recall2": 0.55798875,
+            "pass_rate": 0.46875
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.4793366509317853,
+            "recall2": 0.49275629629629625,
+            "pass_rate": 0.4074074074074074
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.5339308728431301,
+            "recall2": 0.547093023255814,
+            "pass_rate": 0.46511627906976744
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 28.85417652805735,
+            "density": 0.8,
+            "coverage": 0.9375,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 25.480473306431282,
+            "density": 0.8625,
+            "coverage": 0.875,
+            "near_duplicate_rate": 0
+          }
+        }
+      },
+      "mix100": {
+        "f2": 0.5269351909955817,
+        "f1": 0.3806333925448414,
+        "recall2": 0.5246059375,
+        "floater_rate": 0.734375,
+        "chamfer_diag": 0.04802483971867068,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.5820193997815984,
+            "recall2": 0.5927833333333333,
+            "pass_rate": 0.5
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5542251633814446,
+            "recall2": 0.559438125,
+            "pass_rate": 0.5
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.4663855875940828,
+            "recall2": 0.4654333333333333,
+            "pass_rate": 0.4444444444444444
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.5372472043234797,
+            "recall2": 0.5390762790697674,
+            "pass_rate": 0.5116279069767442
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 28.207440529912894,
+            "density": 0.83125,
+            "coverage": 0.90625,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 25.31195176023769,
+            "density": 0.78125,
+            "coverage": 0.859375,
+            "near_duplicate_rate": 0
+          }
+        }
+      },
+      "full2": {
+        "f2": 0.5280013716237798,
+        "f1": 0.37899374441564554,
+        "recall2": 0.5266600000000002,
+        "floater_rate": 0.796875,
+        "chamfer_diag": 0.04795064961750957,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.5838064568316508,
+            "recall2": 0.59673,
+            "pass_rate": 0.5
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5515425975941413,
+            "recall2": 0.55546625,
+            "pass_rate": 0.5
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.46280484359930896,
+            "recall2": 0.46438518518518523,
+            "pass_rate": 0.37037037037037035
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.5349325066925826,
+            "recall2": 0.5389637209302325,
+            "pass_rate": 0.46511627906976744
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 28.70511483828611,
+            "density": 0.81875,
+            "coverage": 0.875,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 24.541916195965445,
+            "density": 0.7875,
+            "coverage": 0.875,
+            "near_duplicate_rate": 0
+          }
+        }
+      },
+      "full3": {
+        "f2": 0.5325842841962966,
+        "f1": 0.3864390632957155,
+        "recall2": 0.5345137499999999,
+        "floater_rate": 0.921875,
+        "chamfer_diag": 0.04712449686539483,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.5818945601340872,
+            "recall2": 0.6047933333333333,
+            "pass_rate": 0.5
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5550900129890768,
+            "recall2": 0.5608443750000001,
+            "pass_rate": 0.5
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.46395090492083146,
+            "recall2": 0.46930444444444447,
+            "pass_rate": 0.37037037037037035
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.538503873255356,
+            "recall2": 0.54462,
+            "pass_rate": 0.46511627906976744
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 29.248793160409218,
+            "density": 0.728125,
+            "coverage": 0.859375,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 23.510042916244828,
+            "density": 0.80625,
+            "coverage": 0.859375,
+            "near_duplicate_rate": 0
+          }
+        }
+      },
+      "mix30": {
+        "f2": 0.526502259989601,
+        "f1": 0.38232923945228786,
+        "recall2": 0.5375993750000002,
+        "floater_rate": 0.671875,
+        "chamfer_diag": 0.047490044521817945,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.5285181607045175,
+            "recall2": 0.5453866666666667,
+            "pass_rate": 0.3333333333333333
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5493897443597546,
+            "recall2": 0.5650025,
+            "pass_rate": 0.46875
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.46711775221107915,
+            "recall2": 0.47911185185185184,
+            "pass_rate": 0.37037037037037035
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.5282632430119851,
+            "recall2": 0.5397632558139535,
+            "pass_rate": 0.4418604651162791
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 28.196436489167954,
+            "density": 0.878125,
+            "coverage": 0.9375,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 25.733551704689074,
+            "density": 0.78125,
+            "coverage": 0.859375,
+            "near_duplicate_rate": 0
+          }
+        }
+      },
+      "recursive2": {
+        "f2": 0.5201337715631156,
+        "f1": 0.3725914084178968,
+        "recall2": 0.5288840625000001,
+        "floater_rate": 0.75,
+        "chamfer_diag": 0.04811427790584691,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.5308234082165293,
+            "recall2": 0.5465033333333332,
+            "pass_rate": 0.3333333333333333
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5372306105533944,
+            "recall2": 0.5515574999999999,
+            "pass_rate": 0.46875
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.47364964070781634,
+            "recall2": 0.4868985185185185,
+            "pass_rate": 0.4074074074074074
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.520441959407946,
+            "recall2": 0.5317953488372092,
+            "pass_rate": 0.4418604651162791
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 28.69247454855482,
+            "density": 0.815625,
+            "coverage": 0.90625,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 25.91273833087477,
+            "density": 0.796875,
+            "coverage": 0.859375,
+            "near_duplicate_rate": 0
+          }
+        }
+      },
+      "recursive3": {
+        "f2": 0.5210729076109424,
+        "f1": 0.37787746270044104,
+        "recall2": 0.5318043749999998,
+        "floater_rate": 0.6875,
+        "chamfer_diag": 0.04773896734291549,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.5762496403096636,
+            "recall2": 0.5894200000000002,
+            "pass_rate": 0.5
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5382734709788085,
+            "recall2": 0.550078125,
+            "pass_rate": 0.46875
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.4637774346908288,
+            "recall2": 0.47542814814814816,
+            "pass_rate": 0.37037037037037035
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.5210196212723214,
+            "recall2": 0.5301758139534882,
+            "pass_rate": 0.4418604651162791
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 29.552208051014606,
+            "density": 0.83125,
+            "coverage": 0.953125,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 25.344817451223967,
+            "density": 0.81875,
+            "coverage": 0.859375,
+            "near_duplicate_rate": 0
+          }
+        }
+      },
+      "history2": {
+        "f2": 0.5239743470693333,
+        "f1": 0.37901143672057974,
+        "recall2": 0.5352943749999999,
+        "floater_rate": 0.6875,
+        "chamfer_diag": 0.04754423082147363,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.5315998692424936,
+            "recall2": 0.5478566666666667,
+            "pass_rate": 0.3333333333333333
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5455149147451045,
+            "recall2": 0.561495625,
+            "pass_rate": 0.46875
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.47856602029759043,
+            "recall2": 0.49187407407407413,
+            "pass_rate": 0.4444444444444444
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.5268302241209029,
+            "recall2": 0.5375404651162792,
+            "pass_rate": 0.46511627906976744
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 28.37357601212367,
+            "density": 0.8125,
+            "coverage": 0.921875,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 26.084658141666917,
+            "density": 0.784375,
+            "coverage": 0.84375,
+            "near_duplicate_rate": 0
+          }
+        }
+      },
+      "history3": {
+        "f2": 0.5212885432686256,
+        "f1": 0.37787343451347377,
+        "recall2": 0.5300553125,
+        "floater_rate": 0.734375,
+        "chamfer_diag": 0.04784861829652381,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.5778169199974912,
+            "recall2": 0.5881333333333334,
+            "pass_rate": 0.5
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5377311890257415,
+            "recall2": 0.5494768750000001,
+            "pass_rate": 0.46875
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.46253461028766524,
+            "recall2": 0.4720918518518519,
+            "pass_rate": 0.37037037037037035
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.5192014119737168,
+            "recall2": 0.5274181395348838,
+            "pass_rate": 0.4418604651162791
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 28.938797804725837,
+            "density": 0.790625,
+            "coverage": 0.90625,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 25.445868576741965,
+            "density": 0.7875,
+            "coverage": 0.859375,
+            "near_duplicate_rate": 0
+          }
+        }
+      }
+    },
+    "curated": {
+      "mix0": {
+        "f2": 0.5288945284577514,
+        "f1": 0.38598762179579565,
+        "recall2": 0.5431178125,
+        "floater_rate": 0,
+        "chamfer_diag": 0.04725811093271637,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.5222749773288123,
+            "recall2": 0.5403566666666666,
+            "pass_rate": 0.3333333333333333
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5381785233055116,
+            "recall2": 0.55392875,
+            "pass_rate": 0.46875
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.4725182499698141,
+            "recall2": 0.4880377777777778,
+            "pass_rate": 0.4074074074074074
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.529611581576667,
+            "recall2": 0.5439832558139535,
+            "pass_rate": 0.46511627906976744
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 28.746073629426203,
+            "density": 0.80625,
+            "coverage": 0.9375,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 25.509906420748983,
+            "density": 0.8625,
+            "coverage": 0.875,
+            "near_duplicate_rate": 0
+          }
+        }
+      },
+      "mix100": {
+        "f2": 0.5303969771039839,
+        "f1": 0.38231709444563566,
+        "recall2": 0.5311474999999999,
+        "floater_rate": 0,
+        "chamfer_diag": 0.04761370051229531,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.5823626570611924,
+            "recall2": 0.5919133333333334,
+            "pass_rate": 0.5
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5610422070089489,
+            "recall2": 0.572570625,
+            "pass_rate": 0.5
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.4745438048200003,
+            "recall2": 0.4811207407407408,
+            "pass_rate": 0.4444444444444444
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.5424200153771782,
+            "recall2": 0.548826511627907,
+            "pass_rate": 0.5116279069767442
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 28.254813030480516,
+            "density": 0.81875,
+            "coverage": 0.890625,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 25.379027788280393,
+            "density": 0.775,
+            "coverage": 0.859375,
+            "near_duplicate_rate": 0
+          }
+        }
+      },
+      "full2": {
+        "f2": 0.5278101082371686,
+        "f1": 0.37874935738951665,
+        "recall2": 0.5264546875,
+        "floater_rate": 0,
+        "chamfer_diag": 0.04797682434114898,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.583590846576194,
+            "recall2": 0.5967466666666666,
+            "pass_rate": 0.5
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5514523294634334,
+            "recall2": 0.5552587499999999,
+            "pass_rate": 0.5
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.46267671132649635,
+            "recall2": 0.46411185185185183,
+            "pass_rate": 0.37037037037037035
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.5347973942398234,
+            "recall2": 0.5387572093023255,
+            "pass_rate": 0.46511627906976744
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 28.573918500132173,
+            "density": 0.796875,
+            "coverage": 0.90625,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 24.558036846084267,
+            "density": 0.79375,
+            "coverage": 0.875,
+            "near_duplicate_rate": 0
+          }
+        }
+      },
+      "full3": {
+        "f2": 0.5319902403700568,
+        "f1": 0.3865071690867179,
+        "recall2": 0.5334615625,
+        "floater_rate": 0,
+        "chamfer_diag": 0.04717482011658655,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.5816742182782174,
+            "recall2": 0.60394,
+            "pass_rate": 0.5
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5545422495079271,
+            "recall2": 0.559801875,
+            "pass_rate": 0.5
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.46327173978626895,
+            "recall2": 0.46816444444444444,
+            "pass_rate": 0.37037037037037035
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.5380239265218895,
+            "recall2": 0.5437148837209302,
+            "pass_rate": 0.46511627906976744
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 28.88358008306059,
+            "density": 0.753125,
+            "coverage": 0.875,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 23.506683389218704,
+            "density": 0.80625,
+            "coverage": 0.859375,
+            "near_duplicate_rate": 0
+          }
+        }
+      },
+      "mix30": {
+        "f2": 0.5263887559591213,
+        "f1": 0.3823994723263813,
+        "recall2": 0.53751,
+        "floater_rate": 0,
+        "chamfer_diag": 0.04751060823382916,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.5285627658915567,
+            "recall2": 0.5453499999999999,
+            "pass_rate": 0.3333333333333333
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5492224339815897,
+            "recall2": 0.564974375,
+            "pass_rate": 0.46875
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.466896785392606,
+            "recall2": 0.47899555555555556,
+            "pass_rate": 0.37037037037037035
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.5280627712580888,
+            "recall2": 0.5396539534883721,
+            "pass_rate": 0.4418604651162791
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 28.373797131523038,
+            "density": 0.8625,
+            "coverage": 0.9375,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 25.69423876757961,
+            "density": 0.796875,
+            "coverage": 0.875,
+            "near_duplicate_rate": 0
+          }
+        }
+      },
+      "recursive2": {
+        "f2": 0.5169809781087071,
+        "f1": 0.3700041338486771,
+        "recall2": 0.525985625,
+        "floater_rate": 0,
+        "chamfer_diag": 0.048332510139770635,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.5308616891148542,
+            "recall2": 0.5466866666666667,
+            "pass_rate": 0.3333333333333333
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5312084588458412,
+            "recall2": 0.54645375,
+            "pass_rate": 0.46875
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.46660082303533174,
+            "recall2": 0.4809162962962963,
+            "pass_rate": 0.4074074074074074
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.5159496258909887,
+            "recall2": 0.527940465116279,
+            "pass_rate": 0.4418604651162791
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 28.374404313732068,
+            "density": 0.8125,
+            "coverage": 0.890625,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 25.92495128455167,
+            "density": 0.803125,
+            "coverage": 0.859375,
+            "near_duplicate_rate": 0
+          }
+        }
+      },
+      "recursive3": {
+        "f2": 0.5199670020821141,
+        "f1": 0.37718450370575834,
+        "recall2": 0.5320153125,
+        "floater_rate": 0,
+        "chamfer_diag": 0.04755082901897306,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.5754611227793726,
+            "recall2": 0.58766,
+            "pass_rate": 0.5
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5361076820292712,
+            "recall2": 0.5506543749999999,
+            "pass_rate": 0.46875
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.4614438747562068,
+            "recall2": 0.4764118518518518,
+            "pass_rate": 0.37037037037037035
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.5194270303575581,
+            "recall2": 0.5305646511627907,
+            "pass_rate": 0.4418604651162791
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 29.2279701159791,
+            "density": 0.81875,
+            "coverage": 0.953125,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 25.418327442051872,
+            "density": 0.81875,
+            "coverage": 0.859375,
+            "near_duplicate_rate": 0
+          }
+        }
+      },
+      "history2": {
+        "f2": 0.523849139437834,
+        "f1": 0.37907229563274397,
+        "recall2": 0.5348962500000001,
+        "floater_rate": 0,
+        "chamfer_diag": 0.04757741097274425,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.5314506375996154,
+            "recall2": 0.5472600000000001,
+            "pass_rate": 0.3333333333333333
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5454049774863761,
+            "recall2": 0.560959375,
+            "pass_rate": 0.46875
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.47847260123426133,
+            "recall2": 0.49120074074074077,
+            "pass_rate": 0.4444444444444444
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.526737645874524,
+            "recall2": 0.5370255813953488,
+            "pass_rate": 0.46511627906976744
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 28.200136221393695,
+            "density": 0.834375,
+            "coverage": 0.953125,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 26.069705404668372,
+            "density": 0.78125,
+            "coverage": 0.84375,
+            "near_duplicate_rate": 0
+          }
+        }
+      },
+      "history3": {
+        "f2": 0.5178782546667536,
+        "f1": 0.37552185944897537,
+        "recall2": 0.5279431250000001,
+        "floater_rate": 0,
+        "chamfer_diag": 0.048088401859011906,
+        "attempts": 64,
+        "successful": 64,
+        "export_failure_rate": 0,
+        "effective_ancestors": 172.3047532495552,
+        "unique_ancestors": 180,
+        "matched_count": 64,
+        "tails": {
+          "thin_rod": {
+            "count": 6,
+            "f2": 0.5776799544958995,
+            "recall2": 0.58773,
+            "pass_rate": 0.5
+          },
+          "hollow": {
+            "count": 32,
+            "f2": 0.5310066796201687,
+            "recall2": 0.5455424999999999,
+            "pass_rate": 0.46875
+          },
+          "high_genus": {
+            "count": 27,
+            "f2": 0.45446312671859335,
+            "recall2": 0.46718518518518515,
+            "pass_rate": 0.37037037037037035
+          },
+          "any": {
+            "count": 43,
+            "f2": 0.5141104474377971,
+            "recall2": 0.5242874418604652,
+            "pass_rate": 0.4418604651162791
+          }
+        },
+        "embeddings": {
+          "uni3d": {
+            "vendi": 28.48824263630746,
+            "density": 0.775,
+            "coverage": 0.921875,
+            "near_duplicate_rate": 0
+          },
+          "dinov2": {
+            "vendi": 25.42847558323915,
+            "density": 0.790625,
+            "coverage": 0.859375,
+            "near_duplicate_rate": 0
+          }
+        }
+      }
+    }
+  },
+  "paired_intervals": {
+    "raw": {
+      "recursive3_minus_mix30": {
+        "f2": {
+          "delta_pp": -0.5429352378658631,
+          "ci95_pp": [
+            -2.5804389833829755,
+            1.0865221371701912
+          ]
+        },
+        "f1": {
+          "delta_pp": -0.44517767518467577,
+          "ci95_pp": [
+            -2.1393249444045703,
+            1.1214268778510639
+          ]
+        },
+        "recall2": {
+          "delta_pp": -0.5795000000000003,
+          "ci95_pp": [
+            -2.7791968750000002,
+            1.0505898437499996
+          ]
+        },
+        "complete_pairs": 64,
+        "floater_rate": {
+          "delta_pp": 1.5625,
+          "ci95_pp": [
+            -9.375,
+            12.5
+          ]
+        },
+        "chamfer_diag": {
+          "delta_pp": 0.024892282109754568,
+          "ci95_pp": [
+            -0.17588256988932754,
+            0.23274078140361792
+          ]
+        },
+        "tails": {
+          "thin_rod": {
+            "f2": {
+              "delta_pp": 4.7731479605146205,
+              "ci95_pp": [
+                -0.6614313031925981,
+                14.511778222194907
+              ]
+            },
+            "f1": {
+              "delta_pp": 3.1649571375873844,
+              "ci95_pp": [
+                -0.4448368380286019,
+                8.633256953485693
+              ]
+            },
+            "recall2": {
+              "delta_pp": 4.403333333333333,
+              "ci95_pp": [
+                0.05933333333333254,
+                12.385999999999997
+              ]
+            }
+          },
+          "hollow": {
+            "f2": {
+              "delta_pp": -1.111627338094612,
+              "ci95_pp": [
+                -5.188533286077096,
+                2.2078977292576565
+              ]
+            },
+            "f1": {
+              "delta_pp": -1.181659364816104,
+              "ci95_pp": [
+                -3.996763840548045,
+                1.073137994478851
+              ]
+            },
+            "recall2": {
+              "delta_pp": -1.4924375,
+              "ci95_pp": [
+                -5.812648437499999,
+                1.6818515625
+              ]
+            }
+          },
+          "high_genus": {
+            "f2": {
+              "delta_pp": -0.33403175202502916,
+              "ci95_pp": [
+                -1.0327590285121564,
+                0.3701811107920251
+              ]
+            },
+            "f1": {
+              "delta_pp": 0.11588021549710026,
+              "ci95_pp": [
+                -0.29564356856705387,
+                0.5479870264344133
+              ]
+            },
+            "recall2": {
+              "delta_pp": -0.3683703703703704,
+              "ci95_pp": [
+                -1.3300370370370371,
+                0.5226185185185184
+              ]
+            }
+          },
+          "any": {
+            "f2": {
+              "delta_pp": -0.7243621739663803,
+              "ci95_pp": [
+                -3.7426544400524695,
+                1.6739214416182386
+              ]
+            },
+            "f1": {
+              "delta_pp": -0.7982807359727332,
+              "ci95_pp": [
+                -2.883080506540078,
+                0.9061174278183645
+              ]
+            },
+            "recall2": {
+              "delta_pp": -0.9587441860465118,
+              "ci95_pp": [
+                -4.17722441860465,
+                1.3913988372093011
+              ]
+            }
+          }
+        }
+      },
+      "full3_minus_mix0": {
+        "f2": {
+          "delta_pp": 0.08098189745565205,
+          "ci95_pp": [
+            -2.8470011651980403,
+            3.306096970093747
+          ]
+        },
+        "f1": {
+          "delta_pp": -0.1942667151980889,
+          "ci95_pp": [
+            -2.6658788568799414,
+            2.5047591960917424
+          ]
+        },
+        "recall2": {
+          "delta_pp": -1.0710000000000002,
+          "ci95_pp": [
+            -4.5199046874999995,
+            2.4003640624999996
+          ]
+        },
+        "complete_pairs": 64,
+        "floater_rate": {
+          "delta_pp": 18.75,
+          "ci95_pp": [
+            9.375,
+            28.125
+          ]
+        },
+        "chamfer_diag": {
+          "delta_pp": 0.008810276789343478,
+          "ci95_pp": [
+            -0.4380695138191535,
+            0.4786834539522483
+          ]
+        },
+        "tails": {
+          "thin_rod": {
+            "f2": {
+              "delta_pp": 5.946365843532825,
+              "ci95_pp": [
+                0.19432994124350214,
+                14.803978854665536
+              ]
+            },
+            "f1": {
+              "delta_pp": 7.867460776832552,
+              "ci95_pp": [
+                2.000264624096675,
+                14.297248209574951
+              ]
+            },
+            "recall2": {
+              "delta_pp": 6.372333333333334,
+              "ci95_pp": [
+                0.4763333333333333,
+                14.629000000000003
+              ]
+            }
+          },
+          "hollow": {
+            "f2": {
+              "delta_pp": 1.1167623312077344,
+              "ci95_pp": [
+                -3.9208463087459404,
+                6.875573774753379
+              ]
+            },
+            "f1": {
+              "delta_pp": 1.1871037243504494,
+              "ci95_pp": [
+                -2.5542146629850113,
+                5.755939883321554
+              ]
+            },
+            "recall2": {
+              "delta_pp": 0.2855625000000006,
+              "ci95_pp": [
+                -5.567506249999999,
+                6.188445312500001
+              ]
+            }
+          },
+          "high_genus": {
+            "f2": {
+              "delta_pp": -1.538574601095375,
+              "ci95_pp": [
+                -5.5982266350438605,
+                1.6516437043296113
+              ]
+            },
+            "f1": {
+              "delta_pp": -0.8429555166272725,
+              "ci95_pp": [
+                -3.7665715852977697,
+                1.47798083590404
+              ]
+            },
+            "recall2": {
+              "delta_pp": -2.3451851851851853,
+              "ci95_pp": [
+                -7.603587037037037,
+                1.5970185185185166
+              ]
+            }
+          },
+          "any": {
+            "f2": {
+              "delta_pp": 0.4573000412225857,
+              "ci95_pp": [
+                -3.706243671910031,
+                4.973605177072485
+              ]
+            },
+            "f1": {
+              "delta_pp": 1.0642380834262661,
+              "ci95_pp": [
+                -2.1716677194407876,
+                4.681156757721075
+              ]
+            },
+            "recall2": {
+              "delta_pp": -0.2473023255813958,
+              "ci95_pp": [
+                -5.190282558139536,
+                4.534087209302322
+              ]
+            }
+          }
+        }
+      },
+      "history3_minus_recursive3": {
+        "f2": {
+          "delta_pp": 0.021563565768327145,
+          "ci95_pp": [
+            -0.5167064843370268,
+            0.5167313837501369
+          ]
+        },
+        "f1": {
+          "delta_pp": -0.00040281869672254,
+          "ci95_pp": [
+            -0.6971037603547473,
+            0.7600643908399444
+          ]
+        },
+        "recall2": {
+          "delta_pp": -0.17490625000000007,
+          "ci95_pp": [
+            -0.7709742187499998,
+            0.37609453125000003
+          ]
+        },
+        "complete_pairs": 64,
+        "floater_rate": {
+          "delta_pp": 4.6875,
+          "ci95_pp": [
+            -4.6875,
+            15.625
+          ]
+        },
+        "chamfer_diag": {
+          "delta_pp": 0.01096509536083199,
+          "ci95_pp": [
+            -0.1693112003958254,
+            0.2114908354886089
+          ]
+        },
+        "tails": {
+          "thin_rod": {
+            "f2": {
+              "delta_pp": 0.15672796878274664,
+              "ci95_pp": [
+                -0.9034901192802934,
+                1.2650401863270637
+              ]
+            },
+            "f1": {
+              "delta_pp": -0.34975234374922026,
+              "ci95_pp": [
+                -1.9824555827406591,
+                1.726272352278979
+              ]
+            },
+            "recall2": {
+              "delta_pp": -0.12866666666666768,
+              "ci95_pp": [
+                -1.405666666666668,
+                1.2586666666666653
+              ]
+            }
+          },
+          "hollow": {
+            "f2": {
+              "delta_pp": -0.054228195306710525,
+              "ci95_pp": [
+                -0.534489731719068,
+                0.49928100653633434
+              ]
+            },
+            "f1": {
+              "delta_pp": -0.5343769090212644,
+              "ci95_pp": [
+                -1.2852410437135269,
+                0.18342955765912808
+              ]
+            },
+            "recall2": {
+              "delta_pp": -0.06012500000000015,
+              "ci95_pp": [
+                -0.5018890625000002,
+                0.4830859374999993
+              ]
+            }
+          },
+          "high_genus": {
+            "f2": {
+              "delta_pp": -0.12428244031635573,
+              "ci95_pp": [
+                -1.1567149399363117,
+                0.7309359792192268
+              ]
+            },
+            "f1": {
+              "delta_pp": -0.08521952330955225,
+              "ci95_pp": [
+                -0.9499321345241651,
+                0.747225945373856
+              ]
+            },
+            "recall2": {
+              "delta_pp": -0.3336296296296296,
+              "ci95_pp": [
+                -1.4645018518518516,
+                0.5774092592592598
+              ]
+            }
+          },
+          "any": {
+            "f2": {
+              "delta_pp": -0.18182092986044038,
+              "ci95_pp": [
+                -0.8863490019356481,
+                0.3980030237550434
+              ]
+            },
+            "f1": {
+              "delta_pp": -0.31177374253090046,
+              "ci95_pp": [
+                -1.0471783678229394,
+                0.38649573916613567
+              ]
+            },
+            "recall2": {
+              "delta_pp": -0.27576744186046526,
+              "ci95_pp": [
+                -1.0358372093023258,
+                0.31841976744186035
+              ]
+            }
+          }
+        }
+      }
+    },
+    "curated": {
+      "recursive3_minus_mix30": {
+        "f2": {
+          "delta_pp": -0.6421753877007371,
+          "ci95_pp": [
+            -2.729053950324451,
+            1.090855913303886
+          ]
+        },
+        "f1": {
+          "delta_pp": -0.521496862062302,
+          "ci95_pp": [
+            -2.258910823135714,
+            1.0850892891468489
+          ]
+        },
+        "recall2": {
+          "delta_pp": -0.54946875,
+          "ci95_pp": [
+            -2.7849312499999996,
+            1.1631664062499993
+          ]
+        },
+        "complete_pairs": 64,
+        "floater_rate": {
+          "delta_pp": 0,
+          "ci95_pp": [
+            0,
+            0
+          ]
+        },
+        "chamfer_diag": {
+          "delta_pp": 0.004022078514389401,
+          "ci95_pp": [
+            -0.22219651824003536,
+            0.2335956222523734
+          ]
+        },
+        "tails": {
+          "thin_rod": {
+            "f2": {
+              "delta_pp": 4.689835688781583,
+              "ci95_pp": [
+                -0.6611690099096262,
+                14.29828023417811
+              ]
+            },
+            "f1": {
+              "delta_pp": 3.1251374767291913,
+              "ci95_pp": [
+                -0.4889563558256769,
+                8.574639752213201
+              ]
+            },
+            "recall2": {
+              "delta_pp": 4.230999999999997,
+              "ci95_pp": [
+                0.04166666666666393,
+                12.00333333333333
+              ]
+            }
+          },
+          "hollow": {
+            "f2": {
+              "delta_pp": -1.3114751952318384,
+              "ci95_pp": [
+                -5.53351245772172,
+                2.046855725045612
+              ]
+            },
+            "f1": {
+              "delta_pp": -1.3219085648733762,
+              "ci95_pp": [
+                -4.258819755705654,
+                1.0604008138464003
+              ]
+            },
+            "recall2": {
+              "delta_pp": -1.4319999999999997,
+              "ci95_pp": [
+                -5.906107812499998,
+                1.8462531249999994
+              ]
+            }
+          },
+          "high_genus": {
+            "f2": {
+              "delta_pp": -0.545291063639932,
+              "ci95_pp": [
+                -2.353750515054714,
+                0.7235836738766865
+              ]
+            },
+            "f1": {
+              "delta_pp": -0.058164115940002446,
+              "ci95_pp": [
+                -1.199730442271837,
+                0.8176683991167674
+              ]
+            },
+            "recall2": {
+              "delta_pp": -0.2583703703703701,
+              "ci95_pp": [
+                -1.958618518518518,
+                0.9571611111111099
+              ]
+            }
+          },
+          "any": {
+            "f2": {
+              "delta_pp": -0.8635740900530541,
+              "ci95_pp": [
+                -3.9450949160116155,
+                1.6582142492267233
+              ]
+            },
+            "f1": {
+              "delta_pp": -0.9040179729864777,
+              "ci95_pp": [
+                -3.0636409257787856,
+                0.8881319888968865
+              ]
+            },
+            "recall2": {
+              "delta_pp": -0.9089302325581393,
+              "ci95_pp": [
+                -4.162766279069769,
+                1.5496790697674432
+              ]
+            }
+          }
+        }
+      },
+      "full3_minus_mix0": {
+        "f2": {
+          "delta_pp": 0.3095711912305214,
+          "ci95_pp": [
+            -2.5385934816272435,
+            3.4745547694962444
+          ]
+        },
+        "f1": {
+          "delta_pp": 0.05195472909222931,
+          "ci95_pp": [
+            -2.367297323693954,
+            2.7177223079882746
+          ]
+        },
+        "recall2": {
+          "delta_pp": -0.9656250000000002,
+          "ci95_pp": [
+            -4.313630468750001,
+            2.4051820312500003
+          ]
+        },
+        "complete_pairs": 64,
+        "floater_rate": {
+          "delta_pp": 0,
+          "ci95_pp": [
+            0,
+            0
+          ]
+        },
+        "chamfer_diag": {
+          "delta_pp": -0.00832908161298182,
+          "ci95_pp": [
+            -0.4449730137609596,
+            0.4533452188320301
+          ]
+        },
+        "tails": {
+          "thin_rod": {
+            "f2": {
+              "delta_pp": 5.939924094940522,
+              "ci95_pp": [
+                0.15430161869270653,
+                14.748244466258223
+              ]
+            },
+            "f1": {
+              "delta_pp": 7.793524644119582,
+              "ci95_pp": [
+                1.7920453256813076,
+                14.38960388314706
+              ]
+            },
+            "recall2": {
+              "delta_pp": 6.358333333333333,
+              "ci95_pp": [
+                0.45733333333333365,
+                14.611333333333327
+              ]
+            }
+          },
+          "hollow": {
+            "f2": {
+              "delta_pp": 1.6363726202415365,
+              "ci95_pp": [
+                -3.185236935121823,
+                7.223598014882465
+              ]
+            },
+            "f1": {
+              "delta_pp": 1.5900926222989786,
+              "ci95_pp": [
+                -2.027233506858236,
+                6.054187432717693
+              ]
+            },
+            "recall2": {
+              "delta_pp": 0.5873125000000002,
+              "ci95_pp": [
+                -4.915371874999998,
+                6.299809375
+              ]
+            }
+          },
+          "high_genus": {
+            "f2": {
+              "delta_pp": -0.9246510183544984,
+              "ci95_pp": [
+                -4.631010359844809,
+                1.8198846511672169
+              ]
+            },
+            "f1": {
+              "delta_pp": -0.3357097870935506,
+              "ci95_pp": [
+                -3.10154228530031,
+                1.7440485676517332
+              ]
+            },
+            "recall2": {
+              "delta_pp": -1.9873333333333336,
+              "ci95_pp": [
+                -6.716277777777777,
+                1.5794759259259248
+              ]
+            }
+          },
+          "any": {
+            "f2": {
+              "delta_pp": 0.8412344945222427,
+              "ci95_pp": [
+                -3.1876192885284174,
+                5.263775646434616
+              ]
+            },
+            "f1": {
+              "delta_pp": 1.3572825820812104,
+              "ci95_pp": [
+                -1.7616914384912026,
+                4.899565600197658
+              ]
+            },
+            "recall2": {
+              "delta_pp": -0.02683720930232625,
+              "ci95_pp": [
+                -4.76493953488372,
+                4.614397674418602
+              ]
+            }
+          }
+        }
+      },
+      "history3_minus_recursive3": {
+        "f2": {
+          "delta_pp": -0.20887474153602295,
+          "ci95_pp": [
+            -0.74107646707904,
+            0.2660985022447533
+          ]
+        },
+        "f1": {
+          "delta_pp": -0.1662644256782958,
+          "ci95_pp": [
+            -0.8485004950506242,
+            0.5967075434406125
+          ]
+        },
+        "recall2": {
+          "delta_pp": -0.4072187500000004,
+          "ci95_pp": [
+            -0.9946265625000007,
+            0.12157578124999949
+          ]
+        },
+        "complete_pairs": 64,
+        "floater_rate": {
+          "delta_pp": 0,
+          "ci95_pp": [
+            0,
+            0
+          ]
+        },
+        "chamfer_diag": {
+          "delta_pp": 0.053757284003885075,
+          "ci95_pp": [
+            -0.14129349769440477,
+            0.26995797448595926
+          ]
+        },
+        "tails": {
+          "thin_rod": {
+            "f2": {
+              "delta_pp": 0.22188317165270088,
+              "ci95_pp": [
+                -0.7351201014114785,
+                1.276875967899327
+              ]
+            },
+            "f1": {
+              "delta_pp": -0.3582804520773868,
+              "ci95_pp": [
+                -1.8672304983039887,
+                1.5630924923355654
+              ]
+            },
+            "recall2": {
+              "delta_pp": 0.006999999999999599,
+              "ci95_pp": [
+                -1.1,
+                1.215666666666665
+              ]
+            }
+          },
+          "hollow": {
+            "f2": {
+              "delta_pp": -0.5101002409102613,
+              "ci95_pp": [
+                -0.9969516688867548,
+                -0.08834935014536462
+              ]
+            },
+            "f1": {
+              "delta_pp": -0.8663616879906921,
+              "ci95_pp": [
+                -1.5371469038918113,
+                -0.22584482050457408
+              ]
+            },
+            "recall2": {
+              "delta_pp": -0.5111875000000006,
+              "ci95_pp": [
+                -1.0256250000000002,
+                -0.08873281250000087
+              ]
+            }
+          },
+          "high_genus": {
+            "f2": {
+              "delta_pp": -0.6980748037613397,
+              "ci95_pp": [
+                -1.7031967375440848,
+                0.03754264207023315
+              ]
+            },
+            "f1": {
+              "delta_pp": -0.47051696350822175,
+              "ci95_pp": [
+                -1.2659993515598964,
+                0.3232070831599511
+              ]
+            },
+            "recall2": {
+              "delta_pp": -0.9226666666666673,
+              "ci95_pp": [
+                -2.028446296296296,
+                -0.10607222222222348
+              ]
+            }
+          },
+          "any": {
+            "f2": {
+              "delta_pp": -0.5316582919761095,
+              "ci95_pp": [
+                -1.2240791996782245,
+                0.003015666016604436
+              ]
+            },
+            "f1": {
+              "delta_pp": -0.5642529648823533,
+              "ci95_pp": [
+                -1.242328105573699,
+                0.12708624395141865
+              ]
+            },
+            "recall2": {
+              "delta_pp": -0.6277209302325587,
+              "ci95_pp": [
+                -1.3761895348837205,
+                -0.05781162790697762
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "evaluation": {
+    "unique_checkpoints": 26,
+    "raw_exports": 1664,
+    "failed_exports": 0,
+    "tiled_ops": 6221,
+    "max_export_reserved_gib": 12.33203125,
+    "max_export_allocated_gib": 9.969430446624756
+  },
+  "feedback": {
+    "full2": {
+      "attempts": 180,
+      "failures": 0,
+      "successful_targets": 180,
+      "tiled_ops": 452
+    },
+    "history2": {
+      "attempts": 30,
+      "failures": 0,
+      "successful_targets": 30,
+      "tiled_ops": 84
+    },
+    "mix0": {
+      "attempts": 180,
+      "failures": 0,
+      "successful_targets": 180,
+      "tiled_ops": 470
+    },
+    "mix100": {
+      "attempts": 180,
+      "failures": 0,
+      "successful_targets": 180,
+      "tiled_ops": 470
+    },
+    "mix30": {
+      "attempts": 82,
+      "failures": 0,
+      "successful_targets": 82,
+      "tiled_ops": 213
+    },
+    "recursive2": {
+      "attempts": 82,
+      "failures": 0,
+      "successful_targets": 82,
+      "tiled_ops": 213
+    }
+  },
+  "source_inventory": {
+    "verified_objaverse_cc_by_4": 178,
+    "verified_objaverse_cc0": 2,
+    "new_gso_cc_by_4": 72,
+    "prior_gso_excluded": 501,
+    "gso_held_out": 64
+  },
+  "historical_sensitivity": {
+    "legacy0": {
+      "f2": 0.5458729219693392,
+      "failures": 0
+    },
+    "legacy10": {
+      "f2": 0.5358350509132632,
+      "failures": 0
+    }
+  },
+  "historical_published": {
+    "original_v12_f2": 0.44117405316646224,
+    "hunyuan_mix_v13_f2": 0.4396554438357975,
+    "previously_scored_scans": 128,
+    "seeds": [
+      17,
+      42,
+      73
+    ],
+    "noises": [
+      0,
+      1
+    ],
+    "draws_per_update": 16
+  },
+  "verdict": {
+    "collapse": "The three paired raw F@2% intervals include zero. Full replacement loses real geometry coverage and produces more floaters despite similar F@2%.",
+    "forecast": "Both horizons fail the correlation and regret criteria for this training seed."
+  },
+  "verification": {
+    "mesh_sha256_checked": 1664,
+    "first_scan_recomputed_per_checkpoint": 26,
+    "modes": [
+      "raw",
+      "curated"
+    ],
+    "metrics": [
+      "f1",
+      "f2",
+      "recall2",
+      "chamfer_diag",
+      "has_floaters"
+    ],
+    "replay_mismatches": 0
+  },
+  "protocol": {
+    "model": "TRELLIS.2-4B",
+    "seed": 17,
+    "steps_per_stage": 300,
+    "stages": [
+      "sparse structure",
+      "shape"
+    ],
+    "training_draws_per_optimizer_step": 1,
+    "attention_lora_ranks": [
+      8,
+      16
+    ],
+    "lr": 0.0001,
+    "bf16_flow": true,
+    "gradient_checkpointing": true,
+    "generation_resolution": 512,
+    "denoising_steps_per_stage": 12,
+    "training_noise_attempts": [
+      0,
+      1
+    ],
+    "test_noise": 0,
+    "surface_points_per_mesh": 50000,
+    "yaw_degrees": -90,
+    "view_azimuth_elevation_degrees": [
+      0,
+      18
+    ],
+    "scores": "All F scores, recall, coverage, pass rates, failure rates and near-duplicate rates are fractions. Chamfer is the average unsquared bidirectional distance divided by the reference diagonal. Zero F and recall for failed exports. Distances and floaters require a valid mesh.",
+    "curation": "Remove zero area triangles and islands below 1% of total area except the largest. Score the resulting mesh at the original paired slot.",
+    "embeddings": [
+      "Uni3D-B with 10000 fixed-seed neutral-color points",
+      "DINOv2-base normalized mean CLS over four 256px clay views at 90 degree increments"
+    ],
+    "knn_k": 5,
+    "near_duplicate_cosine": 0.98,
+    "pass_threshold_f2": 0.5,
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 42,
+    "effective_ancestors": "exp(Shannon entropy) over original conditioning families weighted by draw counts",
+    "gso_source": "Google Research, Google Scanned Objects, CC BY 4.0 via Gazebo Fuel",
+    "gso_catalog": "https://fuel.gazebosim.org/1.0/GoogleResearch/models",
+    "objaverse": "Objaverse CC assets from the verified G arm, matched to the original raw inventory.",
+    "short_forecast_rule": "Rank fractions directly by descending unrounded F@2%, lowest synthetic ratio wins a tie. Use average ranks for correlation. Require median rho >= 0.7 and maximum regret <= 0.5 pp at each horizon.",
+    "pilot_scope": "One training seed and one inference noise. Intervals quantify scan-family uncertainty."
+  },
+  "training": {
+    "full2": {
+      "300": {
+        "draws": {
+          "mix100": 300
+        },
+        "families": 180,
+        "effective_ancestors": 172.3047532495552,
+        "shape_tokens": {
+          "mix100": 631106
+        },
+        "synthetic_token_fraction": 1
+      }
+    },
+    "full3": {
+      "300": {
+        "draws": {
+          "full2": 300
+        },
+        "families": 180,
+        "effective_ancestors": 172.3047532495552,
+        "shape_tokens": {
+          "full2": 614205
+        },
+        "synthetic_token_fraction": 1
+      }
+    },
+    "history2": {
+      "300": {
+        "draws": {
+          "mix0": 45,
+          "mix30": 45,
+          "real": 210
+        },
+        "families": 180,
+        "effective_ancestors": 172.3047532495552,
+        "shape_tokens": {
+          "mix0": 92543,
+          "mix30": 97304,
+          "real": 494019
+        },
+        "synthetic_token_fraction": 0.2776084788540445
+      }
+    },
+    "history3": {
+      "300": {
+        "draws": {
+          "history2": 30,
+          "mix0": 30,
+          "mix30": 30,
+          "real": 210
+        },
+        "families": 180,
+        "effective_ancestors": 172.3047532495552,
+        "shape_tokens": {
+          "history2": 63079,
+          "mix0": 71333,
+          "mix30": 55670,
+          "real": 494019
+        },
+        "synthetic_token_fraction": 0.27785663228090585
+      }
+    },
+    "mix0": {
+      "100": {
+        "draws": {
+          "real": 100
+        },
+        "families": 100,
+        "effective_ancestors": 99.99999999999986,
+        "shape_tokens": {
+          "real": 245276
+        },
+        "synthetic_token_fraction": 0
+      },
+      "300": {
+        "draws": {
+          "real": 300
+        },
+        "families": 180,
+        "effective_ancestors": 172.3047532495552,
+        "shape_tokens": {
+          "real": 697898
+        },
+        "synthetic_token_fraction": 0
+      },
+      "1000": {
+        "draws": {
+          "real": 1000
+        },
+        "families": 180,
+        "effective_ancestors": 179.27562615542803,
+        "shape_tokens": {
+          "real": 2316167
+        },
+        "synthetic_token_fraction": 0
+      }
+    },
+    "mix10": {
+      "100": {
+        "draws": {
+          "mix0": 10,
+          "real": 90
+        },
+        "families": 100,
+        "effective_ancestors": 99.99999999999986,
+        "shape_tokens": {
+          "mix0": 26144,
+          "real": 217252
+        },
+        "synthetic_token_fraction": 0.10741343325280617
+      },
+      "300": {
+        "draws": {
+          "mix0": 30,
+          "real": 270
+        },
+        "families": 180,
+        "effective_ancestors": 172.3047532495552,
+        "shape_tokens": {
+          "mix0": 70295,
+          "real": 616594
+        },
+        "synthetic_token_fraction": 0.1023382234975374
+      },
+      "1000": {
+        "draws": {
+          "mix0": 100,
+          "real": 900
+        },
+        "families": 180,
+        "effective_ancestors": 179.27562615542803,
+        "shape_tokens": {
+          "mix0": 230714,
+          "real": 2062368
+        },
+        "synthetic_token_fraction": 0.10061306137329584
+      }
+    },
+    "mix100": {
+      "100": {
+        "draws": {
+          "mix0": 100
+        },
+        "families": 100,
+        "effective_ancestors": 99.99999999999986,
+        "shape_tokens": {
+          "mix0": 225952
+        },
+        "synthetic_token_fraction": 1
+      },
+      "300": {
+        "draws": {
+          "mix0": 300
+        },
+        "families": 180,
+        "effective_ancestors": 172.3047532495552,
+        "shape_tokens": {
+          "mix0": 635147
+        },
+        "synthetic_token_fraction": 1
+      },
+      "1000": {
+        "draws": {
+          "mix0": 1000
+        },
+        "families": 180,
+        "effective_ancestors": 179.27562615542803,
+        "shape_tokens": {
+          "mix0": 2163066
+        },
+        "synthetic_token_fraction": 1
+      }
+    },
+    "mix20": {
+      "100": {
+        "draws": {
+          "mix0": 20,
+          "real": 80
+        },
+        "families": 100,
+        "effective_ancestors": 99.99999999999986,
+        "shape_tokens": {
+          "mix0": 43488,
+          "real": 199628
+        },
+        "synthetic_token_fraction": 0.17887757284588424
+      },
+      "300": {
+        "draws": {
+          "mix0": 60,
+          "real": 240
+        },
+        "families": 180,
+        "effective_ancestors": 172.3047532495552,
+        "shape_tokens": {
+          "mix0": 125040,
+          "real": 556951
+        },
+        "synthetic_token_fraction": 0.18334552802016446
+      },
+      "1000": {
+        "draws": {
+          "mix0": 200,
+          "real": 800
+        },
+        "families": 180,
+        "effective_ancestors": 179.27562615542803,
+        "shape_tokens": {
+          "mix0": 451829,
+          "real": 1831333
+        },
+        "synthetic_token_fraction": 0.19789616330334858
+      }
+    },
+    "mix30": {
+      "100": {
+        "draws": {
+          "mix0": 30,
+          "real": 70
+        },
+        "families": 100,
+        "effective_ancestors": 99.99999999999986,
+        "shape_tokens": {
+          "mix0": 62637,
+          "real": 177601
+        },
+        "synthetic_token_fraction": 0.26072894379740086
+      },
+      "300": {
+        "draws": {
+          "mix0": 90,
+          "real": 210
+        },
+        "families": 180,
+        "effective_ancestors": 172.3047532495552,
+        "shape_tokens": {
+          "mix0": 188708,
+          "real": 494019
+        },
+        "synthetic_token_fraction": 0.27640330615311826
+      },
+      "1000": {
+        "draws": {
+          "mix0": 300,
+          "real": 700
+        },
+        "families": 180,
+        "effective_ancestors": 179.27562615542803,
+        "shape_tokens": {
+          "mix0": 649841,
+          "real": 1624376
+        },
+        "synthetic_token_fraction": 0.28574274134790123
+      }
+    },
+    "mix50": {
+      "100": {
+        "draws": {
+          "mix0": 50,
+          "real": 50
+        },
+        "families": 100,
+        "effective_ancestors": 99.99999999999986,
+        "shape_tokens": {
+          "mix0": 106921,
+          "real": 131723
+        },
+        "synthetic_token_fraction": 0.44803556762374075
+      },
+      "300": {
+        "draws": {
+          "mix0": 150,
+          "real": 150
+        },
+        "families": 180,
+        "effective_ancestors": 172.3047532495552,
+        "shape_tokens": {
+          "mix0": 302354,
+          "real": 373216
+        },
+        "synthetic_token_fraction": 0.44755391743268647
+      },
+      "1000": {
+        "draws": {
+          "mix0": 500,
+          "real": 500
+        },
+        "families": 180,
+        "effective_ancestors": 179.27562615542803,
+        "shape_tokens": {
+          "mix0": 1089466,
+          "real": 1165924
+        },
+        "synthetic_token_fraction": 0.48304993814816954
+      }
+    },
+    "recursive2": {
+      "300": {
+        "draws": {
+          "mix30": 90,
+          "real": 210
+        },
+        "families": 180,
+        "effective_ancestors": 172.3047532495552,
+        "shape_tokens": {
+          "mix30": 189669,
+          "real": 494019
+        },
+        "synthetic_token_fraction": 0.2774204022887633
+      }
+    },
+    "recursive3": {
+      "300": {
+        "draws": {
+          "real": 210,
+          "recursive2": 90
+        },
+        "families": 180,
+        "effective_ancestors": 172.3047532495552,
+        "shape_tokens": {
+          "real": 494019,
+          "recursive2": 189384
+        },
+        "synthetic_token_fraction": 0.2771190644466003
+      }
+    }
+  },
+  "cells": [
+    {
+      "steps": 100,
+      "seed": 17,
+      "ratio": 0,
+      "f2": 0.5393469888997606,
+      "failures": 0
+    },
+    {
+      "steps": 100,
+      "seed": 17,
+      "ratio": 10,
+      "f2": 0.5350310264454813,
+      "failures": 0
+    },
+    {
+      "steps": 100,
+      "seed": 17,
+      "ratio": 20,
+      "f2": 0.530780176728392,
+      "failures": 0
+    },
+    {
+      "steps": 100,
+      "seed": 17,
+      "ratio": 30,
+      "f2": 0.5331378477263597,
+      "failures": 0
+    },
+    {
+      "steps": 100,
+      "seed": 17,
+      "ratio": 50,
+      "f2": 0.5354525406923626,
+      "failures": 0
+    },
+    {
+      "steps": 100,
+      "seed": 17,
+      "ratio": 100,
+      "f2": 0.5279093682832572,
+      "failures": 0
+    },
+    {
+      "steps": 300,
+      "seed": 17,
+      "ratio": 0,
+      "f2": 0.5317744652217398,
+      "failures": 0
+    },
+    {
+      "steps": 300,
+      "seed": 17,
+      "ratio": 10,
+      "f2": 0.534812829388722,
+      "failures": 0
+    },
+    {
+      "steps": 300,
+      "seed": 17,
+      "ratio": 20,
+      "f2": 0.5289194902725995,
+      "failures": 0
+    },
+    {
+      "steps": 300,
+      "seed": 17,
+      "ratio": 30,
+      "f2": 0.526502259989601,
+      "failures": 0
+    },
+    {
+      "steps": 300,
+      "seed": 17,
+      "ratio": 50,
+      "f2": 0.5267651670632925,
+      "failures": 0
+    },
+    {
+      "steps": 300,
+      "seed": 17,
+      "ratio": 100,
+      "f2": 0.526935190995582,
+      "failures": 0
+    },
+    {
+      "steps": 1000,
+      "seed": 17,
+      "ratio": 0,
+      "f2": 0.513077138846238,
+      "failures": 0
+    },
+    {
+      "steps": 1000,
+      "seed": 17,
+      "ratio": 10,
+      "f2": 0.5104304297175923,
+      "failures": 0
+    },
+    {
+      "steps": 1000,
+      "seed": 17,
+      "ratio": 20,
+      "f2": 0.5240271465115078,
+      "failures": 0
+    },
+    {
+      "steps": 1000,
+      "seed": 17,
+      "ratio": 30,
+      "f2": 0.5263633873849287,
+      "failures": 0
+    },
+    {
+      "steps": 1000,
+      "seed": 17,
+      "ratio": 50,
+      "f2": 0.546729391322838,
+      "failures": 0
+    },
+    {
+      "steps": 1000,
+      "seed": 17,
+      "ratio": 100,
+      "f2": 0.5669564895795959,
+      "failures": 0
+    }
+  ],
+  "forecast": {
+    "horizons": {
+      "100": {
+        "per_seed": [
+          {
+            "seed": 17,
+            "spearman": -0.48571428571428577,
+            "selected_percent": 0,
+            "best_percent": 100,
+            "regret_pp": 5.387935073335792,
+            "zero_regret_pp": 5.387935073335792,
+            "ten_regret_pp": 5.652605986200355
+          }
+        ],
+        "median_spearman": -0.48571428571428577,
+        "max_regret_pp": 5.387935073335792,
+        "passes": false
+      },
+      "300": {
+        "per_seed": [
+          {
+            "seed": 17,
+            "spearman": -0.7714285714285715,
+            "selected_percent": 10,
+            "best_percent": 100,
+            "regret_pp": 5.652605986200355,
+            "zero_regret_pp": 5.387935073335792,
+            "ten_regret_pp": 5.652605986200355
+          }
+        ],
+        "median_spearman": -0.7714285714285715,
+        "max_regret_pp": 5.652605986200355,
+        "passes": false
+      }
+    },
+    "valid": false,
+    "short_ranks": {
+      "100": [
+        0,
+        50,
+        10,
+        30,
+        20,
+        100
+      ],
+      "300": [
+        10,
+        0,
+        20,
+        100,
+        50,
+        30
+      ]
+    },
+    "short_forecast_seal_verified": true
+  },
+  "health": {
+    "charged_gpu_hours": 6.7362544041827395,
+    "samples": 22594
+  }
+}

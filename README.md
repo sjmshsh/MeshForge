@@ -6,13 +6,13 @@
 
 Asset curation · Dynamic ground truth · Embodied and driving simulation · Held-out evaluation
 
-[![Release v2.0.0](https://img.shields.io/badge/release-v2.0.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v2.0.0)
+[![Release v2.1.0](https://img.shields.io/badge/release-v2.1.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v2.1.0)
 [![CI](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)](pyproject.toml)
 [![Blender 4.5 LTS](https://img.shields.io/badge/Blender-4.5_LTS-c65d24)](docs/production_v1.md)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-525a9e)](LICENSE)
 
-**English** · [简体中文](README_CN.md) · [Quickstart](#quickstart) · [v2.0 report](docs/TECHNICAL_REPORT_V2_0.md) · [Driving benchmarks](docs/TECHNICAL_REPORT_V1_5.md) · [Coding experiments](docs/TECHNICAL_REPORT_V1_4.md) · [Pipeline report](docs/TECHNICAL_REPORT_V1_3.md) · [Playbook report](docs/TECHNICAL_REPORT_V1_2.md) · [4D report](docs/TECHNICAL_REPORT_V1_1.md) · [3D report](docs/TECHNICAL_REPORT_V1.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
+**English** · [简体中文](README_CN.md) · [Quickstart](#quickstart) · [v2.1 report](docs/TECHNICAL_REPORT_V2_1.md) · [v2.0 report](docs/TECHNICAL_REPORT_V2_0.md) · [Driving benchmarks](docs/TECHNICAL_REPORT_V1_5.md) · [Coding experiments](docs/TECHNICAL_REPORT_V1_4.md) · [Pipeline report](docs/TECHNICAL_REPORT_V1_3.md) · [Playbook report](docs/TECHNICAL_REPORT_V1_2.md) · [4D report](docs/TECHNICAL_REPORT_V1_1.md) · [3D report](docs/TECHNICAL_REPORT_V1.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -27,6 +27,20 @@ Asset curation · Dynamic ground truth · Embodied and driving simulation · Hel
 | **What should be repaired?** | Retain original and repaired candidates under one ID. [Same-ID mesh repair](docs/TECHNICAL_REPORT_V1_2.md) had an uncertain gain on generator fidelity. | Restore from a verified source when available. [Restoring ten clips](docs/assets/v2_0/recipe_4d.png) reduced scene-flow error from **1.208 to 1.064 m** on 26 unseen drives. |
 | **When should I add synthetic data?** | For [text-to-3D retrieval](docs/TECHNICAL_REPORT_V1_2.md), keep all 180 real assets. Giving screened synthetics 10% of draws raised R@1 by **5.00 pp** at equal steps. | Retest the dose. Adding four clips to 40 drives changed flow error by **+0.066 m** [−0.073, +0.201]. Vehicle-pixel error rose **0.272 m** [+0.086, +0.470]. |
 | **What can simulation establish?** | Verify appearance after [material transfer](docs/TECHNICAL_REPORT_V1_3.md) and transfer of [part labels](docs/TECHNICAL_REPORT_V1_4.md) on separate examples. | Validate geometry, timing and contacts in [24 physics scenes](docs/assets/v2_0/coding_4d_scenes.png). Use [paired replay](docs/TECHNICAL_REPORT_V1_5.md) to isolate an intervention under fixed camera inputs. |
+
+## v2.1.0 — Production data governance for 3D and 4D
+
+**Keep derivatives in one split and trace each published column back to its inputs.** The guard merged **309/312** transformed Google Scanned Objects pairs, held three and merged **0/312** hard negatives. Review still covered 1,394 of 3,177 candidates. At 5% injected contamination, file hashes let Recall@1 rise from 53.58% to 55.90%. Blocking both matches and review holds kept it at 53.58%.
+
+![Derivative recall, false merges, retrieval inflation and targeted replay on one million simulated rows](docs/assets/v2_1/lineage_contamination_v21.png)
+
+With 1% of sources changed, column lineage recomputed 10,000 rows instead of 994,368 in a 1,000,000-row SQLite replay. Eight checks found **0 parity mismatches**. Weight and calibration changes produced **0 stale hits**. Three withdrawals left **0 reachable revoked artifacts** inside the graph. External copies and trained weights require separate action.
+
+- **[Label wild video](docs/assets/v2_1/wild4d_admission_v21.png).** At 70% TUM coverage, raw 3D failure rates were 98.51% with native confidence, 98.18% with QC and 98.15% with refinement. The ordering reversed at higher resolution and both QC selections hurt downstream prediction. Keep automatic dropping off. Metric use requires an independently verified scale anchor.
+- **[Review calibration proposals](docs/assets/v2_1/calib_disentangle_v21.png).** On 120 public CDD clips, 722/1,560 injected faults passed the checks. Held-out maneuver boundary P95 fell from 26.65 to 0.50 px on those trials. All 480 negative controls and 64 clean cases were quarantined. No clean calibration was rewritten. PhysicalAI AV returned HTTP 401, so natural revisions remain untested.
+- **[Check full training runs](docs/assets/v2_1/collapse_curves_v21.png).** Across 1,664 verified TRELLIS.2-4B exports, all three G3 F@2% intervals crossed zero. Full replacement raised floater incidence by 18.75 pp and reduced Uni3D coverage by 7.81 pp. Both 100- and 300-step recipe forecasts failed with 5.388 and 5.653 pp regret on one seed.
+
+[Technical report and credits](docs/TECHNICAL_REPORT_V2_1.md) · [CPU commands and input formats](docs/TECHNICAL_REPORT_V2_1.md#cpu-commands-and-input-formats) · [Aggregate results](docs/benchmarks/v2_1/)
 
 ## v2.0.0 — Dynamic assets, calibrated judges, physics scenes and 4D recipes
 
@@ -165,7 +179,7 @@ MeshForge turns heterogeneous 3D collections into traceable training sets. It ch
 Use a POSIX host with Python 3.10 or newer. The first example needs neither model weights nor Blender. It creates a local GLB, checks the execution plan and verifies a Parquet snapshot against the source bytes.
 
 ```sh
-git clone --branch v2.0.0 https://github.com/sjmshsh/MeshForge.git
+git clone --branch v2.1.0 https://github.com/sjmshsh/MeshForge.git
 cd MeshForge
 python3 -m venv .venv
 . .venv/bin/activate
@@ -185,9 +199,10 @@ meshforge stats outputs/demo/input.jsonl
 meshforge lakehouse outputs/demo/lake --manifest outputs/demo/input.jsonl --verify-content
 ```
 
-Try the 4D tools from the same checkout. Replay both score files on CPU and inspect a scene plan. For full simulation, install Blender, omit `--blueprint` and choose a new directory.
+Check the two rejected recipe forecasts on CPU, replay both 4D score files and inspect a scene plan. The forecast should return `"valid": false`. For full simulation, install Blender, omit `--blueprint` and choose a new directory.
 
 ```sh
+meshforge collapse-forecast docs/benchmarks/v2_1/collapse_curves_v21.json
 meshforge scene4d-gen ad_pedestrian_crosswalk_cutin --blueprint -o outputs/demo/crosswalk.json
 meshforge meta-eval-4d --replay docs/benchmarks/v2_0/meta_eval_4d.json
 meshforge recipe4d-eval --replay docs/benchmarks/v2_0/recipe_4d.json
@@ -323,6 +338,10 @@ Run `meshforge COMMAND --help` for defaults. `JOB` is a [production YAML](docs/p
 
 | Command | Effect |
 | :--- | :--- |
+| `wild4d-admit JSON` | Assign clip and per-track tiers without dropping observations. |
+| `calib-revise JSON` | Test a common clock and rotation correction against held-out views and maneuvers. |
+| `lineage-guard JSON` | Report cross-split candidate matches, holds and distinct pairs. |
+| `collapse-forecast JSON` | Recompute rank correlation and selection regret from the full score grid. |
 | `dynamic4d-export GLB --rights JSON -o DIR` | Audit and clean an embedded animation, then export tracks and flow. |
 | `meta-eval-4d --replay JSON` | Verify the evidence checksum and rebuild the judge matrix and order audit. |
 | `scene4d-gen ARCHETYPE -o PATH` | Run Bullet and Cycles. Add `--blueprint` to write a CPU-only scene plan. |
@@ -365,6 +384,8 @@ The exporter writes `data/train-*.parquet` with embedded views, `README.md` and 
 
 ## Reproduce the figures
 
+The scripts below regenerate figures through v2.0. The [v2.1 figures](docs/assets/v2_1/) accompany aggregate tables that omit individual observations.
+
 ```sh
 python -m pip install -e '.[dev,data]'
 python scripts/generate_v1_figures.py --output-dir outputs/v1-figures
@@ -376,12 +397,14 @@ python scripts/generate_v15_figures.py --output-dir outputs/v15-figures
 python scripts/generate_v20_figures.py --output-dir outputs/v20-figures
 ruff check .
 python -m pytest -q
-python scripts/sanitize_check.py --deep --since v1.5.0
+python scripts/sanitize_check.py --deep --since v2.0.0
 ```
 
 The [portable inputs](docs/benchmarks/v1/README.md) include all three seeds, summary statistics, stage timings and selected render tiles. They reproduce the figures without access to the training corpus. Meshes, model weights and checkpoints are separate.
 
 ## License and citation
+
+For the governance and self-training studies, cite [v2.1.0](https://github.com/sjmshsh/MeshForge/releases/tag/v2.1.0) and the sources credited in [each study](docs/TECHNICAL_REPORT_V2_1.md).
 
 For dynamic assets, judge calibration, physics scenes and recipe results, cite [v2.0.0](https://github.com/sjmshsh/MeshForge/releases/tag/v2.0.0) and the [corresponding datasets, creators and modifications](docs/TECHNICAL_REPORT_V2_0.md#sources-and-changes).
 

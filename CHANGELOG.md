@@ -1,5 +1,18 @@
 # Changelog
 
+## [v2.1.0](https://github.com/sjmshsh/MeshForge/releases/tag/v2.1.0)
+
+Four CPU commands support production data governance. Each reports decisions without changing its input.
+
+- `wild4d-admit` assigns clip and track tiers. At 70% TUM coverage, raw slip was 98.51% for native confidence, 98.18% for independent QC and 98.15% for QC plus refinement. The gain reversed at higher resolution and downstream errors rose. Keep automatic dropping off and require verified scale for metric use.
+- `calib-revise` checks clock, rotation and readout proposals against independent views and maneuvers. On 120 public CDD clips, 722/1,560 injected trials passed. Held-out maneuver boundary P95 fell from 26.65 to 0.50 px among accepted trials. The audit quarantined all 480 negatives and 64 clean controls, with no clean rewrites. PhysicalAI AV returned HTTP 401, leaving natural revisions untested.
+- `lineage-guard` merged 309/312 GSO derivatives, held three and merged 0/312 hard negatives. Blocking matches and holds prevented +2.32 pp of Recall@1 inflation at 5% injection. The new column graph recorded zero stale hits, reachable revoked artifacts or parity mismatches in a 1,000,000-row replay.
+- `collapse-forecast` rejected both selectors on one seed. At 100 and 300 steps, Spearman correlations were −0.486 and −0.771 and regret was 5.388 and 5.653 pp. The TRELLIS.2-4B study verified 1,664 exports over 6.7363 GPU·h. All three G3 raw F@2% intervals crossed zero. Full replacement increased floater incidence by 18.75 pp and reduced Uni3D coverage by 7.81 pp.
+
+The part annotation preview now passes integer crop coordinates to Pillow for compatibility with Pillow 13.1.
+
+[Technical report and credits](docs/TECHNICAL_REPORT_V2_1.md) · [Aggregate results](docs/benchmarks/v2_1/) · [Figures](docs/assets/v2_1/)
+
 ## [v2.0.0](https://github.com/sjmshsh/MeshForge/releases/tag/v2.0.0)
 
 The [3D + 4D Data-Centric Playbook](README.md) ties decisions about repair, supervision and synthetic coverage to results on each target task.

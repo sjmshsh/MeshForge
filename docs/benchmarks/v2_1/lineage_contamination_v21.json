@@ -1,0 +1,480 @@
+{
+  "contamination": {
+    "objects": 312,
+    "paired_bundles": 624,
+    "meshes_remeshed": 312,
+    "rendered_and_augmented_views": 3744,
+    "unique_bundle_digests": 624,
+    "category_counts": {
+      "household": 237,
+      "footwear": 28,
+      "toy": 13,
+      "container": 11,
+      "food": 12,
+      "kitchenware": 11
+    },
+    "hard_negative_pairs": 312,
+    "hard_negative_unique_objects": 189,
+    "hard_negative_median_cosine": 0.6872169031074269,
+    "faces_median": {
+      "a": 12381.0,
+      "b": 6435.0
+    },
+    "search": {
+      "top_k_per_space": 3,
+      "exact_candidates": 3177,
+      "ann_candidates": 3176,
+      "ann_intersection": 3176,
+      "ann_candidate_recall": 0.9996852376455776,
+      "ann_true_recalled": 312,
+      "exact_true_recalled": 312,
+      "exact_s": 0.10405733902007341,
+      "ann_s": 0.13674064702354372
+    },
+    "v13_edges": 8,
+    "v13_candidates": 5410,
+    "guards": {
+      "file_hash_only": {
+        "merged_derivatives": 0,
+        "derivative_family_recall": 0.0,
+        "missed_derivatives": 312,
+        "merged_hard_negatives": 0,
+        "over_merge_rate": 0.0,
+        "quarantined_derivatives": 0,
+        "quarantined_hard_negatives": 0
+      },
+      "v1.3 dual_vector_ANN": {
+        "merged_derivatives": 3,
+        "derivative_family_recall": 0.009615384615384616,
+        "missed_derivatives": 309,
+        "merged_hard_negatives": 1,
+        "over_merge_rate": 0.003205128205128205,
+        "quarantined_derivatives": 0,
+        "quarantined_hard_negatives": 0
+      },
+      "v2.1 cross_modal_verified": {
+        "merged_derivatives": 309,
+        "derivative_family_recall": 0.9903846153846154,
+        "missed_derivatives": 3,
+        "merged_hard_negatives": 0,
+        "over_merge_rate": 0.0,
+        "quarantined_derivatives": 3,
+        "quarantined_hard_negatives": 205,
+        "review_pairs": 1394,
+        "merge_edges": 309,
+        "distinct_pairs": 1474,
+        "off_diagonal_merges": 0
+      }
+    },
+    "verify_s": 62.23430238699075,
+    "ann_verified": {
+      "merged_derivatives": 309,
+      "derivative_family_recall": 0.9903846153846154,
+      "missed_derivatives": 3,
+      "merged_hard_negatives": 0,
+      "over_merge_rate": 0.0,
+      "quarantined_derivatives": 3,
+      "quarantined_hard_negatives": 205,
+      "review_pairs": 1394,
+      "merge_edges": 309,
+      "distinct_pairs": 1473,
+      "off_diagonal_merges": 0
+    },
+    "true_evidence": {
+      "aligned_geometry": 200,
+      "verified_views": 109,
+      "weak_or_ambiguous": 3
+    },
+    "source": "Google Scanned Objects, Google Research, 312 CC BY 4.0 scans. OBJ, material and texture digests verified.",
+    "transforms": "Vertex clustering at maximum extent / 55 with uniform scale, translation and random proper rotation. Independent surface sampling. Six turntable views with color shift and central crop. Template paraphrases. Four-frame video excerpt from transformed turntable.",
+    "features": {
+      "Uni3D-B": 1024,
+      "DINOv2-base": 768,
+      "SigLIP-SO400M": 1152
+    },
+    "hard_negative_rule": "Highest paired DINOv2 and Uni3D mean cosine among distinct titles and mesh hashes sharing a title-derived category. One directed negative per transformed query.",
+    "development": true,
+    "earlier_visual_rule": {
+      "merged_derivatives": 312,
+      "derivative_family_recall": 1.0,
+      "missed_derivatives": 0,
+      "merged_hard_negatives": 31,
+      "over_merge_rate": 0.09935897435897435,
+      "quarantined_derivatives": 0,
+      "quarantined_hard_negatives": 180,
+      "review_pairs": 1344,
+      "merge_edges": 360,
+      "distinct_pairs": 1473,
+      "off_diagonal_merges": 48
+    },
+    "ablations": {
+      "retopology_rotation": {
+        "positives": {
+          "quarantine": 297,
+          "merge": 11,
+          "distinct": 4
+        },
+        "hard_negatives": {
+          "not_retrieved": 120,
+          "quarantine": 94,
+          "distinct": 98
+        },
+        "retrieved_positives": 312
+      },
+      "cropped_recolor": {
+        "positives": {
+          "merge": 309,
+          "quarantine": 3
+        },
+        "hard_negatives": {
+          "distinct": 104,
+          "quarantine": 144,
+          "not_retrieved": 64
+        },
+        "retrieved_positives": 312
+      },
+      "paraphrased_title": {
+        "positives": {
+          "quarantine": 305,
+          "distinct": 6,
+          "not_retrieved": 1
+        },
+        "hard_negatives": {
+          "not_retrieved": 158,
+          "quarantine": 111,
+          "distinct": 43
+        },
+        "retrieved_positives": 311
+      },
+      "temporal_crop": {
+        "positives": {
+          "merge": 298,
+          "quarantine": 14
+        },
+        "hard_negatives": {
+          "not_retrieved": 222,
+          "quarantine": 73,
+          "distinct": 17
+        },
+        "retrieved_positives": 312
+      }
+    },
+    "inflation": {
+      "n_draws": 50,
+      "train_size": 200,
+      "test_size": 100,
+      "ridge": 0.1,
+      "seed_range": [
+        21000,
+        21049
+      ],
+      "results": {
+        "file_hash_only": {
+          "0": {
+            "mean_recall_at_1": 0.5357999999999999,
+            "inflation_pp": 0.0,
+            "mean_leaked_slots": 0.0,
+            "sd_change_pp": 0.0,
+            "top1_hits": 2679,
+            "queries": 5000
+          },
+          "1": {
+            "mean_recall_at_1": 0.5388000000000001,
+            "inflation_pp": 0.3,
+            "mean_leaked_slots": 2.0,
+            "sd_change_pp": 2.002549395553741,
+            "top1_hits": 2694,
+            "queries": 5000
+          },
+          "5": {
+            "mean_recall_at_1": 0.5589999999999999,
+            "inflation_pp": 2.32,
+            "mean_leaked_slots": 10.0,
+            "sd_change_pp": 2.9377208992061608,
+            "top1_hits": 2795,
+            "queries": 5000
+          }
+        },
+        "v1.3 dual_vector_ANN": {
+          "0": {
+            "mean_recall_at_1": 0.5357999999999999,
+            "inflation_pp": 0.0,
+            "mean_leaked_slots": 0.0,
+            "sd_change_pp": 0.0,
+            "top1_hits": 2679,
+            "queries": 5000
+          },
+          "1": {
+            "mean_recall_at_1": 0.5388000000000001,
+            "inflation_pp": 0.3,
+            "mean_leaked_slots": 1.98,
+            "sd_change_pp": 2.002549395553741,
+            "top1_hits": 2694,
+            "queries": 5000
+          },
+          "5": {
+            "mean_recall_at_1": 0.5578,
+            "inflation_pp": 2.2,
+            "mean_leaked_slots": 9.86,
+            "sd_change_pp": 2.878491668515698,
+            "top1_hits": 2789,
+            "queries": 5000
+          }
+        },
+        "v2.1 cross_modal_verified": {
+          "0": {
+            "mean_recall_at_1": 0.5357999999999999,
+            "inflation_pp": 0.0,
+            "mean_leaked_slots": 0.0,
+            "sd_change_pp": 0.0,
+            "top1_hits": 2679,
+            "queries": 5000
+          },
+          "1": {
+            "mean_recall_at_1": 0.5357999999999999,
+            "inflation_pp": 0.0,
+            "mean_leaked_slots": 0.0,
+            "sd_change_pp": 0.0,
+            "top1_hits": 2679,
+            "queries": 5000
+          },
+          "5": {
+            "mean_recall_at_1": 0.5357999999999999,
+            "inflation_pp": 0.0,
+            "mean_leaked_slots": 0.0,
+            "sd_change_pp": 0.0,
+            "top1_hits": 2679,
+            "queries": 5000
+          }
+        }
+      }
+    }
+  },
+  "lineage_1000000": {
+    "columns": [
+      "decode",
+      "geometry",
+      "projection",
+      "visibility",
+      "label",
+      "neural",
+      "split"
+    ],
+    "transactions_rows": 1000,
+    "shard_rows": 512,
+    "mutations_seed": 20270102,
+    "source_rows_affected": [
+      "decode",
+      "neural"
+    ],
+    "checks": 8,
+    "columns_compared": 55999979,
+    "full_recompute_mismatches": 0,
+    "peak_rss_gib": 0.10786819458007812,
+    "elapsed_s": 500.1171227040468,
+    "io_note": "Per-process cumulative system call byte counts and physical read/write bytes, reset at the forced restart. Database on a memory-backed filesystem. Includes reference verification and naive shard replays.",
+    "phases": [
+      {
+        "phase": "forced_exit",
+        "committed": 500000,
+        "uncommitted": 117
+      },
+      {
+        "phase": "resume",
+        "committed": 500000,
+        "verified_hits": 7,
+        "rolled_back_rows": 117,
+        "open_and_check_s": 0.027123831096105278
+      },
+      {
+        "phase": "initial",
+        "rows": 1000000,
+        "columns": 7,
+        "resume_recompute_s": 38.15126589301508,
+        "db_bytes": 1064853504
+      },
+      {
+        "phase": "verify_initial",
+        "seconds": 15.339150103973225,
+        "columns_checked": 7000000,
+        "mismatches": 0,
+        "logical_payload_bytes": 56000000
+      },
+      {
+        "phase": "source",
+        "fraction": 0.001,
+        "rows": 1000,
+        "columns": 2000,
+        "naive_rows": 394752,
+        "shards": 771,
+        "total_shards": 1954,
+        "stale_hits": 0,
+        "seconds": 0.3469813010888174
+      },
+      {
+        "phase": "verify_mutate_0.001",
+        "seconds": 15.938063247944228,
+        "columns_checked": 7000000,
+        "mismatches": 0,
+        "logical_payload_bytes": 56000000
+      },
+      {
+        "phase": "naive_shards",
+        "fraction": 0.001,
+        "rows": 394752,
+        "columns": 2763264,
+        "seconds": 29.02070647093933,
+        "db_bytes": 421527552
+      },
+      {
+        "phase": "restore",
+        "fraction": 0.001,
+        "rows": 1000,
+        "columns": 2000,
+        "naive_rows": 394752,
+        "shards": 771,
+        "total_shards": 1954,
+        "stale_hits": 0,
+        "seconds": 0.3382860809797421
+      },
+      {
+        "phase": "source",
+        "fraction": 0.01,
+        "rows": 10000,
+        "columns": 20000,
+        "naive_rows": 994368,
+        "shards": 1943,
+        "total_shards": 1954,
+        "stale_hits": 0,
+        "seconds": 0.7701759609626606
+      },
+      {
+        "phase": "verify_mutate_0.01",
+        "seconds": 16.041020643082447,
+        "columns_checked": 7000000,
+        "mismatches": 0,
+        "logical_payload_bytes": 56000000
+      },
+      {
+        "phase": "naive_shards",
+        "fraction": 0.01,
+        "rows": 994368,
+        "columns": 6960576,
+        "seconds": 73.38465900102165,
+        "db_bytes": 1062035456
+      },
+      {
+        "phase": "restore",
+        "fraction": 0.01,
+        "rows": 10000,
+        "columns": 20000,
+        "naive_rows": 994368,
+        "shards": 1943,
+        "total_shards": 1954,
+        "stale_hits": 0,
+        "seconds": 0.70720393396914
+      },
+      {
+        "phase": "source",
+        "fraction": 0.1,
+        "rows": 100000,
+        "columns": 200000,
+        "naive_rows": 1000000,
+        "shards": 1954,
+        "total_shards": 1954,
+        "stale_hits": 0,
+        "seconds": 4.365586013998836
+      },
+      {
+        "phase": "verify_mutate_0.1",
+        "seconds": 16.050163131090812,
+        "columns_checked": 7000000,
+        "mismatches": 0,
+        "logical_payload_bytes": 56000000
+      },
+      {
+        "phase": "naive_shards",
+        "fraction": 0.1,
+        "rows": 1000000,
+        "columns": 7000000,
+        "seconds": 74.27956024592277,
+        "db_bytes": 1068056576
+      },
+      {
+        "phase": "restore",
+        "fraction": 0.1,
+        "rows": 100000,
+        "columns": 200000,
+        "naive_rows": 1000000,
+        "shards": 1954,
+        "total_shards": 1954,
+        "stale_hits": 0,
+        "seconds": 4.046368486015126
+      },
+      {
+        "phase": "weights",
+        "columns": 1000000,
+        "stale_hits": 0,
+        "decode_reused": 1000000,
+        "geometry_reused": 1000000,
+        "seconds": 37.337938759010285
+      },
+      {
+        "phase": "verify_weights",
+        "seconds": 15.966814088984393,
+        "columns_checked": 7000000,
+        "mismatches": 0,
+        "logical_payload_bytes": 56000000
+      },
+      {
+        "phase": "calibration",
+        "columns": 3000000,
+        "stale_hits": 0,
+        "decode_reused": 1000000,
+        "geometry_reused": 1000000,
+        "seconds": 71.36527095292695
+      },
+      {
+        "phase": "verify_calibration",
+        "seconds": 16.249647570075467,
+        "columns_checked": 7000000,
+        "mismatches": 0,
+        "logical_payload_bytes": 56000000
+      },
+      {
+        "phase": "merge",
+        "seconds": 0.0003964710049331188,
+        "invalidated": 7,
+        "stale_hits": 0
+      },
+      {
+        "phase": "verify_family",
+        "seconds": 16.398401562939398,
+        "columns_checked": 7000000,
+        "mismatches": 0,
+        "logical_payload_bytes": 56000000
+      },
+      {
+        "phase": "revocation",
+        "seconds": 0.0006229549180716276,
+        "surviving_split_refreshed": true,
+        "asset_count": 3,
+        "live_remnants": 0,
+        "blocked_receipts": 10,
+        "remaining_columns": 6999979,
+        "affected_run_count": 3
+      },
+      {
+        "phase": "verify_revoke",
+        "seconds": 16.56252381997183,
+        "columns_checked": 6999979,
+        "mismatches": 0,
+        "logical_payload_bytes": 55999832
+      },
+      {
+        "phase": "complete",
+        "db_bytes": 1567690752
+      }
+    ]
+  }
+}

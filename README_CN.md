@@ -4,13 +4,13 @@
 
 **3D + 4D 数据与仿真生态系统 · 资产筛选、动态真值、具身与驾驶仿真、下游评测**
 
-[![版本 v2.0.0](https://img.shields.io/badge/release-v2.0.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v2.0.0)
+[![版本 v2.1.0](https://img.shields.io/badge/release-v2.1.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v2.1.0)
 [![CI](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)](pyproject.toml)
 [![Blender 4.5 LTS](https://img.shields.io/badge/Blender-4.5_LTS-c65d24)](docs/production_v1.md)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-525a9e)](LICENSE)
 
-[English](README.md) · **简体中文** · [快速上手](#快速上手) · [v2.0 技术报告](docs/TECHNICAL_REPORT_V2_0.md) · [行车数据实验](docs/TECHNICAL_REPORT_V1_5.md) · [编程智能体实验](docs/TECHNICAL_REPORT_V1_4.md) · [数据流水线报告](docs/TECHNICAL_REPORT_V1_3.md) · [数据配方报告](docs/TECHNICAL_REPORT_V1_2.md) · [4D 报告](docs/TECHNICAL_REPORT_V1_1.md) · [三维报告](docs/TECHNICAL_REPORT_V1.md) · [架构](docs/ARCHITECTURE.md) · [更新日志](CHANGELOG.md)
+[English](README.md) · **简体中文** · [快速上手](#快速上手) · [v2.1 技术报告](docs/TECHNICAL_REPORT_V2_1.md) · [v2.0 技术报告](docs/TECHNICAL_REPORT_V2_0.md) · [行车数据实验](docs/TECHNICAL_REPORT_V1_5.md) · [编程智能体实验](docs/TECHNICAL_REPORT_V1_4.md) · [数据流水线报告](docs/TECHNICAL_REPORT_V1_3.md) · [数据配方报告](docs/TECHNICAL_REPORT_V1_2.md) · [4D 报告](docs/TECHNICAL_REPORT_V1_1.md) · [三维报告](docs/TECHNICAL_REPORT_V1.md) · [架构](docs/ARCHITECTURE.md) · [更新日志](CHANGELOG.md)
 
 </div>
 
@@ -25,6 +25,20 @@
 | **什么值得修？** | 同一 ID 下保留原件与修复候选。[单独修复网格](docs/TECHNICAL_REPORT_V1_2.md)对生成保真度的收益仍有不确定性。 | 有可信源片时优先恢复。[恢复 10 段训练数据](docs/assets/v2_0/recipe_4d.png)后，26 段未见行程上的场景流误差从 **1.208 米降到 1.064 米**。 |
 | **何时加入合成数据？** | [文搜三维](docs/TECHNICAL_REPORT_V1_2.md)保留 180 个真实资产，给筛过的合成样本 10% 抽样权重，等步数下 R@1 提高 **5.00 个百分点**。 | 在目标任务上重测比例。40 段行程外加 4 段合成数据，总体流误差变化 **+0.066 米** [−0.073, +0.201]，车辆像素误差上升 **0.272 米** [+0.086, +0.470]。 |
 | **仿真能证明什么？** | 分别验证[材质转移](docs/TECHNICAL_REPORT_V1_3.md)后的外观和[部件标注](docs/TECHNICAL_REPORT_V1_4.md)在新样本上的效果。 | 用 [24 个物理场景](docs/assets/v2_0/coding_4d_scenes.png)核对几何、时钟和接触，再用[配对回放](docs/TECHNICAL_REPORT_V1_5.md)测量固定相机输入下单项干预的影响。 |
+
+## v2.1.0 — 面向生产的三维与四维数据治理
+
+**把同源衍生样本放在同一集合，逐列追踪发布数据的依赖。** 在 Google Scanned Objects 开发集上，跨模态检查合并了 **309/312** 对衍生样本，另 3 对待复核，**312 对困难负样本中零误合并**。代价是 3,177 对候选中有 1,394 对需要复核。注入 5% 污染时，只查文件哈希会让 Recall@1 从 53.58% 虚高到 55.90%。同时拦下已确认和待复核的样本后，分数保持在 53.58%。
+
+![衍生样本识别、检索指标虚高与百万行模拟数据的局部重算](docs/assets/v2_1/lineage_contamination_v21.png)
+
+在 1,000,000 行 SQLite 回放中，变更 1% 的源数据后，按分片需要重算 994,368 行，按列追踪依赖只需重算 10,000 行。八轮比对结果完全一致。权重和标定更新后没有命中过期缓存，撤销三个来源后图内可访问的撤销产物为零。图外副本和已训练模型仍需单独处理。
+
+- **[单目视频只做诊断和分级](docs/assets/v2_1/wild4d_admission_v21.png)。** 在 TUM 上固定保留 70% 轨迹，按原生置信度、独立质检和质检加精修筛选时，未经真值对齐的三维错误率分别为 98.51%、98.18% 和 98.15%。提高分辨率后排序反转，两种质检方案都让下游预测变差。关闭自动丢弃，使用公制三维监督前必须独立验证尺度。
+- **[标定修正先做影子验证](docs/assets/v2_1/calib_disentangle_v21.png)。** 120 段公开 CDD 数据中，1,560 次故障注入有 722 次修正通过检查，保留机动帧上的边界投影误差 P95 从 26.65 降至 0.50 像素。480 次负对照全部隔离，干净标定零改写，但有 64 次被隔离。PhysicalAI AV 返回 HTTP 401，尚未验证自然修订。
+- **[保留完整训练验证](docs/assets/v2_1/collapse_curves_v21.png)。** 1,664 份 TRELLIS.2-4B 导出结果通过校验，第三代三组 F@2% 差值区间均跨零。全量替换后漂浮碎片出现率增加 18.75 个百分点，Uni3D 覆盖率下降 7.81 个百分点。单种子下，按 100 步和 300 步选配方分别损失 5.388 和 5.653 个百分点，两种预测均未通过。
+
+[技术报告与署名](docs/TECHNICAL_REPORT_V2_1.md) · [CPU 命令和输入格式](docs/TECHNICAL_REPORT_V2_1.md#cpu-commands-and-input-formats) · [汇总数据](docs/benchmarks/v2_1/)
 
 ## v2.0.0 — 动态资产、评测指标标定、双域物理场景与四维训练配方
 
@@ -163,7 +177,7 @@ MeshForge 将多来源三维资产整理为可追溯的训练集。它检测网�
 在 POSIX 环境中使用 Python 3.10 或更高版本。第一步无需下载模型权重或安装 Blender，即可生成本地 GLB，检查执行计划，并对照源文件验证 Parquet 快照。
 
 ```sh
-git clone --branch v2.0.0 https://github.com/sjmshsh/MeshForge.git
+git clone --branch v2.1.0 https://github.com/sjmshsh/MeshForge.git
 cd MeshForge
 python3 -m venv .venv
 . .venv/bin/activate
@@ -183,9 +197,10 @@ meshforge stats outputs/demo/input.jsonl
 meshforge lakehouse outputs/demo/lake --manifest outputs/demo/input.jsonl --verify-content
 ```
 
-在同一目录接着试跑 4D 示例。两份评测记录都可在 CPU 上复算。场景规划只写初始位姿和预设轨迹，完整仿真需安装 Blender 并去掉 `--blueprint`，输出指向一个新目录。
+在同一目录用 CPU 复算两种短程配方预测和两份 4D 评测记录。预测应返回 `"valid": false`。场景规划只写初始位姿和预设轨迹，完整仿真需安装 Blender 并去掉 `--blueprint`，输出指向一个新目录。
 
 ```sh
+meshforge collapse-forecast docs/benchmarks/v2_1/collapse_curves_v21.json
 meshforge scene4d-gen ad_pedestrian_crosswalk_cutin --blueprint -o outputs/demo/crosswalk.json
 meshforge meta-eval-4d --replay docs/benchmarks/v2_0/meta_eval_4d.json
 meshforge recipe4d-eval --replay docs/benchmarks/v2_0/recipe_4d.json
@@ -321,6 +336,10 @@ SDXL-Turbo 为 Hunyuan3D-2mini 生成参考图。经减面、外观投影和表�
 
 | 命令 | 用途 |
 | :--- | :--- |
+| `wild4d-admit JSON` | 为片段和每条轨迹分级，保留所有原始观测。 |
+| `calib-revise JSON` | 用预留相机和机动帧检验共享时钟与旋转修正。 |
+| `lineage-guard JSON` | 报告跨集合候选的合并、隔离和区分结果。 |
+| `collapse-forecast JSON` | 根据完整配方得分表复算秩相关和选错配方的损失。 |
 | `dynamic4d-export GLB --rights JSON -o DIR` | 审计和清理嵌入式 GLB，导出多视角轨迹和场景流。 |
 | `meta-eval-4d --replay JSON` | 校验证据摘要，重建缺陷与评测器矩阵，复算换序结果。 |
 | `scene4d-gen ARCHETYPE -o PATH` | 运行 Bullet 和 Cycles。加 `--blueprint` 可在 CPU 上只写场景规划。 |
@@ -363,6 +382,8 @@ python -m meshforge.data.hf_export outputs/demo/run/report.jsonl outputs/demo/hf
 
 ## 复现图表
 
+以下脚本可重绘截至 v2.0 的图表。[v2.1 图表](docs/assets/v2_1/)附有汇总数据，未发布逐条观测。
+
 ```sh
 python -m pip install -e '.[dev,data]'
 python scripts/generate_v1_figures.py --output-dir outputs/v1-figures
@@ -374,12 +395,14 @@ python scripts/generate_v15_figures.py --output-dir outputs/v15-figures
 python scripts/generate_v20_figures.py --output-dir outputs/v20-figures
 ruff check .
 python -m pytest -q
-python scripts/sanitize_check.py --deep --since v1.5.0
+python scripts/sanitize_check.py --deep --since v2.0.0
 ```
 
 [公开绘图输入](docs/benchmarks/v1/README.md)包含三个种子的各项结果、汇总统计、阶段计时和选定视图，无需访问训练语料即可重绘。网格、模型权重与训练检查点需另行准备。
 
 ## 许可与引用
+
+使用数据治理与自训练实验结果时，请注明 [v2.1.0](https://github.com/sjmshsh/MeshForge/releases/tag/v2.1.0) 和[各项实验列出的来源](docs/TECHNICAL_REPORT_V2_1.md)。
 
 引用动态资产、评测器标定、物理场景或配方结果时，请注明 [v2.0.0](https://github.com/sjmshsh/MeshForge/releases/tag/v2.0.0) 和[对应数据集、作者及修改方式](docs/TECHNICAL_REPORT_V2_0.md#sources-and-changes)。
 

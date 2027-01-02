@@ -9,6 +9,7 @@ import subprocess
 import sys
 from collections import Counter
 from contextlib import contextmanager
+from dataclasses import asdict
 from pathlib import Path
 from typing import Annotated
 
@@ -925,6 +926,100 @@ def recipe4d_eval(
         if not (renders and source and model and output):
             raise ValueError("Supply --replay or --renders, --source, --model and --output")
         study.train(renders, source, model, output)
+
+
+@contextmanager
+def _audit_json(source: Path):
+    """Keep input schema errors inside the CLI error boundary."""
+    with _command_errors():
+        data = json.loads(source.read_bytes())
+        try:
+            if not isinstance(data, dict):
+                raise TypeError("Expected a JSON object")
+            yield data
+        except (TypeError, AttributeError, IndexError, OverflowError) as exc:
+            raise ValueError(f"Invalid audit input: {exc}") from exc
+
+
+@app.command("wild4d-admit")
+def wild4d_admit(source: Annotated[Path, typer.Argument(exists=True, dir_okay=False)]):
+    """Label a clip and its tracks from ClipEvidence JSON without discarding observations."""
+    import numpy as np
+
+    from meshforge.wild4d import ClipEvidence, ScaleAnchor, assess_clip
+
+    with _audit_json(source) as doc:
+        clip_id = doc.pop("clip_id")
+        anchor = doc.pop("anchor", None)
+        evidence = ClipEvidence(
+            clip_id=clip_id,
+            anchor=ScaleAnchor(**anchor) if anchor is not None else None,
+            **{k: np.asarray(v) for k, v in doc.items() if v is not None},
+        )
+        result = assess_clip(evidence)
+        _emit_json(
+            {
+                "clip_id": clip_id,
+                "clip": asdict(result.clip),
+                "tracks": [asdict(track) for track in result.tracks],
+                "salvage_potential": result.salvage_potential,
+            }
+        )
+
+
+@app.command("calib-revise")
+def calib_revise(source: Annotated[Path, typer.Argument(exists=True, dir_okay=False)]):
+    """Audit static correspondences against a reserved camera and maneuver frames in JSON."""
+    import numpy as np
+
+    from meshforge import calibration as cal
+
+    with _audit_json(source) as doc:
+        cameras = {}
+        for name, camera in doc["cameras"].items():
+            camera["lens"] = cal.CameraModel(**camera["lens"])
+            camera["ego_from_camera"] = np.asarray(camera["ego_from_camera"], dtype=float)
+            if camera.get("rectified") is not None:
+                camera["rectified"] = cal.CameraModel(**camera["rectified"])
+            if "readout" in camera:
+                camera["readout"] = cal.Readout(**camera["readout"])
+            cameras[name] = cal.CameraCalibration(**camera)
+        result = cal.diagnose_and_revise_calibration(
+            [cal.StaticFrame(**frame) for frame in doc["frames"]],
+            cameras,
+            cal.EgoTrajectory(**doc["trajectory"]),
+            holdout_camera=doc["holdout_camera"],
+            radar=[cal.RadarTargets(**group) for group in doc.get("radar", [])],
+        )
+        _emit_json(asdict(result))
+
+
+@app.command("lineage-guard")
+def lineage_guard(
+    source: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    top_k: Annotated[int, typer.Option(min=1)] = 3,
+    search: Annotated[str, typer.Option(help="Candidate search: exact or ann.")] = "exact",
+):
+    """Check train and evaluation records in JSON for cross-split derivatives."""
+    from meshforge.governance import CrossModalContaminationGuard, CrossModalRecord
+
+    with _audit_json(source) as doc:
+        train = [CrossModalRecord(**item) for item in doc["train"]]
+        evaluation = [CrossModalRecord(**item) for item in doc["evaluation"]]
+        if not train or not evaluation:
+            raise ValueError("Both splits need records")
+        guard = CrossModalContaminationGuard(top_k=top_k)
+        decisions = [asdict(d) for d in guard.scan(train, evaluation, search=search)]
+        _emit_json({"counts": Counter(d["action"] for d in decisions), "candidates": decisions})
+
+
+@app.command("collapse-forecast")
+def collapse_forecast(source: Annotated[Path, typer.Argument(exists=True, dir_okay=False)]):
+    """Test 100- and 300-step recipe rankings against 1,000-step F@2% from JSON cells."""
+    from meshforge.collapse import forecast_recipes
+
+    with _audit_json(source) as doc:
+        _emit_json(forecast_recipes(doc["cells"]))
 
 
 @app.command("prod-v1")

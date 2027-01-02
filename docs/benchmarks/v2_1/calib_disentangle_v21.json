@@ -1,0 +1,2812 @@
+{
+  "geometry": {
+    "clips": 120,
+    "lidar_returns": 35851590,
+    "min_lidar_points": 185236,
+    "max_lidar_points": 333604,
+    "matched_returns": 166839,
+    "clips_with_poles": 104,
+    "clips_with_lidar_poles": 77,
+    "classes": {
+      "lane_boundary": 118935,
+      "road_boundary": 43328,
+      "pole": 4576
+    }
+  },
+  "lenses": {
+    "paired_calibrations": 840,
+    "backward": 360,
+    "forward": 480,
+    "feature_lengths": {
+      "11": 840
+    },
+    "same_ray_count": 218400,
+    "same_ray_max_rad": 2.776641552059818e-16,
+    "opencv": {
+      "pinhole": {
+        "max_projection_error_px": 5.684341886080801e-13,
+        "max_bearing_error_rad": 4.1540741810552243e-16
+      },
+      "fisheye": {
+        "max_projection_error_px": 4.687428401686771e-13,
+        "max_bearing_error_rad": 2.7598845796204263e-14
+      },
+      "opencv_version": "5.0.0",
+      "points": 10000
+    },
+    "ftheta": {
+      "n": 218400,
+      "max_pixel_error": 3.003533314857305e-11,
+      "max_angle_rad": 3.270343024920964e-14
+    },
+    "pinhole": {
+      "n": 218400,
+      "max_pixel_error": 4.687428401686771e-13,
+      "max_angle_rad": 2.776424787817943e-16
+    }
+  },
+  "metadata": {
+    "title": "Clock and rotation audit on public CDD geometry",
+    "date": "2027-01-02",
+    "source": "https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicle-Cosmos-Drive-Dreams",
+    "revision": "b405b5dea2a4e2e014d7c77d5ea5a28e77febf56",
+    "attribution": "NVIDIA, PhysicalAI Autonomous Vehicle Cosmos Drive Dreams",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "natural_revision_diff": false,
+    "access_probe": {
+      "dataset": "https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles",
+      "file": "metadata/feature_presence.parquet",
+      "http_status": 401,
+      "error": "GatedRepo"
+    },
+    "scope": "Fault injection. Real CDD poses, lenses, maps and one compensated scan per clip. Simulated image landmarks, scan timing, shutter, noise and degraded conditions. No radar in replay.",
+    "measured": "Recorded 30 Hz pose path",
+    "modulated": "Same clips and path resampled with controlled 25 percent sinusoidal speed modulation",
+    "correction": "Add to camera time. Rotate the camera axes in ego FLU about their own centers.",
+    "boundary_count_before_after": "Number of boundary points, P95 before in pixels, P95 after in pixels for accepted trials. Groups may overlap.",
+    "scoring": "Errors conditional on revision. Unchanged and quarantined runs have no correction. Each sign and fault is a repeated trial on the same clips.",
+    "engine_commit": "534b6d1106017f0acef95c66c0f39ae4e8fded5f"
+  },
+  "measured": {
+    "clips": 120,
+    "clips_with_lidar_features": 120,
+    "correspondences_before_faults": 59580,
+    "support": {
+      "lidar_lane_boundary": 5761,
+      "lidar_road_boundary": 8210,
+      "map_lane_boundary": 21424,
+      "map_road_boundary": 21340,
+      "map_pole": 1151,
+      "lidar_pole": 1694
+    },
+    "fault_trials": {
+      "n": 1560,
+      "revise": 722,
+      "retain": 0,
+      "retract_or_quarantine": 838,
+      "reasons": {
+        "no_heldout_turn_or_braking": 715,
+        "low_excitation": 286,
+        "unidentifiable_clock_rotation": 39,
+        "uncertain_solution": 26,
+        "ambiguous_readout_direction": 58,
+        "insufficient_independent_holdout": 13
+      },
+      "abs_clock_err_ms": {
+        "n": 722,
+        "median": 0.0051696498922702006,
+        "p95": 0.0876790066552248,
+        "max": 0.3437879517036677
+      },
+      "abs_rotation_err_deg": {
+        "n": 722,
+        "median": 0.0,
+        "p95": 0.0035866355650679958,
+        "max": 0.006885076541770228
+      },
+      "abs_yaw_err_deg": {
+        "n": 722,
+        "median": 0.0,
+        "p95": 0.0014394035695959157,
+        "max": 0.006885076541770228
+      },
+      "wrong_readout_direction": 0,
+      "nonzero_clock": 445,
+      "nonzero_rotation": 331,
+      "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+      "median_trial_p95_px": {
+        "rectified_pinhole": {
+          "heldout_frames": 50.13690426215784,
+          "heldout_camera": 82.33987017393636
+        },
+        "native": {
+          "heldout_frames": 33.18715798460727,
+          "heldout_camera": 50.23266559493223
+        },
+        "time_compensated": {
+          "heldout_frames": 8.541945952290071,
+          "heldout_camera": 10.495737082512065
+        },
+        "joint": {
+          "heldout_frames": 0.4884953731261463,
+          "heldout_camera": 0.47974943495361144
+        }
+      },
+      "jacobian_condition": {
+        "n": 722,
+        "median": 3.0429848956041354,
+        "p95": 5.688465322914267,
+        "max": 9.968027361812887
+      },
+      "clips_with_any_revision": 57
+    },
+    "negative_controls": {
+      "n": 480,
+      "revise": 0,
+      "retain": 0,
+      "retract_or_quarantine": 480,
+      "reasons": {
+        "low_excitation": 260,
+        "no_heldout_turn_or_braking": 293,
+        "uncertain_solution": 8,
+        "insufficient_independent_holdout": 3,
+        "unidentifiable_clock_rotation": 122,
+        "low_snr_or_glare": 120,
+        "ambiguous_readout_direction": 60
+      }
+    },
+    "clean_controls": {
+      "n": 120,
+      "revise": 0,
+      "retain": 56,
+      "retract_or_quarantine": 64,
+      "reasons": {
+        "no_heldout_turn_or_braking": 55,
+        "low_excitation": 22,
+        "unidentifiable_clock_rotation": 3,
+        "ambiguous_readout_direction": 4,
+        "insufficient_independent_holdout": 1
+      }
+    },
+    "fault_groups": {
+      "clock": {
+        "n": 720,
+        "revise": 334,
+        "retain": 0,
+        "retract_or_quarantine": 386,
+        "reasons": {
+          "no_heldout_turn_or_braking": 330,
+          "low_excitation": 132,
+          "unidentifiable_clock_rotation": 18,
+          "uncertain_solution": 13,
+          "ambiguous_readout_direction": 26,
+          "insufficient_independent_holdout": 6
+        },
+        "abs_clock_err_ms": {
+          "n": 334,
+          "median": 0.018744816756925076,
+          "p95": 0.094571765445304,
+          "max": 0.3437879517036677
+        },
+        "abs_rotation_err_deg": {
+          "n": 334,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 334,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 334,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 58.3186850831904,
+            "heldout_camera": 89.80174953458422
+          },
+          "native": {
+            "heldout_frames": 38.38278844800854,
+            "heldout_camera": 53.50494633157125
+          },
+          "time_compensated": {
+            "heldout_frames": 17.934794446791898,
+            "heldout_camera": 19.444572664765793
+          },
+          "joint": {
+            "heldout_frames": 0.4892981679195051,
+            "heldout_camera": 0.4796274163127845
+          }
+        },
+        "jacobian_condition": {
+          "n": 334,
+          "median": 3.048315907415386,
+          "p95": 5.699092338713444,
+          "max": 9.968027361812887
+        }
+      },
+      "yaw": {
+        "n": 480,
+        "revise": 222,
+        "retain": 0,
+        "retract_or_quarantine": 258,
+        "reasons": {
+          "no_heldout_turn_or_braking": 220,
+          "low_excitation": 88,
+          "unidentifiable_clock_rotation": 12,
+          "uncertain_solution": 12,
+          "ambiguous_readout_direction": 18,
+          "insufficient_independent_holdout": 4
+        },
+        "abs_clock_err_ms": {
+          "n": 222,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_rotation_err_deg": {
+          "n": 222,
+          "median": 0.0019477097341344136,
+          "p95": 0.003896893866762592,
+          "max": 0.004284869969432789
+        },
+        "abs_yaw_err_deg": {
+          "n": 222,
+          "median": 0.0007046637203998035,
+          "p95": 0.0016660483883984133,
+          "max": 0.001965582016842715
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 0,
+        "nonzero_rotation": 222,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 47.020019474573914,
+            "heldout_camera": 72.97497484959757
+          },
+          "native": {
+            "heldout_frames": 31.365183867815745,
+            "heldout_camera": 45.21217953647829
+          },
+          "time_compensated": {
+            "heldout_frames": 5.202437280446496,
+            "heldout_camera": 5.031566134345903
+          },
+          "joint": {
+            "heldout_frames": 0.48503132614523403,
+            "heldout_camera": 0.4798031441338724
+          }
+        },
+        "jacobian_condition": {
+          "n": 222,
+          "median": 3.0405475803533095,
+          "p95": 5.678085622484671,
+          "max": 8.551413466620703
+        }
+      },
+      "pair": {
+        "n": 240,
+        "revise": 111,
+        "retain": 0,
+        "retract_or_quarantine": 129,
+        "reasons": {
+          "no_heldout_turn_or_braking": 110,
+          "low_excitation": 44,
+          "unidentifiable_clock_rotation": 6,
+          "ambiguous_readout_direction": 9,
+          "insufficient_independent_holdout": 2,
+          "uncertain_solution": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 111,
+          "median": 0.017185389641273474,
+          "p95": 0.09400569882594034,
+          "max": 0.335886153615764
+        },
+        "abs_rotation_err_deg": {
+          "n": 111,
+          "median": 0.0019349310528665798,
+          "p95": 0.004001790349707404,
+          "max": 0.006885076541770228
+        },
+        "abs_yaw_err_deg": {
+          "n": 111,
+          "median": 0.0006840590828788295,
+          "p95": 0.0016703953937753369,
+          "max": 0.006885076541770228
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 111,
+        "nonzero_rotation": 109,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 50.29950979240494,
+            "heldout_camera": 93.60121950925704
+          },
+          "native": {
+            "heldout_frames": 30.774702973643112,
+            "heldout_camera": 60.89574813885999
+          },
+          "time_compensated": {
+            "heldout_frames": 18.034167652621086,
+            "heldout_camera": 42.79957122801207
+          },
+          "joint": {
+            "heldout_frames": 0.48871816730437756,
+            "heldout_camera": 0.4821431541052682
+          }
+        },
+        "jacobian_condition": {
+          "n": 111,
+          "median": 3.0485866337283496,
+          "p95": 5.67575511442896,
+          "max": 9.019242699670448
+        },
+        "left_view_rms_fraction_of_clock_only": {
+          "n": 111,
+          "median": 0.6586667990389272,
+          "p95": 0.8804628777739844,
+          "max": 0.9991276848779562
+        },
+        "both_nonzero": 109,
+        "strong_cancellation_at_least_50pct": {
+          "n": 10,
+          "revise": 10,
+          "retain": 0,
+          "retract_or_quarantine": 0,
+          "reasons": {},
+          "abs_clock_err_ms": {
+            "n": 10,
+            "median": 0.013814461590694549,
+            "p95": 0.04734787612174358,
+            "max": 0.048325243063516155
+          },
+          "abs_rotation_err_deg": {
+            "n": 10,
+            "median": 0.0023827979888655436,
+            "p95": 0.004310063669379035,
+            "max": 0.004561408187179546
+          },
+          "abs_yaw_err_deg": {
+            "n": 10,
+            "median": 0.0009650580390655472,
+            "p95": 0.0012950291182564438,
+            "max": 0.0013112303685578475
+          },
+          "wrong_readout_direction": 0,
+          "nonzero_clock": 10,
+          "nonzero_rotation": 10,
+          "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+          "median_trial_p95_px": {
+            "rectified_pinhole": {
+              "heldout_frames": 40.57994545619843,
+              "heldout_camera": 86.96199372284747
+            },
+            "native": {
+              "heldout_frames": 23.796427702653013,
+              "heldout_camera": 35.373926177312924
+            },
+            "time_compensated": {
+              "heldout_frames": 13.112248213891338,
+              "heldout_camera": 18.239257581819494
+            },
+            "joint": {
+              "heldout_frames": 0.5026234264752886,
+              "heldout_camera": 0.4761060351912851
+            }
+          },
+          "jacobian_condition": {
+            "n": 10,
+            "median": 2.884989574438534,
+            "p95": 8.61017517813657,
+            "max": 9.019242699670448
+          }
+        }
+      },
+      "reverse": {
+        "n": 120,
+        "revise": 55,
+        "retain": 0,
+        "retract_or_quarantine": 65,
+        "reasons": {
+          "no_heldout_turn_or_braking": 55,
+          "low_excitation": 22,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 5,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 55,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_rotation_err_deg": {
+          "n": 55,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 55,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 0,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 38.84436212174506,
+            "heldout_camera": 59.592660081117685
+          },
+          "native": {
+            "heldout_frames": 27.210373662956407,
+            "heldout_camera": 38.08263046964023
+          },
+          "time_compensated": {
+            "heldout_frames": 9.930361148130114,
+            "heldout_camera": 13.7855980156031
+          },
+          "joint": {
+            "heldout_frames": 0.48658137652413413,
+            "heldout_camera": 0.4802908290752498
+          }
+        },
+        "jacobian_condition": {
+          "n": 55,
+          "median": 3.041981569502234,
+          "p95": 5.597447143956501,
+          "max": 8.314162640159688
+        }
+      }
+    },
+    "by_case": {
+      "clean": {
+        "n": 120,
+        "revise": 0,
+        "retain": 56,
+        "retract_or_quarantine": 64,
+        "reasons": {
+          "no_heldout_turn_or_braking": 55,
+          "low_excitation": 22,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 4,
+          "insufficient_independent_holdout": 1
+        }
+      },
+      "clock_-50ms": {
+        "n": 120,
+        "revise": 55,
+        "retain": 0,
+        "retract_or_quarantine": 65,
+        "reasons": {
+          "no_heldout_turn_or_braking": 55,
+          "low_excitation": 22,
+          "unidentifiable_clock_rotation": 3,
+          "uncertain_solution": 5,
+          "ambiguous_readout_direction": 5,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 55,
+          "median": 0.01983256386792931,
+          "p95": 0.0913742527401858,
+          "max": 0.19940273426544053
+        },
+        "abs_rotation_err_deg": {
+          "n": 55,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 55,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 55,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 62.96752304266317,
+            "heldout_camera": 103.83890014720683
+          },
+          "native": {
+            "heldout_frames": 41.08961584415962,
+            "heldout_camera": 66.56770889612294
+          },
+          "time_compensated": {
+            "heldout_frames": 52.41127350671073,
+            "heldout_camera": 69.19098485939898
+          },
+          "joint": {
+            "heldout_frames": 0.48909108724155387,
+            "heldout_camera": 0.4797328172113968
+          }
+        },
+        "jacobian_condition": {
+          "n": 55,
+          "median": 3.1027940533639145,
+          "p95": 5.598379770459215,
+          "max": 7.517385809752871
+        }
+      },
+      "clock_-20ms": {
+        "n": 120,
+        "revise": 55,
+        "retain": 0,
+        "retract_or_quarantine": 65,
+        "reasons": {
+          "no_heldout_turn_or_braking": 55,
+          "low_excitation": 22,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 5,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 55,
+          "median": 0.02055173965647583,
+          "p95": 0.09115219964690693,
+          "max": 0.2083654248513227
+        },
+        "abs_rotation_err_deg": {
+          "n": 55,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 55,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 55,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 37.26732792758265,
+            "heldout_camera": 64.0392479508419
+          },
+          "native": {
+            "heldout_frames": 21.212346336218605,
+            "heldout_camera": 39.277680213850395
+          },
+          "time_compensated": {
+            "heldout_frames": 21.213235479157593,
+            "heldout_camera": 27.795904414662807
+          },
+          "joint": {
+            "heldout_frames": 0.48921335830417406,
+            "heldout_camera": 0.47973927984314435
+          }
+        },
+        "jacobian_condition": {
+          "n": 55,
+          "median": 3.0522687034567895,
+          "p95": 5.602253372699279,
+          "max": 8.076897220114379
+        }
+      },
+      "clock_-5ms": {
+        "n": 120,
+        "revise": 55,
+        "retain": 0,
+        "retract_or_quarantine": 65,
+        "reasons": {
+          "no_heldout_turn_or_braking": 55,
+          "low_excitation": 22,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 5,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 55,
+          "median": 0.019388875807513806,
+          "p95": 0.09018946806374649,
+          "max": 0.21178626492405073
+        },
+        "abs_rotation_err_deg": {
+          "n": 55,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 55,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 55,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 43.17283791370128,
+            "heldout_camera": 63.431134593972644
+          },
+          "native": {
+            "heldout_frames": 27.657807132651406,
+            "heldout_camera": 40.893079635191064
+          },
+          "time_compensated": {
+            "heldout_frames": 5.335493701772149,
+            "heldout_camera": 7.2122125475776055
+          },
+          "joint": {
+            "heldout_frames": 0.4892894510867407,
+            "heldout_camera": 0.4795857519463748
+          }
+        },
+        "jacobian_condition": {
+          "n": 55,
+          "median": 3.0414697125741244,
+          "p95": 5.590531562427495,
+          "max": 8.416890756949634
+        }
+      },
+      "clock_+5ms": {
+        "n": 120,
+        "revise": 56,
+        "retain": 0,
+        "retract_or_quarantine": 64,
+        "reasons": {
+          "no_heldout_turn_or_braking": 55,
+          "low_excitation": 22,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 4,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 56,
+          "median": 0.018467703877096397,
+          "p95": 0.1069097148729663,
+          "max": 0.3437879517036677
+        },
+        "abs_rotation_err_deg": {
+          "n": 56,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 56,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 56,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 48.66738166216541,
+            "heldout_camera": 78.09631596735335
+          },
+          "native": {
+            "heldout_frames": 33.779724536929706,
+            "heldout_camera": 46.15205505730577
+          },
+          "time_compensated": {
+            "heldout_frames": 5.562102786638122,
+            "heldout_camera": 7.24595612963785
+          },
+          "joint": {
+            "heldout_frames": 0.48925105137443203,
+            "heldout_camera": 0.4789678351628235
+          }
+        },
+        "jacobian_condition": {
+          "n": 56,
+          "median": 3.0416913706399344,
+          "p95": 6.130341530376814,
+          "max": 8.66182900707895
+        }
+      },
+      "clock_+20ms": {
+        "n": 120,
+        "revise": 56,
+        "retain": 0,
+        "retract_or_quarantine": 64,
+        "reasons": {
+          "no_heldout_turn_or_braking": 55,
+          "low_excitation": 22,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 4,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 56,
+          "median": 0.01688122733589026,
+          "p95": 0.10464847503653463,
+          "max": 0.3358879178529328
+        },
+        "abs_rotation_err_deg": {
+          "n": 56,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 56,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 56,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 67.08015883110033,
+            "heldout_camera": 100.76952741895713
+          },
+          "native": {
+            "heldout_frames": 52.3933959207896,
+            "heldout_camera": 61.31960813632668
+          },
+          "time_compensated": {
+            "heldout_frames": 22.537074136111734,
+            "heldout_camera": 30.292301877949107
+          },
+          "joint": {
+            "heldout_frames": 0.48940686988297505,
+            "heldout_camera": 0.47869188617442743
+          }
+        },
+        "jacobian_condition": {
+          "n": 56,
+          "median": 3.0399947094310473,
+          "p95": 6.108599127314748,
+          "max": 9.05621322811621
+        }
+      },
+      "clock_+50ms": {
+        "n": 120,
+        "revise": 57,
+        "retain": 0,
+        "retract_or_quarantine": 63,
+        "reasons": {
+          "no_heldout_turn_or_braking": 55,
+          "low_excitation": 22,
+          "unidentifiable_clock_rotation": 3,
+          "uncertain_solution": 8,
+          "ambiguous_readout_direction": 3,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 57,
+          "median": 0.014134151278078377,
+          "p95": 0.10059253325724435,
+          "max": 0.34247470275591496
+        },
+        "abs_rotation_err_deg": {
+          "n": 57,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 57,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 57,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 114.68419691065114,
+            "heldout_camera": 155.31244716289714
+          },
+          "native": {
+            "heldout_frames": 77.22859151293943,
+            "heldout_camera": 104.63133758154908
+          },
+          "time_compensated": {
+            "heldout_frames": 57.10263027087214,
+            "heldout_camera": 80.40500137269635
+          },
+          "joint": {
+            "heldout_frames": 0.4893477218722639,
+            "heldout_camera": 0.48014955917964
+          }
+        },
+        "jacobian_condition": {
+          "n": 57,
+          "median": 3.054188701172278,
+          "p95": 6.084590943167401,
+          "max": 9.968027361812887
+        }
+      },
+      "yaw_-0.5deg": {
+        "n": 120,
+        "revise": 55,
+        "retain": 0,
+        "retract_or_quarantine": 65,
+        "reasons": {
+          "no_heldout_turn_or_braking": 55,
+          "low_excitation": 22,
+          "unidentifiable_clock_rotation": 3,
+          "uncertain_solution": 5,
+          "ambiguous_readout_direction": 5,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 55,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_rotation_err_deg": {
+          "n": 55,
+          "median": 0.001946467595592853,
+          "p95": 0.00388176531204882,
+          "max": 0.004284869969432789
+        },
+        "abs_yaw_err_deg": {
+          "n": 55,
+          "median": 0.0007049028204832442,
+          "p95": 0.0016648912315042896,
+          "max": 0.001965582016842715
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 0,
+        "nonzero_rotation": 55,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 55.725616028426785,
+            "heldout_camera": 61.59193478327899
+          },
+          "native": {
+            "heldout_frames": 36.34489755007508,
+            "heldout_camera": 38.39828556717843
+          },
+          "time_compensated": {
+            "heldout_frames": 8.439877961751195,
+            "heldout_camera": 8.355229400099212
+          },
+          "joint": {
+            "heldout_frames": 0.4850297761799303,
+            "heldout_camera": 0.47979326949812073
+          }
+        },
+        "jacobian_condition": {
+          "n": 55,
+          "median": 3.03628796291985,
+          "p95": 5.580121519530704,
+          "max": 8.551413466620703
+        }
+      },
+      "yaw_-0.1deg": {
+        "n": 120,
+        "revise": 55,
+        "retain": 0,
+        "retract_or_quarantine": 65,
+        "reasons": {
+          "no_heldout_turn_or_braking": 55,
+          "low_excitation": 22,
+          "unidentifiable_clock_rotation": 3,
+          "uncertain_solution": 1,
+          "ambiguous_readout_direction": 5,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 55,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_rotation_err_deg": {
+          "n": 55,
+          "median": 0.0019489518726759742,
+          "p95": 0.003883828055009294,
+          "max": 0.004280655118735004
+        },
+        "abs_yaw_err_deg": {
+          "n": 55,
+          "median": 0.0007047830548151807,
+          "p95": 0.0016654322670535849,
+          "max": 0.001965371160784088
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 0,
+        "nonzero_rotation": 55,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 44.89298824755035,
+            "heldout_camera": 68.82987949212365
+          },
+          "native": {
+            "heldout_frames": 30.746545830376803,
+            "heldout_camera": 44.707299305246686
+          },
+          "time_compensated": {
+            "heldout_frames": 1.940327628117286,
+            "heldout_camera": 1.92476468077012
+          },
+          "joint": {
+            "heldout_frames": 0.4850328761105377,
+            "heldout_camera": 0.479813018769624
+          }
+        },
+        "jacobian_condition": {
+          "n": 55,
+          "median": 3.038450578282341,
+          "p95": 5.583540395224061,
+          "max": 8.540288959725459
+        }
+      },
+      "yaw_+0.1deg": {
+        "n": 120,
+        "revise": 56,
+        "retain": 0,
+        "retract_or_quarantine": 64,
+        "reasons": {
+          "no_heldout_turn_or_braking": 55,
+          "low_excitation": 22,
+          "unidentifiable_clock_rotation": 3,
+          "uncertain_solution": 1,
+          "ambiguous_readout_direction": 4,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 56,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_rotation_err_deg": {
+          "n": 56,
+          "median": 0.0018914767720637528,
+          "p95": 0.003883795731103784,
+          "max": 0.004278494583191902
+        },
+        "abs_yaw_err_deg": {
+          "n": 56,
+          "median": 0.0006755721627501807,
+          "p95": 0.0016656569570402228,
+          "max": 0.001965274925500693
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 0,
+        "nonzero_rotation": 56,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 42.40033478701092,
+            "heldout_camera": 73.6495926564512
+          },
+          "native": {
+            "heldout_frames": 30.824413539489104,
+            "heldout_camera": 44.62405043699529
+          },
+          "time_compensated": {
+            "heldout_frames": 1.9297571073774575,
+            "heldout_camera": 1.912778429562084
+          },
+          "joint": {
+            "heldout_frames": 0.48288846559532794,
+            "heldout_camera": 0.4790834106894136
+          }
+        },
+        "jacobian_condition": {
+          "n": 56,
+          "median": 3.0426938292773533,
+          "p95": 6.136589733404205,
+          "max": 8.534668676150625
+        }
+      },
+      "yaw_+0.5deg": {
+        "n": 120,
+        "revise": 56,
+        "retain": 0,
+        "retract_or_quarantine": 64,
+        "reasons": {
+          "no_heldout_turn_or_braking": 55,
+          "low_excitation": 22,
+          "unidentifiable_clock_rotation": 3,
+          "uncertain_solution": 5,
+          "ambiguous_readout_direction": 4,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 56,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_rotation_err_deg": {
+          "n": 56,
+          "median": 0.001893150105461458,
+          "p95": 0.00388584251762854,
+          "max": 0.00427422141702457
+        },
+        "abs_yaw_err_deg": {
+          "n": 56,
+          "median": 0.0006753843642986479,
+          "p95": 0.0016662234824609268,
+          "max": 0.0019650845799009664
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 0,
+        "nonzero_rotation": 56,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 42.188951677311834,
+            "heldout_camera": 84.5453931761017
+          },
+          "native": {
+            "heldout_frames": 29.526266922579104,
+            "heldout_camera": 49.72566783139353
+          },
+          "time_compensated": {
+            "heldout_frames": 8.441565698814346,
+            "heldout_camera": 8.338297754076862
+          },
+          "joint": {
+            "heldout_frames": 0.48288576123226634,
+            "heldout_camera": 0.4790960311895703
+          }
+        },
+        "jacobian_condition": {
+          "n": 56,
+          "median": 3.0444792711386723,
+          "p95": 6.138121516728175,
+          "max": 8.523306281782636
+        }
+      },
+      "reverse": {
+        "n": 120,
+        "revise": 55,
+        "retain": 0,
+        "retract_or_quarantine": 65,
+        "reasons": {
+          "no_heldout_turn_or_braking": 55,
+          "low_excitation": 22,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 5,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 55,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_rotation_err_deg": {
+          "n": 55,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 55,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 0,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 38.84436212174506,
+            "heldout_camera": 59.592660081117685
+          },
+          "native": {
+            "heldout_frames": 27.210373662956407,
+            "heldout_camera": 38.08263046964023
+          },
+          "time_compensated": {
+            "heldout_frames": 9.930361148130114,
+            "heldout_camera": 13.7855980156031
+          },
+          "joint": {
+            "heldout_frames": 0.48658137652413413,
+            "heldout_camera": 0.4802908290752498
+          }
+        },
+        "jacobian_condition": {
+          "n": 55,
+          "median": 3.041981569502234,
+          "p95": 5.597447143956501,
+          "max": 8.314162640159688
+        }
+      },
+      "pair_-20ms": {
+        "n": 120,
+        "revise": 55,
+        "retain": 0,
+        "retract_or_quarantine": 65,
+        "reasons": {
+          "no_heldout_turn_or_braking": 55,
+          "low_excitation": 22,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 5,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 55,
+          "median": 0.020520995947403975,
+          "p95": 0.09115258258726795,
+          "max": 0.20838399939292174
+        },
+        "abs_rotation_err_deg": {
+          "n": 55,
+          "median": 0.0019349310528665798,
+          "p95": 0.004042549523459245,
+          "max": 0.006128843549118035
+        },
+        "abs_yaw_err_deg": {
+          "n": 55,
+          "median": 0.0006868231752895637,
+          "p95": 0.0016447204912880763,
+          "max": 0.006128843549118035
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 55,
+        "nonzero_rotation": 54,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 43.308223170166734,
+            "heldout_camera": 79.13316537923328
+          },
+          "native": {
+            "heldout_frames": 25.015471851044758,
+            "heldout_camera": 44.77745756142431
+          },
+          "time_compensated": {
+            "heldout_frames": 18.076744158060116,
+            "heldout_camera": 42.79957122801207
+          },
+          "joint": {
+            "heldout_frames": 0.48906471937788737,
+            "heldout_camera": 0.4834140093198325
+          }
+        },
+        "jacobian_condition": {
+          "n": 55,
+          "median": 3.0485866337283496,
+          "p95": 5.59321667382746,
+          "max": 8.1102037629285
+        }
+      },
+      "pair_+20ms": {
+        "n": 120,
+        "revise": 56,
+        "retain": 0,
+        "retract_or_quarantine": 64,
+        "reasons": {
+          "no_heldout_turn_or_braking": 55,
+          "low_excitation": 22,
+          "unidentifiable_clock_rotation": 3,
+          "uncertain_solution": 1,
+          "ambiguous_readout_direction": 4,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 56,
+          "median": 0.016915107181617373,
+          "p95": 0.1046254674499929,
+          "max": 0.335886153615764
+        },
+        "abs_rotation_err_deg": {
+          "n": 56,
+          "median": 0.0019018711650063565,
+          "p95": 0.0038811597591558336,
+          "max": 0.006885076541770228
+        },
+        "abs_yaw_err_deg": {
+          "n": 56,
+          "median": 0.0006388832981570891,
+          "p95": 0.0016735543032342926,
+          "max": 0.006885076541770228
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 56,
+        "nonzero_rotation": 55,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 57.01854017910567,
+            "heldout_camera": 117.22250288700559
+          },
+          "native": {
+            "heldout_frames": 41.87590809411158,
+            "heldout_camera": 71.4743369206112
+          },
+          "time_compensated": {
+            "heldout_frames": 17.977750650566268,
+            "heldout_camera": 41.27130384520285
+          },
+          "joint": {
+            "heldout_frames": 0.48844119699653715,
+            "heldout_camera": 0.48175287157763713
+          }
+        },
+        "jacobian_condition": {
+          "n": 56,
+          "median": 3.04330930269984,
+          "p95": 6.114979009873525,
+          "max": 9.019242699670448
+        }
+      },
+      "straight": {
+        "n": 120,
+        "revise": 0,
+        "retain": 0,
+        "retract_or_quarantine": 120,
+        "reasons": {
+          "low_excitation": 119,
+          "no_heldout_turn_or_braking": 119,
+          "uncertain_solution": 5,
+          "insufficient_independent_holdout": 1
+        }
+      },
+      "stationary": {
+        "n": 120,
+        "revise": 0,
+        "retain": 0,
+        "retract_or_quarantine": 120,
+        "reasons": {
+          "low_excitation": 119,
+          "no_heldout_turn_or_braking": 119,
+          "unidentifiable_clock_rotation": 119,
+          "insufficient_independent_holdout": 1
+        }
+      },
+      "glare": {
+        "n": 120,
+        "revise": 0,
+        "retain": 0,
+        "retract_or_quarantine": 120,
+        "reasons": {
+          "low_snr_or_glare": 120
+        }
+      },
+      "unflagged_noise": {
+        "n": 120,
+        "revise": 0,
+        "retain": 0,
+        "retract_or_quarantine": 120,
+        "reasons": {
+          "ambiguous_readout_direction": 60,
+          "no_heldout_turn_or_braking": 55,
+          "low_excitation": 22,
+          "unidentifiable_clock_rotation": 3,
+          "uncertain_solution": 3,
+          "insufficient_independent_holdout": 1
+        }
+      }
+    },
+    "boundary_only": {
+      "groups": {
+        "maneuvers": {
+          "points": 36764,
+          "trials": 722,
+          "before_p95_px": 26.64774423503384,
+          "after_p95_px": 0.5000591783814444
+        },
+        "turn": {
+          "points": 25870,
+          "trials": 533,
+          "before_p95_px": 28.341617059753673,
+          "after_p95_px": 0.49276421855257335
+        },
+        "camera": {
+          "points": 108816,
+          "trials": 722,
+          "before_p95_px": 51.907221002269125,
+          "after_p95_px": 0.4902184606281692
+        },
+        "braking": {
+          "points": 12233,
+          "trials": 280,
+          "before_p95_px": 22.259687572080956,
+          "after_p95_px": 0.5144012875631996
+        }
+      },
+      "modes": {
+        "clock": {
+          "maneuvers": {
+            "points": 17006,
+            "trials": 334,
+            "before_p95_px": 40.77903930282872,
+            "after_p95_px": 0.498009362391386
+          },
+          "turn": {
+            "points": 11940,
+            "trials": 246,
+            "before_p95_px": 42.63087072124585,
+            "after_p95_px": 0.4904914448076652
+          },
+          "camera": {
+            "points": 50349,
+            "trials": 334,
+            "before_p95_px": 69.05022765540006,
+            "after_p95_px": 0.48883906416153555
+          },
+          "braking": {
+            "points": 5684,
+            "trials": 130,
+            "before_p95_px": 34.0284667665477,
+            "after_p95_px": 0.5177150265758785
+          }
+        },
+        "yaw": {
+          "maneuvers": {
+            "points": 11300,
+            "trials": 222,
+            "before_p95_px": 8.382834187002928,
+            "after_p95_px": 0.49973967018357246
+          },
+          "turn": {
+            "points": 7960,
+            "trials": 164,
+            "before_p95_px": 8.379888599574612,
+            "after_p95_px": 0.49366122271796425
+          },
+          "camera": {
+            "points": 33454,
+            "trials": 222,
+            "before_p95_px": 8.254341311177297,
+            "after_p95_px": 0.49125217417429146
+          },
+          "braking": {
+            "points": 3752,
+            "trials": 86,
+            "before_p95_px": 8.388995466870373,
+            "after_p95_px": 0.5091125741745129
+          }
+        },
+        "reverse": {
+          "maneuvers": {
+            "points": 2808,
+            "trials": 55,
+            "before_p95_px": 12.79487914409142,
+            "after_p95_px": 0.49422174675523023
+          },
+          "turn": {
+            "points": 1990,
+            "trials": 41,
+            "before_p95_px": 13.90149746149017,
+            "after_p95_px": 0.4905150627452108
+          },
+          "camera": {
+            "points": 8286,
+            "trials": 55,
+            "before_p95_px": 22.712663758884073,
+            "after_p95_px": 0.4887184150976988
+          },
+          "braking": {
+            "points": 921,
+            "trials": 21,
+            "before_p95_px": 10.49272798738024,
+            "after_p95_px": 0.5183128528550527
+          }
+        },
+        "pair": {
+          "maneuvers": {
+            "points": 5650,
+            "trials": 111,
+            "before_p95_px": 22.17667962400762,
+            "after_p95_px": 0.5031828589565234
+          },
+          "turn": {
+            "points": 3980,
+            "trials": 82,
+            "before_p95_px": 22.732298840770948,
+            "after_p95_px": 0.4996182724959641
+          },
+          "camera": {
+            "points": 16727,
+            "trials": 111,
+            "before_p95_px": 61.28142776813872,
+            "after_p95_px": 0.49377295180263886
+          },
+          "braking": {
+            "points": 1876,
+            "trials": 43,
+            "before_p95_px": 20.72155965945552,
+            "after_p95_px": 0.5097668060369215
+          }
+        }
+      }
+    }
+  },
+  "modulated": {
+    "clips": 120,
+    "clips_with_lidar_features": 120,
+    "correspondences_before_faults": 59612,
+    "support": {
+      "lidar_road_boundary": 8778,
+      "lidar_lane_boundary": 6157,
+      "map_lane_boundary": 20895,
+      "map_road_boundary": 20975,
+      "map_pole": 1109,
+      "lidar_pole": 1698
+    },
+    "fault_trials": {
+      "n": 1560,
+      "revise": 1427,
+      "retain": 0,
+      "retract_or_quarantine": 133,
+      "reasons": {
+        "low_excitation": 39,
+        "no_heldout_turn_or_braking": 78,
+        "unidentifiable_clock_rotation": 39,
+        "ambiguous_readout_direction": 42,
+        "insufficient_independent_holdout": 13,
+        "uncertain_solution": 6
+      },
+      "abs_clock_err_ms": {
+        "n": 1427,
+        "median": 0.007012934882482114,
+        "p95": 0.06697031182667601,
+        "max": 0.4222725100474669
+      },
+      "abs_rotation_err_deg": {
+        "n": 1427,
+        "median": 0.0,
+        "p95": 0.0026832297205479716,
+        "max": 0.009102682084013108
+      },
+      "abs_yaw_err_deg": {
+        "n": 1427,
+        "median": 0.0,
+        "p95": 0.0015931440119331037,
+        "max": 0.009102682084013108
+      },
+      "wrong_readout_direction": 0,
+      "nonzero_clock": 879,
+      "nonzero_rotation": 657,
+      "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+      "median_trial_p95_px": {
+        "rectified_pinhole": {
+          "heldout_frames": 53.88968499413554,
+          "heldout_camera": 87.3362656902048
+        },
+        "native": {
+          "heldout_frames": 37.95980932086627,
+          "heldout_camera": 52.005614276280184
+        },
+        "time_compensated": {
+          "heldout_frames": 8.650375989786673,
+          "heldout_camera": 12.014933999348393
+        },
+        "joint": {
+          "heldout_frames": 0.47929101585638856,
+          "heldout_camera": 0.48690380777404013
+        }
+      },
+      "jacobian_condition": {
+        "n": 1427,
+        "median": 3.2501795656493004,
+        "p95": 6.0301583035170845,
+        "max": 10.180212989105748
+      },
+      "clips_with_any_revision": 110
+    },
+    "negative_controls": {
+      "n": 480,
+      "revise": 0,
+      "retain": 0,
+      "retract_or_quarantine": 480,
+      "reasons": {
+        "low_excitation": 241,
+        "no_heldout_turn_or_braking": 244,
+        "uncertain_solution": 6,
+        "insufficient_independent_holdout": 3,
+        "unidentifiable_clock_rotation": 122,
+        "low_snr_or_glare": 120,
+        "ambiguous_readout_direction": 113
+      }
+    },
+    "clean_controls": {
+      "n": 120,
+      "revise": 0,
+      "retain": 110,
+      "retract_or_quarantine": 10,
+      "reasons": {
+        "low_excitation": 3,
+        "no_heldout_turn_or_braking": 6,
+        "unidentifiable_clock_rotation": 3,
+        "ambiguous_readout_direction": 3,
+        "insufficient_independent_holdout": 1
+      }
+    },
+    "fault_groups": {
+      "clock": {
+        "n": 720,
+        "revise": 659,
+        "retain": 0,
+        "retract_or_quarantine": 61,
+        "reasons": {
+          "low_excitation": 18,
+          "no_heldout_turn_or_braking": 36,
+          "unidentifiable_clock_rotation": 18,
+          "ambiguous_readout_direction": 19,
+          "insufficient_independent_holdout": 6
+        },
+        "abs_clock_err_ms": {
+          "n": 659,
+          "median": 0.01789467580910653,
+          "p95": 0.08305751695098468,
+          "max": 0.42227130646264044
+        },
+        "abs_rotation_err_deg": {
+          "n": 659,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 659,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 659,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 61.14145169688886,
+            "heldout_camera": 95.37609613027126
+          },
+          "native": {
+            "heldout_frames": 41.833937199530006,
+            "heldout_camera": 56.745569675753785
+          },
+          "time_compensated": {
+            "heldout_frames": 19.27135384240221,
+            "heldout_camera": 23.538031402346483
+          },
+          "joint": {
+            "heldout_frames": 0.4773742432402923,
+            "heldout_camera": 0.4858181389987912
+          }
+        },
+        "jacobian_condition": {
+          "n": 659,
+          "median": 3.2495955337805675,
+          "p95": 6.023669274236168,
+          "max": 10.180212989105748
+        }
+      },
+      "yaw": {
+        "n": 480,
+        "revise": 440,
+        "retain": 0,
+        "retract_or_quarantine": 40,
+        "reasons": {
+          "low_excitation": 12,
+          "no_heldout_turn_or_braking": 24,
+          "unidentifiable_clock_rotation": 12,
+          "ambiguous_readout_direction": 12,
+          "uncertain_solution": 6,
+          "insufficient_independent_holdout": 4
+        },
+        "abs_clock_err_ms": {
+          "n": 440,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_rotation_err_deg": {
+          "n": 440,
+          "median": 0.0016919494734582866,
+          "p95": 0.002960098663955812,
+          "max": 0.005465778046188165
+        },
+        "abs_yaw_err_deg": {
+          "n": 440,
+          "median": 0.0006654573882204709,
+          "p95": 0.0021721689174991157,
+          "max": 0.002717567282549127
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 0,
+        "nonzero_rotation": 440,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 49.71334087327136,
+            "heldout_camera": 77.97701491761404
+          },
+          "native": {
+            "heldout_frames": 35.209338235502955,
+            "heldout_camera": 45.67265518678053
+          },
+          "time_compensated": {
+            "heldout_frames": 5.206408713880223,
+            "heldout_camera": 5.024640478630094
+          },
+          "joint": {
+            "heldout_frames": 0.48076739220663456,
+            "heldout_camera": 0.48655690784866756
+          }
+        },
+        "jacobian_condition": {
+          "n": 440,
+          "median": 3.2475260502159475,
+          "p95": 6.038633576811771,
+          "max": 8.551008699646058
+        }
+      },
+      "pair": {
+        "n": 240,
+        "revise": 220,
+        "retain": 0,
+        "retract_or_quarantine": 20,
+        "reasons": {
+          "low_excitation": 6,
+          "no_heldout_turn_or_braking": 12,
+          "unidentifiable_clock_rotation": 6,
+          "ambiguous_readout_direction": 6,
+          "insufficient_independent_holdout": 2
+        },
+        "abs_clock_err_ms": {
+          "n": 220,
+          "median": 0.017881783400328644,
+          "p95": 0.0819247788529151,
+          "max": 0.4222725100474669
+        },
+        "abs_rotation_err_deg": {
+          "n": 220,
+          "median": 0.001698281632514782,
+          "p95": 0.0029094974842982036,
+          "max": 0.009102682084013108
+        },
+        "abs_yaw_err_deg": {
+          "n": 220,
+          "median": 0.0006533352073952448,
+          "p95": 0.00215338591267043,
+          "max": 0.009102682084013108
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 220,
+        "nonzero_rotation": 217,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 52.07457286155811,
+            "heldout_camera": 100.78936814953352
+          },
+          "native": {
+            "heldout_frames": 35.53533097753852,
+            "heldout_camera": 64.5576272097909
+          },
+          "time_compensated": {
+            "heldout_frames": 18.144876202200507,
+            "heldout_camera": 43.07649248953015
+          },
+          "joint": {
+            "heldout_frames": 0.4804274297125453,
+            "heldout_camera": 0.49196161471120614
+          }
+        },
+        "jacobian_condition": {
+          "n": 220,
+          "median": 3.259964441018108,
+          "p95": 5.982423144823195,
+          "max": 9.083332009881866
+        },
+        "left_view_rms_fraction_of_clock_only": {
+          "n": 220,
+          "median": 0.6571299746210714,
+          "p95": 0.7657243343009921,
+          "max": 0.9999061083555454
+        },
+        "both_nonzero": 217,
+        "strong_cancellation_at_least_50pct": {
+          "n": 4,
+          "revise": 4,
+          "retain": 0,
+          "retract_or_quarantine": 0,
+          "reasons": {},
+          "abs_clock_err_ms": {
+            "n": 4,
+            "median": 0.012761669742104687,
+            "p95": 0.01845899505193831,
+            "max": 0.01864584583967499
+          },
+          "abs_rotation_err_deg": {
+            "n": 4,
+            "median": 0.0029568466662814783,
+            "p95": 0.003282456502798658,
+            "max": 0.003314845133472104
+          },
+          "abs_yaw_err_deg": {
+            "n": 4,
+            "median": 0.000802106599635033,
+            "p95": 0.0011319136143560448,
+            "max": 0.001133641720671541
+          },
+          "wrong_readout_direction": 0,
+          "nonzero_clock": 4,
+          "nonzero_rotation": 4,
+          "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+          "median_trial_p95_px": {
+            "rectified_pinhole": {
+              "heldout_frames": 114.69104624658016,
+              "heldout_camera": 182.8598191962364
+            },
+            "native": {
+              "heldout_frames": 57.66348568303157,
+              "heldout_camera": 114.85755279868604
+            },
+            "time_compensated": {
+              "heldout_frames": 39.67788597583585,
+              "heldout_camera": 64.83307207796769
+            },
+            "joint": {
+              "heldout_frames": 0.4771303272495971,
+              "heldout_camera": 0.4856916244828614
+            }
+          },
+          "jacobian_condition": {
+            "n": 4,
+            "median": 6.264699166638526,
+            "p95": 8.933854409917934,
+            "max": 9.083332009881866
+          }
+        }
+      },
+      "reverse": {
+        "n": 120,
+        "revise": 108,
+        "retain": 0,
+        "retract_or_quarantine": 12,
+        "reasons": {
+          "low_excitation": 3,
+          "no_heldout_turn_or_braking": 6,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 5,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 108,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_rotation_err_deg": {
+          "n": 108,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 108,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 0,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 43.786793525068035,
+            "heldout_camera": 70.04438364812233
+          },
+          "native": {
+            "heldout_frames": 31.54478569033145,
+            "heldout_camera": 42.09111542249422
+          },
+          "time_compensated": {
+            "heldout_frames": 10.808274994098156,
+            "heldout_camera": 14.943423942467584
+          },
+          "joint": {
+            "heldout_frames": 0.4782810572896452,
+            "heldout_camera": 0.48456600903752806
+          }
+        },
+        "jacobian_condition": {
+          "n": 108,
+          "median": 3.2412829705470116,
+          "p95": 5.700353234879023,
+          "max": 8.301552039048861
+        }
+      }
+    },
+    "by_case": {
+      "clean": {
+        "n": 120,
+        "revise": 0,
+        "retain": 110,
+        "retract_or_quarantine": 10,
+        "reasons": {
+          "low_excitation": 3,
+          "no_heldout_turn_or_braking": 6,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 3,
+          "insufficient_independent_holdout": 1
+        }
+      },
+      "clock_-50ms": {
+        "n": 120,
+        "revise": 109,
+        "retain": 0,
+        "retract_or_quarantine": 11,
+        "reasons": {
+          "low_excitation": 3,
+          "no_heldout_turn_or_braking": 6,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 4,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 109,
+          "median": 0.01983566790174507,
+          "p95": 0.07237245326263204,
+          "max": 0.23659183744232593
+        },
+        "abs_rotation_err_deg": {
+          "n": 109,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 109,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 109,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 68.39294327067884,
+            "heldout_camera": 113.96956473264163
+          },
+          "native": {
+            "heldout_frames": 51.55081423213815,
+            "heldout_camera": 69.5363010615283
+          },
+          "time_compensated": {
+            "heldout_frames": 53.968716763265164,
+            "heldout_camera": 72.79113170717785
+          },
+          "joint": {
+            "heldout_frames": 0.4775248187538895,
+            "heldout_camera": 0.486021975744831
+          }
+        },
+        "jacobian_condition": {
+          "n": 109,
+          "median": 3.1401907634942723,
+          "p95": 5.543299766768936,
+          "max": 7.504510547728693
+        }
+      },
+      "clock_-20ms": {
+        "n": 120,
+        "revise": 110,
+        "retain": 0,
+        "retract_or_quarantine": 10,
+        "reasons": {
+          "low_excitation": 3,
+          "no_heldout_turn_or_braking": 6,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 3,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 110,
+          "median": 0.018645061034197496,
+          "p95": 0.08107216631083047,
+          "max": 0.42227130646264044
+        },
+        "abs_rotation_err_deg": {
+          "n": 110,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 110,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 110,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 43.25784065306665,
+            "heldout_camera": 70.06415503642086
+          },
+          "native": {
+            "heldout_frames": 30.937429668709864,
+            "heldout_camera": 39.8938015143489
+          },
+          "time_compensated": {
+            "heldout_frames": 21.585841458142298,
+            "heldout_camera": 29.726287352208946
+          },
+          "joint": {
+            "heldout_frames": 0.4770456263165976,
+            "heldout_camera": 0.4860840334240429
+          }
+        },
+        "jacobian_condition": {
+          "n": 110,
+          "median": 3.224725738644295,
+          "p95": 5.824116807232601,
+          "max": 8.6290184041971
+        }
+      },
+      "clock_-5ms": {
+        "n": 120,
+        "revise": 110,
+        "retain": 0,
+        "retract_or_quarantine": 10,
+        "reasons": {
+          "low_excitation": 3,
+          "no_heldout_turn_or_braking": 6,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 3,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 110,
+          "median": 0.017873639262590668,
+          "p95": 0.08185440737037418,
+          "max": 0.41244511835571096
+        },
+        "abs_rotation_err_deg": {
+          "n": 110,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 110,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 110,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 45.36229458264293,
+            "heldout_camera": 72.16528841139753
+          },
+          "native": {
+            "heldout_frames": 32.377502840320076,
+            "heldout_camera": 41.78917212608599
+          },
+          "time_compensated": {
+            "heldout_frames": 5.449273747157982,
+            "heldout_camera": 7.630324022234939
+          },
+          "joint": {
+            "heldout_frames": 0.477275321752232,
+            "heldout_camera": 0.48644308851554685
+          }
+        },
+        "jacobian_condition": {
+          "n": 110,
+          "median": 3.243863939830037,
+          "p95": 5.908704156358218,
+          "max": 8.541469076662445
+        }
+      },
+      "clock_+5ms": {
+        "n": 120,
+        "revise": 110,
+        "retain": 0,
+        "retract_or_quarantine": 10,
+        "reasons": {
+          "low_excitation": 3,
+          "no_heldout_turn_or_braking": 6,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 3,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 110,
+          "median": 0.017778372751911853,
+          "p95": 0.08197251400091465,
+          "max": 0.4108086820924175
+        },
+        "abs_rotation_err_deg": {
+          "n": 110,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 110,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 110,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 51.09124313607609,
+            "heldout_camera": 84.44629987765829
+          },
+          "native": {
+            "heldout_frames": 36.701826360341464,
+            "heldout_camera": 49.07931711836217
+          },
+          "time_compensated": {
+            "heldout_frames": 5.380111033660265,
+            "heldout_camera": 7.656843786994216
+          },
+          "joint": {
+            "heldout_frames": 0.47744702145805906,
+            "heldout_camera": 0.48549643725846936
+          }
+        },
+        "jacobian_condition": {
+          "n": 110,
+          "median": 3.2536356240347653,
+          "p95": 5.9696759856680535,
+          "max": 8.672614145212968
+        }
+      },
+      "clock_+20ms": {
+        "n": 120,
+        "revise": 110,
+        "retain": 0,
+        "retract_or_quarantine": 10,
+        "reasons": {
+          "low_excitation": 3,
+          "no_heldout_turn_or_braking": 6,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 3,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 110,
+          "median": 0.017366804505192235,
+          "p95": 0.08023247938324046,
+          "max": 0.4031445048771687
+        },
+        "abs_rotation_err_deg": {
+          "n": 110,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 110,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 110,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 69.18035876122194,
+            "heldout_camera": 109.71634958072418
+          },
+          "native": {
+            "heldout_frames": 49.45639055614454,
+            "heldout_camera": 67.52257565016964
+          },
+          "time_compensated": {
+            "heldout_frames": 21.748263135709866,
+            "heldout_camera": 31.438458406509724
+          },
+          "joint": {
+            "heldout_frames": 0.4777657349472423,
+            "heldout_camera": 0.48554568311772145
+          }
+        },
+        "jacobian_condition": {
+          "n": 110,
+          "median": 3.2986821984902583,
+          "p95": 6.070149347269074,
+          "max": 9.120523313395116
+        }
+      },
+      "clock_+50ms": {
+        "n": 120,
+        "revise": 110,
+        "retain": 0,
+        "retract_or_quarantine": 10,
+        "reasons": {
+          "low_excitation": 3,
+          "no_heldout_turn_or_braking": 6,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 3,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 110,
+          "median": 0.016904151741943707,
+          "p95": 0.08174988120335767,
+          "max": 0.40082993853906856
+        },
+        "abs_rotation_err_deg": {
+          "n": 110,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 110,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 110,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 111.51352547899555,
+            "heldout_camera": 177.04498035167387
+          },
+          "native": {
+            "heldout_frames": 82.26917556620131,
+            "heldout_camera": 112.62327714612067
+          },
+          "time_compensated": {
+            "heldout_frames": 54.1015803857401,
+            "heldout_camera": 82.94716903608779
+          },
+          "joint": {
+            "heldout_frames": 0.4778597492607435,
+            "heldout_camera": 0.4857012450535564
+          }
+        },
+        "jacobian_condition": {
+          "n": 110,
+          "median": 3.360129087223653,
+          "p95": 6.294593427006905,
+          "max": 10.180212989105748
+        }
+      },
+      "yaw_-0.5deg": {
+        "n": 120,
+        "revise": 110,
+        "retain": 0,
+        "retract_or_quarantine": 10,
+        "reasons": {
+          "low_excitation": 3,
+          "no_heldout_turn_or_braking": 6,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 3,
+          "uncertain_solution": 2,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 110,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_rotation_err_deg": {
+          "n": 110,
+          "median": 0.00168897200412817,
+          "p95": 0.002928209716674588,
+          "max": 0.005452406693928013
+        },
+        "abs_yaw_err_deg": {
+          "n": 110,
+          "median": 0.0006654232821667883,
+          "p95": 0.0021209238467386534,
+          "max": 0.002715087358069357
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 0,
+        "nonzero_rotation": 110,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 56.79225658340867,
+            "heldout_camera": 66.45891768137065
+          },
+          "native": {
+            "heldout_frames": 39.50317696327105,
+            "heldout_camera": 40.841208815014625
+          },
+          "time_compensated": {
+            "heldout_frames": 8.455776667676624,
+            "heldout_camera": 8.347295079842818
+          },
+          "joint": {
+            "heldout_frames": 0.4807483421474983,
+            "heldout_camera": 0.48655690784866756
+          }
+        },
+        "jacobian_condition": {
+          "n": 110,
+          "median": 3.245976176407921,
+          "p95": 5.944034211928704,
+          "max": 8.551008699646058
+        }
+      },
+      "yaw_-0.1deg": {
+        "n": 120,
+        "revise": 110,
+        "retain": 0,
+        "retract_or_quarantine": 10,
+        "reasons": {
+          "low_excitation": 3,
+          "no_heldout_turn_or_braking": 6,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 3,
+          "uncertain_solution": 1,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 110,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_rotation_err_deg": {
+          "n": 110,
+          "median": 0.0016910829000236238,
+          "p95": 0.0029297940854386265,
+          "max": 0.0054578063746305505
+        },
+        "abs_yaw_err_deg": {
+          "n": 110,
+          "median": 0.0006654276728237443,
+          "p95": 0.0021204605704737197,
+          "max": 0.002716071064080866
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 0,
+        "nonzero_rotation": 110,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 47.125542640266005,
+            "heldout_camera": 75.35821798370202
+          },
+          "native": {
+            "heldout_frames": 34.89067450283649,
+            "heldout_camera": 44.04311656904884
+          },
+          "time_compensated": {
+            "heldout_frames": 1.9421275480320344,
+            "heldout_camera": 1.9218682983027442
+          },
+          "joint": {
+            "heldout_frames": 0.48076056380730525,
+            "heldout_camera": 0.4865637294931484
+          }
+        },
+        "jacobian_condition": {
+          "n": 110,
+          "median": 3.2466202529544614,
+          "p95": 5.939729088785421,
+          "max": 8.539923896434138
+        }
+      },
+      "yaw_+0.1deg": {
+        "n": 120,
+        "revise": 110,
+        "retain": 0,
+        "retract_or_quarantine": 10,
+        "reasons": {
+          "low_excitation": 3,
+          "no_heldout_turn_or_braking": 6,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 3,
+          "uncertain_solution": 1,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 110,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_rotation_err_deg": {
+          "n": 110,
+          "median": 0.0016921352568327924,
+          "p95": 0.0029305719698381,
+          "max": 0.00546048026167126
+        },
+        "abs_yaw_err_deg": {
+          "n": 110,
+          "median": 0.0006654346619085136,
+          "p95": 0.0021202309669070057,
+          "max": 0.0027165632975359594
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 0,
+        "nonzero_rotation": 110,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 45.88182433347588,
+            "heldout_camera": 78.76206932317906
+          },
+          "native": {
+            "heldout_frames": 32.63895331915003,
+            "heldout_camera": 45.67555243952762
+          },
+          "time_compensated": {
+            "heldout_frames": 1.9339630715079252,
+            "heldout_camera": 1.921124111776646
+          },
+          "joint": {
+            "heldout_frames": 0.48076665756740844,
+            "heldout_camera": 0.48656710901586187
+          }
+        },
+        "jacobian_condition": {
+          "n": 110,
+          "median": 3.2469307528921947,
+          "p95": 5.937537186649249,
+          "max": 8.534313756194859
+        }
+      },
+      "yaw_+0.5deg": {
+        "n": 120,
+        "revise": 110,
+        "retain": 0,
+        "retract_or_quarantine": 10,
+        "reasons": {
+          "low_excitation": 3,
+          "no_heldout_turn_or_braking": 6,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 3,
+          "uncertain_solution": 2,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 110,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_rotation_err_deg": {
+          "n": 110,
+          "median": 0.0016942252396658477,
+          "p95": 0.002932102138018119,
+          "max": 0.005465778046188165
+        },
+        "abs_yaw_err_deg": {
+          "n": 110,
+          "median": 0.0006654588491130653,
+          "p95": 0.002119764160628459,
+          "max": 0.002717567282549127
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 0,
+        "nonzero_rotation": 110,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 46.51471463996592,
+            "heldout_camera": 90.17355800475178
+          },
+          "native": {
+            "heldout_frames": 29.95062050632832,
+            "heldout_camera": 51.214475997106604
+          },
+          "time_compensated": {
+            "heldout_frames": 8.447218627036438,
+            "heldout_camera": 8.348660404418005
+          },
+          "joint": {
+            "heldout_frames": 0.48077893738000504,
+            "heldout_camera": 0.4865739651119384
+          }
+        },
+        "jacobian_condition": {
+          "n": 110,
+          "median": 3.2475260502159475,
+          "p95": 5.933063174380647,
+          "max": 8.522978763158044
+        }
+      },
+      "reverse": {
+        "n": 120,
+        "revise": 108,
+        "retain": 0,
+        "retract_or_quarantine": 12,
+        "reasons": {
+          "low_excitation": 3,
+          "no_heldout_turn_or_braking": 6,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 5,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 108,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_rotation_err_deg": {
+          "n": 108,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "abs_yaw_err_deg": {
+          "n": 108,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 0,
+        "nonzero_rotation": 0,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 43.786793525068035,
+            "heldout_camera": 70.04438364812233
+          },
+          "native": {
+            "heldout_frames": 31.54478569033145,
+            "heldout_camera": 42.09111542249422
+          },
+          "time_compensated": {
+            "heldout_frames": 10.808274994098156,
+            "heldout_camera": 14.943423942467584
+          },
+          "joint": {
+            "heldout_frames": 0.4782810572896452,
+            "heldout_camera": 0.48456600903752806
+          }
+        },
+        "jacobian_condition": {
+          "n": 108,
+          "median": 3.2412829705470116,
+          "p95": 5.700353234879023,
+          "max": 8.301552039048861
+        }
+      },
+      "pair_-20ms": {
+        "n": 120,
+        "revise": 110,
+        "retain": 0,
+        "retract_or_quarantine": 10,
+        "reasons": {
+          "low_excitation": 3,
+          "no_heldout_turn_or_braking": 6,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 3,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 110,
+          "median": 0.018633699750786548,
+          "p95": 0.08107296411639148,
+          "max": 0.4222725100474669
+        },
+        "abs_rotation_err_deg": {
+          "n": 110,
+          "median": 0.0016889501197540286,
+          "p95": 0.0029594177729414853,
+          "max": 0.009102682084013108
+        },
+        "abs_yaw_err_deg": {
+          "n": 110,
+          "median": 0.000650591793877997,
+          "p95": 0.002150895567826848,
+          "max": 0.009102682084013108
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 110,
+        "nonzero_rotation": 108,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 49.43182452768925,
+            "heldout_camera": 84.22289033222441
+          },
+          "native": {
+            "heldout_frames": 33.47077605622759,
+            "heldout_camera": 51.89344081189292
+          },
+          "time_compensated": {
+            "heldout_frames": 17.941234933303328,
+            "heldout_camera": 41.60655775576372
+          },
+          "joint": {
+            "heldout_frames": 0.4805645952637454,
+            "heldout_camera": 0.4923419426664928
+          }
+        },
+        "jacobian_condition": {
+          "n": 110,
+          "median": 3.2215984097608032,
+          "p95": 5.834404216318885,
+          "max": 8.628905204110579
+        }
+      },
+      "pair_+20ms": {
+        "n": 120,
+        "revise": 110,
+        "retain": 0,
+        "retract_or_quarantine": 10,
+        "reasons": {
+          "low_excitation": 3,
+          "no_heldout_turn_or_braking": 6,
+          "unidentifiable_clock_rotation": 3,
+          "ambiguous_readout_direction": 3,
+          "insufficient_independent_holdout": 1
+        },
+        "abs_clock_err_ms": {
+          "n": 110,
+          "median": 0.01733354012246835,
+          "p95": 0.08027254790773206,
+          "max": 0.40314064063860755
+        },
+        "abs_rotation_err_deg": {
+          "n": 110,
+          "median": 0.0017002647352404557,
+          "p95": 0.0029041957509668656,
+          "max": 0.00543823703930707
+        },
+        "abs_yaw_err_deg": {
+          "n": 110,
+          "median": 0.0006533352073952448,
+          "p95": 0.0021462287315596224,
+          "max": 0.002900651250568189
+        },
+        "wrong_readout_direction": 0,
+        "nonzero_clock": 110,
+        "nonzero_rotation": 109,
+        "unsafe_at_1ms_or_0.02deg_or_wrong_direction": 0,
+        "median_trial_p95_px": {
+          "rectified_pinhole": {
+            "heldout_frames": 56.87709495168782,
+            "heldout_camera": 134.86598302637825
+          },
+          "native": {
+            "heldout_frames": 41.061183420160106,
+            "heldout_camera": 80.51544069217525
+          },
+          "time_compensated": {
+            "heldout_frames": 18.22502948211505,
+            "heldout_camera": 43.93923147966471
+          },
+          "joint": {
+            "heldout_frames": 0.48037718524988493,
+            "heldout_camera": 0.49154662542341143
+          }
+        },
+        "jacobian_condition": {
+          "n": 110,
+          "median": 3.302264116039562,
+          "p95": 6.059460211787121,
+          "max": 9.083332009881866
+        }
+      },
+      "straight": {
+        "n": 120,
+        "revise": 0,
+        "retain": 0,
+        "retract_or_quarantine": 120,
+        "reasons": {
+          "low_excitation": 119,
+          "no_heldout_turn_or_braking": 119,
+          "uncertain_solution": 4,
+          "insufficient_independent_holdout": 1
+        }
+      },
+      "stationary": {
+        "n": 120,
+        "revise": 0,
+        "retain": 0,
+        "retract_or_quarantine": 120,
+        "reasons": {
+          "low_excitation": 119,
+          "no_heldout_turn_or_braking": 119,
+          "unidentifiable_clock_rotation": 119,
+          "insufficient_independent_holdout": 1
+        }
+      },
+      "glare": {
+        "n": 120,
+        "revise": 0,
+        "retain": 0,
+        "retract_or_quarantine": 120,
+        "reasons": {
+          "low_snr_or_glare": 120
+        }
+      },
+      "unflagged_noise": {
+        "n": 120,
+        "revise": 0,
+        "retain": 0,
+        "retract_or_quarantine": 120,
+        "reasons": {
+          "ambiguous_readout_direction": 113,
+          "low_excitation": 3,
+          "no_heldout_turn_or_braking": 6,
+          "unidentifiable_clock_rotation": 3,
+          "uncertain_solution": 2,
+          "insufficient_independent_holdout": 1
+        }
+      }
+    },
+    "boundary_only": {
+      "groups": {
+        "maneuvers": {
+          "points": 76880,
+          "trials": 1427,
+          "before_p95_px": 27.368372958082787,
+          "after_p95_px": 0.4954296918312381
+        },
+        "turn": {
+          "points": 20046,
+          "trials": 429,
+          "before_p95_px": 27.129580973347068,
+          "after_p95_px": 0.4930085446554614
+        },
+        "braking": {
+          "points": 72369,
+          "trials": 1375,
+          "before_p95_px": 27.333789245936632,
+          "after_p95_px": 0.49428250078150915
+        },
+        "camera": {
+          "points": 220635,
+          "trials": 1427,
+          "before_p95_px": 55.22586797474956,
+          "after_p95_px": 0.4938994675843664
+        }
+      },
+      "modes": {
+        "clock": {
+          "maneuvers": {
+            "points": 35506,
+            "trials": 659,
+            "before_p95_px": 42.228730180526114,
+            "after_p95_px": 0.4962175038451398
+          },
+          "turn": {
+            "points": 9252,
+            "trials": 198,
+            "before_p95_px": 40.50749467943662,
+            "after_p95_px": 0.49248065907983635
+          },
+          "braking": {
+            "points": 33424,
+            "trials": 635,
+            "before_p95_px": 42.61676442064737,
+            "after_p95_px": 0.4948741843102014
+          },
+          "camera": {
+            "points": 101893,
+            "trials": 659,
+            "before_p95_px": 73.50481755287852,
+            "after_p95_px": 0.492121980546587
+          }
+        },
+        "yaw": {
+          "maneuvers": {
+            "points": 23696,
+            "trials": 440,
+            "before_p95_px": 8.38960381972877,
+            "after_p95_px": 0.4943957834706264
+          },
+          "turn": {
+            "points": 6168,
+            "trials": 132,
+            "before_p95_px": 8.380681758627883,
+            "after_p95_px": 0.49330491391251385
+          },
+          "braking": {
+            "points": 22308,
+            "trials": 424,
+            "before_p95_px": 8.388461145662143,
+            "after_p95_px": 0.4934292537461267
+          },
+          "camera": {
+            "points": 68036,
+            "trials": 440,
+            "before_p95_px": 8.264244731342034,
+            "after_p95_px": 0.49521403837148587
+          }
+        },
+        "reverse": {
+          "maneuvers": {
+            "points": 5830,
+            "trials": 108,
+            "before_p95_px": 13.709567853535667,
+            "after_p95_px": 0.4940698243548216
+          },
+          "turn": {
+            "points": 1542,
+            "trials": 33,
+            "before_p95_px": 12.74224793011259,
+            "after_p95_px": 0.49094970629729223
+          },
+          "braking": {
+            "points": 5483,
+            "trials": 104,
+            "before_p95_px": 13.849438958847834,
+            "after_p95_px": 0.49278231040324333
+          },
+          "camera": {
+            "points": 16688,
+            "trials": 108,
+            "before_p95_px": 25.003485174900078,
+            "after_p95_px": 0.4915304543383782
+          }
+        },
+        "pair": {
+          "maneuvers": {
+            "points": 11848,
+            "trials": 220,
+            "before_p95_px": 22.728763474649217,
+            "after_p95_px": 0.4949938383691917
+          },
+          "turn": {
+            "points": 3084,
+            "trials": 66,
+            "before_p95_px": 21.46800754758417,
+            "after_p95_px": 0.4960002839152245
+          },
+          "braking": {
+            "points": 11154,
+            "trials": 212,
+            "before_p95_px": 23.130332631036335,
+            "after_p95_px": 0.4931810751889731
+          },
+          "camera": {
+            "points": 34018,
+            "trials": 220,
+            "before_p95_px": 67.26315582841495,
+            "after_p95_px": 0.49695848794232506
+          }
+        }
+      }
+    }
+  }
+}

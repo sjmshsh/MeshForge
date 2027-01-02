@@ -4,7 +4,7 @@ from importlib import import_module
 
 from meshforge.contracts import AssetRecord, AssetSource, SalvageTier
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 __all__ = [
     "AssetRecord",
     "AssetSource",
@@ -14,12 +14,16 @@ __all__ = [
     "ad_gs",
     "ad_worldmodel",
     "annotate",
+    "calibration",
     "coding_ops",
+    "collapse",
     "dynamic4d",
     "geometry",
+    "governance",
     "parametric",
     "streaming",
     "synth",
+    "wild4d",
 ]
 
 
@@ -31,6 +35,10 @@ def __getattr__(name: str):
         "ad_worldmodel",
         "geometry",
         "annotate",
+        "calibration",
+        "collapse",
+        "governance",
+        "wild4d",
         "synth",
         "lakehouse",
         "curation",
