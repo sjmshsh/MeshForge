@@ -530,7 +530,10 @@ def load_animated_glb(
     if frame_count < 2 or not np.isfinite(fps) or fps <= 0 or not np.isfinite(start_s):
         raise ValueError("invalid sampling interval")
     with path.open("rb") as stream:
-        magic, version, total, size, kind = struct.unpack("<4sIII4s", stream.read(20))
+        header = stream.read(20)
+        if len(header) != 20:
+            raise ValueError("truncated GLB header")
+        magic, version, total, size, kind = struct.unpack("<4sIII4s", header)
         if (
             magic != b"glTF"
             or version != 2
@@ -540,11 +543,16 @@ def load_animated_glb(
         ):
             raise ValueError("invalid GLB header")
         doc = json.loads(stream.read(size))
-    if any(
-        "uri" in item and not item["uri"].startswith("data:")
-        for item in doc.get("buffers", []) + doc.get("images", [])
-    ):
-        raise ValueError("external GLB resources are unsupported")
+    if not isinstance(doc, dict) or not doc:
+        raise ValueError("invalid GLB JSON")
+    for key in ("buffers", "images"):
+        entries = doc.get(key, [])
+        if not isinstance(entries, list) or not all(isinstance(item, dict) for item in entries):
+            raise ValueError(f"invalid GLB {key}")
+        for item in entries:
+            uri = item.get("uri", "data:")
+            if not isinstance(uri, str) or not uri.startswith("data:"):
+                raise ValueError("external GLB resources are unsupported")
     times = np.arange(frame_count) / fps
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)

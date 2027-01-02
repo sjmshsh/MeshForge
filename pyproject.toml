@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "meshforge"
-version = "1.5.0"
-description = "Curate multimodal 3D training data and evaluate 4D driving occlusions with Blender and Python."
+version = "2.0.0"
+description = "Curate 3D assets, simulate 4D scenes and evaluate training data with Blender and Python."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]

@@ -2,17 +2,42 @@
 
 # MeshForge
 
-**三维训练数据的构建与评测，从源网格到独立测试集 · 四维行车场景回放**
+**3D + 4D 数据与仿真生态系统 · 资产筛选、动态真值、具身与驾驶仿真、下游评测**
 
-[![版本 v1.5.0](https://img.shields.io/badge/release-v1.5.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v1.5.0)
+[![版本 v2.0.0](https://img.shields.io/badge/release-v2.0.0-00756d)](https://github.com/sjmshsh/MeshForge/releases/tag/v2.0.0)
 [![CI](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sjmshsh/MeshForge/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)](pyproject.toml)
 [![Blender 4.5 LTS](https://img.shields.io/badge/Blender-4.5_LTS-c65d24)](docs/production_v1.md)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-525a9e)](LICENSE)
 
-[English](README.md) · **简体中文** · [快速上手](#快速上手) · [行车数据实验](docs/TECHNICAL_REPORT_V1_5.md) · [编程智能体实验](docs/TECHNICAL_REPORT_V1_4.md) · [数据流水线报告](docs/TECHNICAL_REPORT_V1_3.md) · [数据配方报告](docs/TECHNICAL_REPORT_V1_2.md) · [4D 报告](docs/TECHNICAL_REPORT_V1_1.md) · [三维报告](docs/TECHNICAL_REPORT_V1.md) · [架构](docs/ARCHITECTURE.md) · [更新日志](CHANGELOG.md)
+[English](README.md) · **简体中文** · [快速上手](#快速上手) · [v2.0 技术报告](docs/TECHNICAL_REPORT_V2_0.md) · [行车数据实验](docs/TECHNICAL_REPORT_V1_5.md) · [编程智能体实验](docs/TECHNICAL_REPORT_V1_4.md) · [数据流水线报告](docs/TECHNICAL_REPORT_V1_3.md) · [数据配方报告](docs/TECHNICAL_REPORT_V1_2.md) · [4D 报告](docs/TECHNICAL_REPORT_V1_1.md) · [三维报告](docs/TECHNICAL_REPORT_V1.md) · [架构](docs/ARCHITECTURE.md) · [更新日志](CHANGELOG.md)
 
 </div>
+
+## 3D + 4D 数据实践指南 · Unified 3D + 4D Data-Centric Playbook
+
+**先明确希望数据改善哪项任务。** MeshForge 从源网格或原始行程出发，记录许可和来源，保留修复前后的版本，再通过仿真和独立测试集验证效果。同一资产或行程的派生样本放在同一集合，比较配方时固定训练预算。
+
+| 要做的决定 | 3D 资产 | 4D 序列 |
+| --- | --- | --- |
+| **哪些数据能通过质检？** | 独立检查边界和自交。[80 次注入测试](docs/TECHNICAL_REPORT_V1_2.md)中，水密性指标没有发现任何自交。 | 分开检查点的对应关系和动作质量。[30 个动画](docs/assets/v2_0/dynamic4d_tracks.png)都能准确导出轨迹，**17 个**仍有运动或几何告警。 |
+| **哪些分数能用来剔除数据？** | 用已知缺陷标定阈值。仅改为白模渲染，PickScore 就把 53 个原本通过的样本全部拒绝。 | 按故障选指标。[五项检查](docs/assets/v2_0/meta_eval_4d.png)检出 **540/540** 例受控物理或视觉异常，**108 个**正常扰动对照中无误报。动作和文本冲突转人工复核。 |
+| **什么值得修？** | 同一 ID 下保留原件与修复候选。[单独修复网格](docs/TECHNICAL_REPORT_V1_2.md)对生成保真度的收益仍有不确定性。 | 有可信源片时优先恢复。[恢复 10 段训练数据](docs/assets/v2_0/recipe_4d.png)后，26 段未见行程上的场景流误差从 **1.208 米降到 1.064 米**。 |
+| **何时加入合成数据？** | [文搜三维](docs/TECHNICAL_REPORT_V1_2.md)保留 180 个真实资产，给筛过的合成样本 10% 抽样权重，等步数下 R@1 提高 **5.00 个百分点**。 | 在目标任务上重测比例。40 段行程外加 4 段合成数据，总体流误差变化 **+0.066 米** [−0.073, +0.201]，车辆像素误差上升 **0.272 米** [+0.086, +0.470]。 |
+| **仿真能证明什么？** | 分别验证[材质转移](docs/TECHNICAL_REPORT_V1_3.md)后的外观和[部件标注](docs/TECHNICAL_REPORT_V1_4.md)在新样本上的效果。 | 用 [24 个物理场景](docs/assets/v2_0/coding_4d_scenes.png)核对几何、时钟和接触，再用[配对回放](docs/TECHNICAL_REPORT_V1_5.md)测量固定相机输入下单项干预的影响。 |
+
+## v2.0.0 — 动态资产、评测指标标定、双域物理场景与四维训练配方
+
+![三种动画在固定相机下的表面轨迹、可见性与下一帧位移](docs/assets/v2_0/dynamic4d_tracks.png)
+
+*同一个采样点随物体表面运动，青色轨迹在遮挡处中断，黄色箭头表示到下一帧的投影位移。纸龙和工具箱分别由 Yanez Designs 与 hzsuywvbjndfrv 创作，采用 CC BY 4.0。风车由 MeshForge 创作，采用 CC0。[来源与修改说明](docs/TECHNICAL_REPORT_V2_0.md#sources-and-changes)*
+
+- **导出运动真值。** `dynamic4d-export` 把采样点绑定到三角面，同步导出 RGB、光轴深度、掩码、轨迹和场景流。61,440 个绑定点生成了 983,040 个三维位置，15,360 次抽样可见性判断与独立射线检查全部一致。
+- **标定评测指标。** `meta-eval-4d` 在 36 个基础序列上对比 9 个评测器。交换展示顺序后，Qwen 有 173/216 次改变选择。相机同步可查对应点，动作阶段应结合逐帧状态复核。
+- **生成具身与驾驶场景。** `scene4d-gen` 各覆盖三类交互。24 个片段产生 1,152 组同步视图、1,080 张稠密场景流图和 380 次接触状态变化。
+- **验证训练配方。** `recipe4d-eval` 按行程复算配对区间。恢复源片后流误差变化 **−0.144 米** [−0.269, −0.032]。替换 30% 的行程后，五步轨迹漂移增加 **0.279 米** [+0.059, +0.522]。实验使用渲染图像，实拍道路上的效果仍待验证。
+
+[技术报告](docs/TECHNICAL_REPORT_V2_0.md) · [公开数据](docs/benchmarks/v2_0/) · [绘图脚本](scripts/generate_v20_figures.py) · [离线复算](docs/TECHNICAL_REPORT_V2_0.md#offline-reproduction)
 
 ## v1.5.0 — 自动驾驶数据质检与配对回放
 
@@ -138,7 +163,7 @@ MeshForge 将多来源三维资产整理为可追溯的训练集。它检测网�
 在 POSIX 环境中使用 Python 3.10 或更高版本。第一步无需下载模型权重或安装 Blender，即可生成本地 GLB，检查执行计划，并对照源文件验证 Parquet 快照。
 
 ```sh
-git clone --branch v1.5.0 https://github.com/sjmshsh/MeshForge.git
+git clone --branch v2.0.0 https://github.com/sjmshsh/MeshForge.git
 cd MeshForge
 python3 -m venv .venv
 . .venv/bin/activate
@@ -156,6 +181,14 @@ PY
 meshforge plan -r configs/quickstart.yaml
 meshforge stats outputs/demo/input.jsonl
 meshforge lakehouse outputs/demo/lake --manifest outputs/demo/input.jsonl --verify-content
+```
+
+在同一目录接着试跑 4D 示例。两份评测记录都可在 CPU 上复算。场景规划只写初始位姿和预设轨迹，完整仿真需安装 Blender 并去掉 `--blueprint`，输出指向一个新目录。
+
+```sh
+meshforge scene4d-gen ad_pedestrian_crosswalk_cutin --blueprint -o outputs/demo/crosswalk.json
+meshforge meta-eval-4d --replay docs/benchmarks/v2_0/meta_eval_4d.json
+meshforge recipe4d-eval --replay docs/benchmarks/v2_0/recipe_4d.json
 ```
 
 检查输出中是否包含 `"fused": true` 和 `"rows": 1`。网格相对路径以清单所在目录为基准。渲染前将 Blender 加入 `PATH`，或用 `BLENDER_EXECUTABLE` 指向可执行文件。实验使用 Blender 4.5.18 LTS。
@@ -190,12 +223,12 @@ meshforge stats outputs/demo/run/report.jsonl
 
 ```mermaid
 flowchart TD
-    A["1 · 数据采集与溯源<br/>源文件、许可、资产 ID"] --> B["2 · 几何处理<br/>L0 检测、L1A 修复、L1B 重烘焙"]
-    B --> C["3 · 渲染与三维表征<br/>标定视图、G-buffer、点云、距离场"]
-    C --> D["4 · 标注与筛选<br/>SAM2、视觉语言模型、对齐、评分、去重"]
-    D -->|分布缺口或修复候选| E["5 · 合成与 L2 编辑<br/>Blender 编程智能体、Gen3D、仿真"]
+    A["1 · 数据采集与溯源<br/>源文件、许可、资产与行程 ID"] --> B["2 · 几何处理<br/>L0 检测、L1A 修复、L1B 重烘焙"]
+    B --> C["3 · 渲染与三维表征<br/>标定视图、距离场、轨迹与场景流"]
+    C --> D["4 · 标注与筛选<br/>部件、视觉语言模型、时序校验与去重"]
+    D -->|分布缺口或修复候选| E["5 · 合成与 L2 编辑<br/>Blender、Gen3D、具身与驾驶仿真"]
     E -->|生成或编辑后的网格| B
-    D -->|已评分记录| F["6 · 发布与评测<br/>Parquet、按来源关系划分、冻结编码器评测"]
+    D -->|已评分记录| F["6 · 发布与评测<br/>Parquet、按来源划分、配对评测"]
     F -. 验证集难例特征 .-> E
 ```
 
@@ -280,7 +313,7 @@ SDXL-Turbo 为 Hunyuan3D-2mini 生成参考图。经减面、外观投影和表�
 - **重烘焙组的样本构成不同。** L1B 从有纹理且有缺陷的候选中筛选。全局通过的烘焙结果只有 58 个，无法独立组成 180 个样本的实验组。仅筛选组允许加载器统一尺度和位置。
 - **渲染指标结论不一致。** 改变视角后，小规模实验中相对无光照基线的 FID 收益反转。生产实验的 Tier 2 比 Tier 1 的 CMMD 高 31.15%。
 - **难例挖掘未显示普遍收益。** 误差最高的特征组合仅含五个验证样本。对照组匹配了生成方法与替换位置，提示集合及面数预算仍有差异。
-- **评测范围有限。** 标准差只反映固定划分下的优化波动。描述及材质为模型预测，深度以归一化物体半径为单位。实验没有测量真实物理尺度或基础模型预训练收益。
+- **v1.0 三维评测范围有限。** 标准差只反映固定划分下的优化波动。描述及材质为模型预测，深度以归一化物体半径为单位。实验没有测量真实物理尺度或基础模型预训练收益。
 
 ## CLI 命令参考
 
@@ -288,6 +321,10 @@ SDXL-Turbo 为 Hunyuan3D-2mini 生成参考图。经减面、外观投影和表�
 
 | 命令 | 用途 |
 | :--- | :--- |
+| `dynamic4d-export GLB --rights JSON -o DIR` | 审计和清理嵌入式 GLB，导出多视角轨迹和场景流。 |
+| `meta-eval-4d --replay JSON` | 校验证据摘要，重建缺陷与评测器矩阵，复算换序结果。 |
+| `scene4d-gen ARCHETYPE -o PATH` | 运行 Bullet 和 Cycles。加 `--blueprint` 可在 CPU 上只写场景规划。 |
+| `recipe4d-eval --replay JSON` | 验证数据划分及训练抽样次数，按行程复算误差变化区间。 |
 | `ad-gs-audit ASSET --conventions SPEC` | 检查高斯参数。加上 `--repair-output` 可另存通过质检的修复结果。 |
 | `ad-cornercase SEQUENCE FAMILY -o DIR` | 按实际尺寸放置道路难例，导出同步视图布局和占用栅格。 |
 | `ad-closedloop SOURCE` | 复算配对回放统计量，或通过 `--steps` 评估实际执行的单次轨迹。 |
@@ -331,14 +368,20 @@ python -m pip install -e '.[dev,data]'
 python scripts/generate_v1_figures.py --output-dir outputs/v1-figures
 python scripts/generate_v11_figures.py --output-dir outputs/v11-figures
 python scripts/generate_v12_figures.py --output-dir outputs/v12-figures
+python scripts/generate_v13_figures.py --output-dir outputs/v13-figures
+python scripts/generate_v14_figures.py --output-dir outputs/v14-figures
+python scripts/generate_v15_figures.py --output-dir outputs/v15-figures
+python scripts/generate_v20_figures.py --output-dir outputs/v20-figures
 ruff check .
 python -m pytest -q
-python scripts/sanitize_check.py
+python scripts/sanitize_check.py --deep --since v1.5.0
 ```
 
 [公开绘图输入](docs/benchmarks/v1/README.md)包含三个种子的各项结果、汇总统计、阶段计时和选定视图，无需访问训练语料即可重绘。网格、模型权重与训练检查点需另行准备。
 
 ## 许可与引用
+
+引用动态资产、评测器标定、物理场景或配方结果时，请注明 [v2.0.0](https://github.com/sjmshsh/MeshForge/releases/tag/v2.0.0) 和[对应数据集、作者及修改方式](docs/TECHNICAL_REPORT_V2_0.md#sources-and-changes)。
 
 代码采用 [Apache-2.0](LICENSE)。资产和模型各自适用其许可条款。参见[模型来源、作者与修改说明](docs/benchmarks/v1/README.md#figure-credits)。
 

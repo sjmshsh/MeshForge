@@ -1,0 +1,4080 @@
+{
+  "schema": "meshforge.dynamic4d.public.v2",
+  "discovery": {
+    "glb_headers": 2736,
+    "header_scan_seconds": 2.614,
+    "cc_by_4_0": 2722,
+    "cc0_1_0": 14,
+    "animation_and_skin": 77,
+    "animation_only": 75,
+    "skin_only": 46,
+    "candidates": [
+      {
+        "uid": "003442052c724e6fb5f38b32a192933c",
+        "animations": 0,
+        "skins": 2,
+        "joints": 20,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "0081617b2cc54312a1eaaab71b4ec283",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "00985d5fe70b4bb28b04ca847c43b969",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "00a776f578304cce8c096fc0034582ef",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "00bb9a6f4a4945c8af95de4e6b9178a0",
+        "animations": 1,
+        "skins": 1,
+        "joints": 7,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "00c9d69ae4044868a3249793eaec9f2a",
+        "animations": 1,
+        "skins": 2,
+        "joints": 569,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "01c7918e11c646b4886d43c45dc323a3",
+        "animations": 4,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "01f1cc659cb847a4a7366b84844641c2",
+        "animations": 1,
+        "skins": 1,
+        "joints": 83,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "021d4fb28dc5452f8168504610beb86f",
+        "animations": 1,
+        "skins": 1,
+        "joints": 6,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "0242fe38361c4bdabadcfddb42eb3325",
+        "animations": 1,
+        "skins": 1,
+        "joints": 11,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "028404734f534a1885297aeeada997b1",
+        "animations": 1,
+        "skins": 1,
+        "joints": 42,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "02981747d86c4f1f9c662171f4ce3a68",
+        "animations": 1,
+        "skins": 2,
+        "joints": 95,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "02bccd08cc51480c9bc00afb7e17f164",
+        "animations": 1,
+        "skins": 1,
+        "joints": 68,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "02dd46d99a98426c84aa47d2e2150aeb",
+        "animations": 0,
+        "skins": 1,
+        "joints": 52,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "03180c852f0e4586839a2888e81c503f",
+        "animations": 1,
+        "skins": 1,
+        "joints": 7,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "04592aadd25149b49cb72d86f0d1daca",
+        "animations": 0,
+        "skins": 1,
+        "joints": 66,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "04d0d8204db4400197ea4cc170c7cc15",
+        "animations": 14,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "052b3143437f412fb36be6b70e9fca22",
+        "animations": 0,
+        "skins": 1,
+        "joints": 156,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "056c4e7895834a4e8661c3e27b51583c",
+        "animations": 3,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "057dd0154cbc47549c73a092aa15199e",
+        "animations": 5,
+        "skins": 1,
+        "joints": 122,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "05ecd3142b864c1da554fd27c829f786",
+        "animations": 0,
+        "skins": 1,
+        "joints": 6,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "062778f06cb24964aaad8c583a631276",
+        "animations": 2,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "089778f21c0345c09069707c2dae945d",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "095e633990084e8b812fc7270c47010c",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "0a840742de1d4ceca47f209152bfe833",
+        "animations": 1,
+        "skins": 1,
+        "joints": 16,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "0c9407a619f247a8ba5cbcc06c8b4716",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "0d1971dfade24524aa4c3307b4104def",
+        "animations": 0,
+        "skins": 1,
+        "joints": 5,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "1284c1b143b84b2c8c256fa6d46b5d01",
+        "animations": 2,
+        "skins": 1,
+        "joints": 16,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "14d7e44e4c964362af4707f9ec7665f9",
+        "animations": 1,
+        "skins": 1,
+        "joints": 34,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "14e8dde4f70548a0b51b0b680f839d99",
+        "animations": 2,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "15c553092be0467b8b7e2510ceb4228c",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "161e0529cd064993984fe5eee42105dc",
+        "animations": 2,
+        "skins": 1,
+        "joints": 42,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "16be6e9528c743b190a4b2ecb91dbce9",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "175a6fdbcff742bc9b18ce93d6a28d37",
+        "animations": 1,
+        "skins": 1,
+        "joints": 307,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "18311353c2464a929ec15b18819d0295",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "18389d28ff6740728180b4287444ab48",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "19973d4b508640d38640c572ee85d6b2",
+        "animations": 1,
+        "skins": 1,
+        "joints": 58,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "1f1139d167304ea59626ef851d14dadd",
+        "animations": 1,
+        "skins": 1,
+        "joints": 42,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "20a57636ec0c44c996e7f36313792cea",
+        "animations": 19,
+        "skins": 1,
+        "joints": 39,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "21de8e33a44f43ceaba18a60b64bfe2f",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "2664e926ecd840b6a1aefd6520ceaad6",
+        "animations": 0,
+        "skins": 1,
+        "joints": 30,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "2823ab7ecb514c7ead868f9cba9f6ff6",
+        "animations": 1,
+        "skins": 1,
+        "joints": 38,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "29100a2fca824b8ebdac4427c78a75da",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "2943470a34b049a78e05898a920c1dd2",
+        "animations": 1,
+        "skins": 1,
+        "joints": 25,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "2971205c270047e080f836e30f9a9347",
+        "animations": 2,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "2a1d9a65ecc748559993dbb0d413d1cb",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "2c079bc491fb4bb4942c0f87927f8d87",
+        "animations": 5,
+        "skins": 1,
+        "joints": 21,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "2cf9442cb2064920ac1a56aaccb253e0",
+        "animations": 1,
+        "skins": 1,
+        "joints": 26,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "2d71280c4d234f978dd0c1943e43ae1a",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "2db24687155348c4827c750fb67b28c4",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "2e523d5dde7c44f891ae6dc8fbd84fe5",
+        "animations": 1,
+        "skins": 1,
+        "joints": 79,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "2fb9b75291d64e6bb63e84e93ea53261",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "310dc478b5d944ff839ae908d8e7ab14",
+        "animations": 1,
+        "skins": 1,
+        "joints": 14,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "32bf638254b142378c4bd1546cd1940b",
+        "animations": 0,
+        "skins": 1,
+        "joints": 37,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "335cd677c2014ca19e89efd65c7ddc55",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "359a17121a744e1cb1e9b5cee7b8161d",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "36012ea8e5a742318000fe55699bd5e7",
+        "animations": 0,
+        "skins": 1,
+        "joints": 66,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "375b8c73e62b493496e5bfc2e7859a93",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "387eae63a37a4936a6022bb5f88b5fdc",
+        "animations": 0,
+        "skins": 1,
+        "joints": 109,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "38cd4ee0559b4948a0e8894baf400646",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "39e36b4746ec49ad9e47a50480bcfd0c",
+        "animations": 0,
+        "skins": 1,
+        "joints": 28,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "3b16aadebc4344ec9971acd856c53c02",
+        "animations": 1,
+        "skins": 1,
+        "joints": 66,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "3b8fc057763049ebb13ead5a11a0c1fa",
+        "animations": 18,
+        "skins": 1,
+        "joints": 90,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "3cb28321e7784d15aea3fec16f07e6f3",
+        "animations": 0,
+        "skins": 1,
+        "joints": 2,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "3e85ee7537834fbbbfebec9a68150a33",
+        "animations": 2,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "3f0a62dcb6a14eec8c2bad845cecd9dc",
+        "animations": 1,
+        "skins": 1,
+        "joints": 20,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "3f8bf6dcfd3f4450abbd6fbc18b734ed",
+        "animations": 11,
+        "skins": 1,
+        "joints": 71,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "4068b76c755349edbfac42eaa4ea34e5",
+        "animations": 20,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "40eb591bef0443b781a8a09db5195b65",
+        "animations": 1,
+        "skins": 1,
+        "joints": 29,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "40ec1b501433481e914323239e043cf1",
+        "animations": 0,
+        "skins": 1,
+        "joints": 6,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "42eb6e70ce024c4c9b6ab24118c737b3",
+        "animations": 1,
+        "skins": 1,
+        "joints": 39,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "46e3f24928e146718263c1a2706ed8d4",
+        "animations": 1,
+        "skins": 1,
+        "joints": 34,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "4743e076a5154039b5774c299ac45ae7",
+        "animations": 1,
+        "skins": 1,
+        "joints": 68,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "47bde21c4aa9429393abe166edd06204",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "47d8188ae1f4444aba571be0a5514ab2",
+        "animations": 0,
+        "skins": 1,
+        "joints": 179,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "4bd6bd7094bc4a00a7c597ca36d3800d",
+        "animations": 1,
+        "skins": 1,
+        "joints": 14,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "4c3c3b9a064f4f89a867c6817ad0c9b0",
+        "animations": 1,
+        "skins": 1,
+        "joints": 26,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "4ccd381b2d9e48bc8dd7113ce444c030",
+        "animations": 0,
+        "skins": 1,
+        "joints": 9,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "4f4cabd8af2c42b4aeef55cc61a1085f",
+        "animations": 0,
+        "skins": 1,
+        "joints": 2,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "5105666f336144fe9c104890a6dbc734",
+        "animations": 0,
+        "skins": 1,
+        "joints": 3,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "5437dd4787b14759a438bd5455b5510e",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "547fd15df95e46fa9786cca309004aaa",
+        "animations": 0,
+        "skins": 1,
+        "joints": 62,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "579d800896d6489aa1563097358d15d7",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "57f74d6a8e334b78af143ad7eee99921",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "592d31f4896948bb9ac5e53ac246d8c8",
+        "animations": 1,
+        "skins": 2,
+        "joints": 46,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "5ca4a77ffa464d47be9f05576df00e1b",
+        "animations": 27,
+        "skins": 1,
+        "joints": 81,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "5cc72926d9c646cba8141acb19496da1",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "5cd508e9465d4c709d064efc772031ad",
+        "animations": 1,
+        "skins": 1,
+        "joints": 19,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "5e892fc786db4ca1b36738ab5e40e64d",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "5f2c6217eaff414592da1acc90c6ea99",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "5fbd4c5fcfd9406da6acfaa0c938d1fe",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "618b0adc2df1477c80ea3a27247ca196",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "65cd988be2fa4fb189dfef7e9315265f",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "6a3afb2d4dd14e7382a5419418003abb",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "6bd4d5f7599f44d79ab416484b618a18",
+        "animations": 35,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "6e0437e6a8b94a8bb5e6e2b59e248c36",
+        "animations": 1,
+        "skins": 1,
+        "joints": 44,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "6ec4ee91d6344924ab7d0fbf36e2a9ab",
+        "animations": 0,
+        "skins": 1,
+        "joints": 1,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "6f6770b0a9e64d7d9ca99d722a9561f9",
+        "animations": 1,
+        "skins": 1,
+        "joints": 46,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "74e7cee7ed044439aca9241b0739156e",
+        "animations": 1,
+        "skins": 1,
+        "joints": 66,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "767c0a619e56428880d3bef05a5d933c",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "776c21864f8341de9ee7454aa5b220fe",
+        "animations": 0,
+        "skins": 1,
+        "joints": 31,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "7831633b382242b89b77621ed3ef6e02",
+        "animations": 1,
+        "skins": 1,
+        "joints": 14,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "7a98759bc6fa427d8d0d29f668f9eb1a",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "7aeb9b9281734308ab4852f034abf50c",
+        "animations": 0,
+        "skins": 1,
+        "joints": 56,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "7c25bbd586c14aa18a247819f838c72e",
+        "animations": 1,
+        "skins": 1,
+        "joints": 34,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "80f10af6cb604d7cbbd141050d093b2b",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "80fa7edc88de4316aec2b40206799b5a",
+        "animations": 2,
+        "skins": 1,
+        "joints": 30,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "817406c15f1f4f809f432b7bd06c3b4b",
+        "animations": 0,
+        "skins": 1,
+        "joints": 132,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "81ce2518808346918df6b370665d5d3a",
+        "animations": 1,
+        "skins": 1,
+        "joints": 34,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "824b5a229eef441084c8af016aeb419b",
+        "animations": 1,
+        "skins": 1,
+        "joints": 80,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "82df7d9d04a845b48ec5dd199a0f47c9",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "83014beab3ec4ad5b94b5d234c0b4e76",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "85206be7185046ba9ca333083082c149",
+        "animations": 0,
+        "skins": 1,
+        "joints": 68,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "86da408f5b9c4b209310856c7d5ded77",
+        "animations": 2,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "88174b10475c4e84a7ef2b989571fda8",
+        "animations": 0,
+        "skins": 1,
+        "joints": 89,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "8955fb5b9c9b4e169456ccbae7c465f7",
+        "animations": 40,
+        "skins": 1,
+        "joints": 159,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "89cdf8fbf70b45b294fca4a8f99c3e77",
+        "animations": 1,
+        "skins": 2,
+        "joints": 48,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "8a2ffb84162a4af2ba3a6560d10bafce",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "8adfd8ac475640e68f8aa052a61a2804",
+        "animations": 0,
+        "skins": 1,
+        "joints": 29,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "8b0f6cfdefce48489d49f4700c5550e1",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "8b92e906dfd0480a98381cecb1ba8780",
+        "animations": 3,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "8c891444d62d443592d6451d0afeca27",
+        "animations": 1,
+        "skins": 1,
+        "joints": 31,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "8d301875ea134faaa5a8c9cd2459f956",
+        "animations": 0,
+        "skins": 1,
+        "joints": 49,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "8f91f94beac24f1ca6e2778c7f6e9899",
+        "animations": 1,
+        "skins": 1,
+        "joints": 56,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "8fefda047c724d7a9e57c39712e1be02",
+        "animations": 0,
+        "skins": 8,
+        "joints": 2672,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "901765c8962740f581ec13dcf256b1d7",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "9159441882944dadb0ace1e244e8ec3c",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "919d58adb0884c8895fc140455169ae0",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "93582a5378d34d0fabff656dc55f4654",
+        "animations": 1,
+        "skins": 1,
+        "joints": 32,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "9424b9ed7e26414ab2871af263a2332c",
+        "animations": 0,
+        "skins": 1,
+        "joints": 1,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "94d0a00f197246c386d6c584da29f2c6",
+        "animations": 0,
+        "skins": 1,
+        "joints": 39,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "96a15db1430c47869ccb7ab301ddd36f",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "986f0f69f2e2435ba1c8e40d2b35583c",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "98b54b525d9a41089646636d830c82da",
+        "animations": 0,
+        "skins": 1,
+        "joints": 67,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "99ed138bb3d64d67bc9ddc1400b211a9",
+        "animations": 1,
+        "skins": 1,
+        "joints": 59,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "9a41f90c28cb40bb9f49cdbca654a40c",
+        "animations": 1,
+        "skins": 1,
+        "joints": 66,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "9a9c457f24b440bbb8fdb8cf5edb0dd2",
+        "animations": 1,
+        "skins": 5,
+        "joints": 174,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "9be1e79ac96c448e9e016a93846591c6",
+        "animations": 0,
+        "skins": 1,
+        "joints": 23,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "9d8e00d2900f4929bf121c2f867bcd74",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "a03db4e6684e41beaa62e9d9f07d31f9",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "a07da643c2b246b8bd5e704a385bacb9",
+        "animations": 0,
+        "skins": 1,
+        "joints": 477,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "a1e07438ea334c45bcd620d2c1801bd9",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "a3adc3d127b04fc58a45ba5e5135cd17",
+        "animations": 16,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "a3af48ddbd224bb1bfe7e5b96f7530ae",
+        "animations": 0,
+        "skins": 1,
+        "joints": 43,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "a71c79dff1a64d80b1616fb04779aada",
+        "animations": 0,
+        "skins": 1,
+        "joints": 68,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "a8704e56fa154d608169f492a1931652",
+        "animations": 1,
+        "skins": 1,
+        "joints": 87,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "a8d970fb13af405fbd39a2c726ff2c38",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "a9453b150aad47549eba03d8f1a4f972",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "aaaeaaff8f9b40569f0715471f30f750",
+        "animations": 1,
+        "skins": 1,
+        "joints": 6,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "aaf689754ab345e89095434b1f1b1c14",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "ab0d1eb77c354622964a30d111dc1949",
+        "animations": 1,
+        "skins": 1,
+        "joints": 16,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "ab62a287fdfd45eab8a1f37dd803ceb1",
+        "animations": 0,
+        "skins": 1,
+        "joints": 102,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "b09fe7d9503f41d4a77966c48a5db04a",
+        "animations": 0,
+        "skins": 1,
+        "joints": 35,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "b0a9311ae1ba4c7781057532a773123b",
+        "animations": 0,
+        "skins": 1,
+        "joints": 60,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "b2acadfd7f31450aa5351a709eb53eb4",
+        "animations": 1,
+        "skins": 1,
+        "joints": 108,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "b2bd1ee7858444bda366110a2d960386",
+        "animations": 1,
+        "skins": 1,
+        "joints": 36,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "b3b256e932104d1eb36f085a23fc1fe2",
+        "animations": 0,
+        "skins": 1,
+        "joints": 1,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "b420bfbdb5ca4fdfaaa2432cd4e76f97",
+        "animations": 1,
+        "skins": 2,
+        "joints": 69,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "b4c582544d904a4fa5c22f3a90ccb2b4",
+        "animations": 0,
+        "skins": 1,
+        "joints": 1,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "b524ce43f6d6475eb0907afdc211eaf4",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "b52ab23668a640709efbaebee45cd40c",
+        "animations": 1,
+        "skins": 1,
+        "joints": 6,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "b5c9d06f19be4c92a1708515f6655573",
+        "animations": 1,
+        "skins": 1,
+        "joints": 11,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "b80321e2503142018b42b8a331b63d3c",
+        "animations": 1,
+        "skins": 1,
+        "joints": 32,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "b9c2b7c345744c21bd5716b3357afbde",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "bb24dc82165346f7a2a64bf2c378504c",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "bb8b8dab8b4c4fc1ac6af310b70f1b6e",
+        "animations": 1,
+        "skins": 1,
+        "joints": 12,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "bba3a744c7424ca2886d1e8d29cfdcce",
+        "animations": 0,
+        "skins": 1,
+        "joints": 60,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "bf0df79c46624d5b954964051cae15c9",
+        "animations": 1,
+        "skins": 3,
+        "joints": 119,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "bf31f7249ce44634a6c2f05491d3078e",
+        "animations": 0,
+        "skins": 1,
+        "joints": 68,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "c02d7e2917f741478ef0697fed489fc0",
+        "animations": 17,
+        "skins": 1,
+        "joints": 47,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "c15bf550c4204805ad848c2dceba99a2",
+        "animations": 6,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "c37ef3dd25c84cf8b00cce84248b83a8",
+        "animations": 0,
+        "skins": 1,
+        "joints": 145,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "c41bb69a04df432bbe43d220796f7d68",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "c4253c08adca4b148ba3c5d3b3d69d07",
+        "animations": 1,
+        "skins": 1,
+        "joints": 11,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "c94f0ed001a74dc5a4842db1054fe475",
+        "animations": 2,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "ca6b5adeeda647a9ac40f09dde162500",
+        "animations": 1,
+        "skins": 1,
+        "joints": 15,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "cc0e8ef824294538857f0dfe11d1f74b",
+        "animations": 0,
+        "skins": 1,
+        "joints": 68,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "d1f0158342854129965ca46a869798dd",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "d22ba57424bd490391b7c597b5ae53bd",
+        "animations": 1,
+        "skins": 1,
+        "joints": 34,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "d7e28061e3b6409e98b653575201269d",
+        "animations": 1,
+        "skins": 1,
+        "joints": 63,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "d9675ab05c39447baf27e19ea07d484e",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "dabd0c2de5b6414295b2970bd16e6c73",
+        "animations": 1,
+        "skins": 1,
+        "joints": 26,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "db62e0f1f83d4017bb6e57a632702f9b",
+        "animations": 1,
+        "skins": 1,
+        "joints": 54,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "e304748a4d704299bb1c37bb6f8cf40e",
+        "animations": 3,
+        "skins": 1,
+        "joints": 136,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "e3f21b66be924b5281ca2fa759212f06",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "e43c7b0b261c4e31bb753791794a9bf9",
+        "animations": 0,
+        "skins": 1,
+        "joints": 17,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "e5bcf5f8826647dcbd4efe4c055be183",
+        "animations": 1,
+        "skins": 1,
+        "joints": 25,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "e6b2c8a5be864ad6afba3bdfdde1aff2",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "e70a3a039c484defbfc530c849080431",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "ea526c2ccd044c38b3a0e4ccba393e1b",
+        "animations": 0,
+        "skins": 1,
+        "joints": 76,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "eb7931191b2048f2a77cf543fe2348d2",
+        "animations": 1,
+        "skins": 1,
+        "joints": 72,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "ef1d02fe28444991837aa1af862469ca",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "f0c51fd1a2fc472a8fd8afb0cbdbbced",
+        "animations": 1,
+        "skins": 1,
+        "joints": 85,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "f7c195f58e2b4a5995a4abc1a3a3adb3",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "f7ccbab194664ebd85593b9ff556b1e8",
+        "animations": 0,
+        "skins": 1,
+        "joints": 43,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "f8ecf3f985d84be7b1cb5501f45bc688",
+        "animations": 10,
+        "skins": 1,
+        "joints": 42,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "fb7131463f99420e9c3007569c019d7c",
+        "animations": 5,
+        "skins": 1,
+        "joints": 30,
+        "license": "CC-BY-4.0"
+      },
+      {
+        "uid": "fb872d13a26d4449a6c7ee4327fe253e",
+        "animations": 1,
+        "skins": 0,
+        "joints": 0,
+        "license": "CC-BY-4.0"
+      }
+    ]
+  },
+  "protocol": {
+    "renderer": "Blender 4.5.18 Cycles OptiX",
+    "resolution_px": [
+      288,
+      288
+    ],
+    "spp": 16,
+    "frames": 16,
+    "fps": 12,
+    "reference_time_s": 0,
+    "span_s": 1.25,
+    "fixed_views": 4,
+    "points": 2048,
+    "point_seed": 0,
+    "normalization": "Rest longest bounding box side = 1 m. Rest XY midpoint at origin. Rest minimum Z = 0.",
+    "units": "m, s, px",
+    "camera_axes": "right, down, forward",
+    "depth": "axial Z at half-pixel centres, zero background",
+    "projection_reference": "Blender camera clip matrix",
+    "visibility_reference": "Uniform random sample of eight rays without replacement per frame per camera, seed 351. Direct ray-triangle intersections.",
+    "thresholds": {
+      "max_reprojection_p95_px": 1.0,
+      "max_conservation_m": 1e-06,
+      "max_optical_px": 1.0
+    }
+  },
+  "summary": {
+    "assets": 30,
+    "objaverse": 24,
+    "procedural": 6,
+    "with_bones": 20,
+    "asset_times": 480,
+    "rgb_depth_views": 1920,
+    "unique_surface_points": 61440,
+    "world_track_samples": 983040,
+    "world_flow_samples": 921600,
+    "projected_samples": 3932160,
+    "dense_flow_samples": 21441996,
+    "min_foreground_px": 403,
+    "visibility_ray_checks": 15360,
+    "visibility_ray_visible": 6187,
+    "visibility_ray_disagreements": 0,
+    "max_asset_reprojection_p95_px": 7.4878855460904e-05,
+    "median_asset_reprojection_p95_px": 5.531365979302508e-05,
+    "max_flow_conservation_m": 4.611102534756203e-16,
+    "max_optical_error_px": 1.0183679329234928e-05,
+    "max_dense_optical_error_px": 6.151413701647602e-06,
+    "max_dense_camera_error_m": 5.4631172579828235e-08,
+    "l0_flags": {
+      "ground_penetration": 25,
+      "self_intersection_spike": 13,
+      "skinning_tear": 7,
+      "teleport": 2,
+      "jitter": 3
+    },
+    "l1_flags": {
+      "self_intersection_spike": 13,
+      "ground_penetration": 10,
+      "skinning_tear": 7,
+      "teleport": 2,
+      "jitter": 3
+    },
+    "l1_unflagged": 13,
+    "smoothed_frames": 0,
+    "rollbacks": 0
+  },
+  "controls": {
+    "stretch": {
+      "expected": "skinning_tear",
+      "l0": [
+        "skinning_tear",
+        "self_intersection_spike",
+        "teleport",
+        "jitter"
+      ],
+      "l1": [
+        "skinning_tear",
+        "self_intersection_spike",
+        "teleport",
+        "jitter"
+      ],
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "reprojection_p95_px": 6.0177166503645835e-05,
+      "conservation_max_m": 2.2929868617541516e-16
+    },
+    "jump": {
+      "expected": "teleport",
+      "l0": [
+        "teleport",
+        "jitter"
+      ],
+      "l1": [
+        "teleport",
+        "jitter"
+      ],
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "reprojection_p95_px": 5.993382941008338e-05,
+      "conservation_max_m": 4.967007407645019e-16
+    },
+    "frozen": {
+      "expected": "static_animation",
+      "l0": [
+        "static_animation"
+      ],
+      "l1": [
+        "static_animation"
+      ],
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "reprojection_p95_px": 4.414078345309524e-05,
+      "conservation_max_m": 0.0
+    },
+    "single_frame": {
+      "expected": "jitter",
+      "l0": [
+        "jitter"
+      ],
+      "l1": [],
+      "smoothed_frames": [
+        8
+      ],
+      "rolled_back": false,
+      "reprojection_p95_px": 5.115838756041337e-05,
+      "conservation_max_m": 1.1102230246251565e-16
+    }
+  },
+  "assets": [
+    {
+      "id": "03180c852f0e4586839a2888e81c503f",
+      "source": "Objaverse",
+      "creator": "MaximilianY.",
+      "title": "Mushroom Tall Jade",
+      "license": "CC-BY-4.0",
+      "sha256": "869bc1e77acadaae6cfc0f59920eec26b3f4dd8a4e457172d870ba335e073f8f",
+      "channels": [
+        "rotation",
+        "scale",
+        "translation"
+      ],
+      "url": "https://sketchfab.com/3d-models/03180c852f0e4586839a2888e81c503f",
+      "bones": 7,
+      "vertices": 303,
+      "faces": 101,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9848706106124838,
+        "max_edge_ratio": 1.0333457746618362,
+        "velocity_p95": 0.12897109910321278,
+        "acceleration_p95": 0.2818898682532794,
+        "jerk_p95": 0.7770967219990105,
+        "centroid_velocity_p95": 0.06321854984335847,
+        "centroid_acceleration_p95": 0.15282984213328402,
+        "centroid_jerk_p95": 0.41107657698393496,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.14323208250178965,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 31,
+        "rest_intersecting_pairs": 31
+      },
+      "l1": {
+        "flags": [],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9848706106124838,
+        "max_edge_ratio": 1.0333457746618357,
+        "velocity_p95": 0.044756019607939804,
+        "acceleration_p95": 0.09782244672294482,
+        "jerk_p95": 0.26967092913757085,
+        "centroid_velocity_p95": 0.02193833095979427,
+        "centroid_acceleration_p95": 0.05303556733838767,
+        "centroid_jerk_p95": 0.14265328796811125,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 31,
+        "rest_intersecting_pairs": 31
+      },
+      "reprojection_p95_px": 5.922351339925275e-05,
+      "conservation_max_m": 3.3422138886441676e-16,
+      "optical_flow_max_px": 1.2723917601910294e-07,
+      "dense_flow_samples": 1089910,
+      "dense_optical_max_px": 1.5397762474609075e-07,
+      "dense_camera_max_m": 3.737570430584486e-10,
+      "min_foreground_px": 16933,
+      "ray_checks": 512,
+      "ray_visible": 154,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.29061126708984375,
+      "motion_max_m": 0.004630746047161511
+    },
+    {
+      "id": "65cd988be2fa4fb189dfef7e9315265f",
+      "source": "Objaverse",
+      "creator": "hzsuywvbjndfrv",
+      "title": "Rusty Toolbox",
+      "license": "CC-BY-4.0",
+      "sha256": "c9e96a1e11f34af020012ec1157aba7610e7a08ffe47c6bb112b1cded7e71fbc",
+      "channels": [
+        "rotation"
+      ],
+      "url": "https://sketchfab.com/3d-models/65cd988be2fa4fb189dfef7e9315265f",
+      "bones": 0,
+      "vertices": 533,
+      "faces": 378,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999999408181642,
+        "max_edge_ratio": 1.000000224939032,
+        "velocity_p95": 3.001603198118869,
+        "acceleration_p95": 13.769305532176533,
+        "jerk_p95": 141.23225116273983,
+        "centroid_velocity_p95": 1.4615535146315315,
+        "centroid_acceleration_p95": 7.445529329486658,
+        "centroid_jerk_p95": 75.82056485612384,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 130,
+        "rest_intersecting_pairs": 130
+      },
+      "l1": {
+        "flags": [],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999999408037706,
+        "max_edge_ratio": 1.0000002249390383,
+        "velocity_p95": 0.9569127511730966,
+        "acceleration_p95": 4.389662180129449,
+        "jerk_p95": 45.02491938281695,
+        "centroid_velocity_p95": 0.46594406467492777,
+        "centroid_acceleration_p95": 2.373638847094905,
+        "centroid_jerk_p95": 24.171637795907987,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 130,
+        "rest_intersecting_pairs": 130
+      },
+      "reprojection_p95_px": 5.577098585703211e-05,
+      "conservation_max_m": 2.2887833992611187e-16,
+      "optical_flow_max_px": 2.91642039657171e-06,
+      "dense_flow_samples": 935513,
+      "dense_optical_max_px": 2.041357368493203e-06,
+      "dense_camera_max_m": 8.106878929396762e-09,
+      "min_foreground_px": 12245,
+      "ray_checks": 512,
+      "ray_visible": 147,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.27002716064453125,
+      "motion_max_m": 0.11160178024090298
+    },
+    {
+      "id": "80f10af6cb604d7cbbd141050d093b2b",
+      "source": "Objaverse",
+      "creator": "FIELDFLY3R",
+      "title": "Basketball",
+      "license": "CC-BY-4.0",
+      "sha256": "43225fea8704ac3df8947463c2157313318762deb6ba511233b020c82849fa35",
+      "channels": [
+        "rotation"
+      ],
+      "url": "https://sketchfab.com/3d-models/80f10af6cb604d7cbbd141050d093b2b",
+      "bones": 0,
+      "vertices": 3106,
+      "faces": 3900,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999998351673844,
+        "max_edge_ratio": 1.0000000630465997,
+        "velocity_p95": 0.5469327173348321,
+        "acceleration_p95": 1.3621583812301996,
+        "jerk_p95": 4.334006952586025,
+        "centroid_velocity_p95": 0.002281401940721877,
+        "centroid_acceleration_p95": 0.005700019386538817,
+        "centroid_jerk_p95": 0.018052102568246117,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.22120733224171862,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 33,
+        "rest_intersecting_pairs": 33
+      },
+      "l1": {
+        "flags": [],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999998351673836,
+        "max_edge_ratio": 1.000000063046602,
+        "velocity_p95": 1.23312721557851,
+        "acceleration_p95": 3.0711539437766135,
+        "jerk_p95": 9.771552800467287,
+        "centroid_velocity_p95": 0.005143701836830642,
+        "centroid_acceleration_p95": 0.012851396181082499,
+        "centroid_jerk_p95": 0.04070068999344991,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 5.176219593214035e-10,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 33,
+        "rest_intersecting_pairs": 33
+      },
+      "reprojection_p95_px": 5.951308074344457e-05,
+      "conservation_max_m": 2.3551386880256624e-16,
+      "optical_flow_max_px": 6.619879809736079e-06,
+      "dense_flow_samples": 2796330,
+      "dense_optical_max_px": 5.027667080695782e-06,
+      "dense_camera_max_m": 8.777479432806538e-09,
+      "min_foreground_px": 46579,
+      "ray_checks": 512,
+      "ray_visible": 169,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.32852935791015625,
+      "motion_max_m": 0.10436686748689672
+    },
+    {
+      "id": "5cd508e9465d4c709d064efc772031ad",
+      "source": "Objaverse",
+      "creator": "AlexandriaBrock",
+      "title": "Ram",
+      "license": "CC-BY-4.0",
+      "sha256": "b07326863c36af1a4c12361633610438e9f71f7a0cc4ae46c7ef60016313e654",
+      "channels": [
+        "rotation",
+        "translation"
+      ],
+      "url": "https://sketchfab.com/3d-models/5cd508e9465d4c709d064efc772031ad",
+      "bones": 19,
+      "vertices": 768,
+      "faces": 1120,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "self_intersection_spike",
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.2513328664963718,
+        "max_edge_ratio": 1.8431303859334607,
+        "velocity_p95": 42.67821063024244,
+        "acceleration_p95": 348.5193378281184,
+        "jerk_p95": 9335.173696852664,
+        "centroid_velocity_p95": 14.835775822662924,
+        "centroid_acceleration_p95": 96.23996654444429,
+        "centroid_jerk_p95": 2397.5673821295754,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          8,
+          9,
+          14,
+          15
+        ],
+        "max_penetration_m": 0.5169004838229085,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 44,
+        "rest_intersecting_pairs": 24
+      },
+      "l1": {
+        "flags": [
+          "self_intersection_spike",
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.25133286649637254,
+        "max_edge_ratio": 1.8431303859334611,
+        "velocity_p95": 0.30757109175051317,
+        "acceleration_p95": 2.511690899149374,
+        "jerk_p95": 67.2762405738505,
+        "centroid_velocity_p95": 0.10691769170633504,
+        "centroid_acceleration_p95": 0.6935771472840507,
+        "centroid_jerk_p95": 17.278662961199487,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          8,
+          9,
+          14,
+          15
+        ],
+        "max_penetration_m": 0.0012185559705346486,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 44,
+        "rest_intersecting_pairs": 24
+      },
+      "reprojection_p95_px": 6.282824499258145e-05,
+      "conservation_max_m": 2.3055512673781017e-16,
+      "optical_flow_max_px": 3.864236567926273e-06,
+      "dense_flow_samples": 1293319,
+      "dense_optical_max_px": 3.0284066371148233e-06,
+      "dense_camera_max_m": 7.297460228999293e-09,
+      "min_foreground_px": 19420,
+      "ray_checks": 512,
+      "ray_visible": 200,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.3630218505859375,
+      "motion_max_m": 0.08276522710605198
+    },
+    {
+      "id": "16be6e9528c743b190a4b2ecb91dbce9",
+      "source": "Objaverse",
+      "creator": "stageweight",
+      "title": "Flying Saucer A",
+      "license": "CC-BY-4.0",
+      "sha256": "f791bb360141d540ca1e22f997ff07af0d135ab6671c58cdb9924c98cbe57743",
+      "channels": [
+        "rotation",
+        "translation"
+      ],
+      "url": "https://sketchfab.com/3d-models/16be6e9528c743b190a4b2ecb91dbce9",
+      "bones": 0,
+      "vertices": 792,
+      "faces": 932,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999994980847213,
+        "max_edge_ratio": 1.000000481436435,
+        "velocity_p95": 94.93557201781148,
+        "acceleration_p95": 158.66940514322772,
+        "jerk_p95": 621.8828356746968,
+        "centroid_velocity_p95": 18.80856955788063,
+        "centroid_acceleration_p95": 67.35391341296734,
+        "centroid_jerk_p95": 411.59723256584294,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 14.012399390005248,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 252,
+        "rest_intersecting_pairs": 252
+      },
+      "l1": {
+        "flags": [
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999994980847206,
+        "max_edge_ratio": 1.000000481436435,
+        "velocity_p95": 0.8162861889495112,
+        "acceleration_p95": 1.3642899207786001,
+        "jerk_p95": 5.347146060391157,
+        "centroid_velocity_p95": 0.1617220525211946,
+        "centroid_acceleration_p95": 0.579130331467231,
+        "centroid_jerk_p95": 3.539043682070461,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.09162490208006832,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 252,
+        "rest_intersecting_pairs": 252
+      },
+      "reprojection_p95_px": 6.424224646777743e-05,
+      "conservation_max_m": 1.6714670578796142e-16,
+      "optical_flow_max_px": 3.2868742475474832e-06,
+      "dense_flow_samples": 928561,
+      "dense_optical_max_px": 3.1065668475306934e-06,
+      "dense_camera_max_m": 7.505781028512606e-09,
+      "min_foreground_px": 11612,
+      "ray_checks": 512,
+      "ray_visible": 97,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.2058868408203125,
+      "motion_max_m": 0.07872762721368218
+    },
+    {
+      "id": "80fa7edc88de4316aec2b40206799b5a",
+      "source": "Objaverse",
+      "creator": "martin.s.stoller",
+      "title": "Joey The Sheep- White Wool- Rig",
+      "license": "CC-BY-4.0",
+      "sha256": "82f243cf2283ca723e8d839e91051fa6cb8c3e58aad872fe293828115ac84213",
+      "channels": [
+        "rotation",
+        "scale",
+        "translation"
+      ],
+      "url": "https://sketchfab.com/3d-models/80fa7edc88de4316aec2b40206799b5a",
+      "bones": 30,
+      "vertices": 829,
+      "faces": 1310,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.3696198142573188,
+        "max_edge_ratio": 1.4625552913056872,
+        "velocity_p95": 39.17832192745116,
+        "acceleration_p95": 135.61730899390048,
+        "jerk_p95": 696.3973091324553,
+        "centroid_velocity_p95": 6.761184134843754,
+        "centroid_acceleration_p95": 26.063125942418708,
+        "centroid_jerk_p95": 98.90903898249378,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 1.0786673744761706,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 0,
+        "rest_intersecting_pairs": 0
+      },
+      "l1": {
+        "flags": [
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.369619814257319,
+        "max_edge_ratio": 1.4625552913056872,
+        "velocity_p95": 0.15232957860065696,
+        "acceleration_p95": 0.5272948537267799,
+        "jerk_p95": 2.7076685120717827,
+        "centroid_velocity_p95": 0.026288219592694454,
+        "centroid_acceleration_p95": 0.10133626956189996,
+        "centroid_jerk_p95": 0.3845691057381116,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 2.8053242550999848e-05,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 0,
+        "rest_intersecting_pairs": 0
+      },
+      "reprojection_p95_px": 6.114641093013034e-05,
+      "conservation_max_m": 2.3055512673781017e-16,
+      "optical_flow_max_px": 4.335203956090333e-07,
+      "dense_flow_samples": 721631,
+      "dense_optical_max_px": 4.547432754348807e-07,
+      "dense_camera_max_m": 1.5026080958748727e-09,
+      "min_foreground_px": 10706,
+      "ray_checks": 512,
+      "ray_visible": 190,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.3764801025390625,
+      "motion_max_m": 0.01971192984190897
+    },
+    {
+      "id": "d1f0158342854129965ca46a869798dd",
+      "source": "Objaverse",
+      "creator": "Peter_Sawyer",
+      "title": "05_Hydrogen_Molecule",
+      "license": "CC-BY-4.0",
+      "sha256": "11403b711836e7d0ce4d0495f8d5c25a1c3013b00401df3dff8cb669dfe48d28",
+      "channels": [
+        "translation"
+      ],
+      "url": "https://sketchfab.com/3d-models/d1f0158342854129965ca46a869798dd",
+      "bones": 0,
+      "vertices": 904,
+      "faces": 1560,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [],
+        "topology_constant": true,
+        "min_edge_ratio": 1.0,
+        "max_edge_ratio": 1.0,
+        "velocity_p95": 0.026617884635925283,
+        "acceleration_p95": 0.14914691448211667,
+        "jerk_p95": 1.490248203277588,
+        "centroid_velocity_p95": 0.026328554749488715,
+        "centroid_acceleration_p95": 0.09845407605171203,
+        "centroid_jerk_p95": 0.7042459487915514,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 108,
+        "rest_intersecting_pairs": 108
+      },
+      "l1": {
+        "flags": [],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999999999999948,
+        "max_edge_ratio": 1.0000000000000073,
+        "velocity_p95": 0.4069979226966866,
+        "acceleration_p95": 2.2805149695822813,
+        "jerk_p95": 22.78648101952615,
+        "centroid_velocity_p95": 0.40257395496355325,
+        "centroid_acceleration_p95": 1.505401536679262,
+        "centroid_jerk_p95": 10.768197478733882,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 108,
+        "rest_intersecting_pairs": 108
+      },
+      "reprojection_p95_px": 4.947744621504887e-05,
+      "conservation_max_m": 2.220446049250313e-16,
+      "optical_flow_max_px": 8.60129048434654e-07,
+      "dense_flow_samples": 507696,
+      "dense_optical_max_px": 1.4354572913361893e-06,
+      "dense_camera_max_m": 3.5249481663713715e-09,
+      "min_foreground_px": 7753,
+      "ray_checks": 512,
+      "ray_visible": 205,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.41815948486328125,
+      "motion_max_m": 0.03391650319099427
+    },
+    {
+      "id": "99ed138bb3d64d67bc9ddc1400b211a9",
+      "source": "Objaverse",
+      "creator": "warrenblyth",
+      "title": "American Crow V1",
+      "license": "CC-BY-4.0",
+      "sha256": "4854b8b7f0915aa9191c9411f850c87c31a0597028db9ad7169f2a0f18ab67eb",
+      "channels": [
+        "rotation",
+        "scale",
+        "translation"
+      ],
+      "url": "https://sketchfab.com/3d-models/99ed138bb3d64d67bc9ddc1400b211a9",
+      "bones": 59,
+      "vertices": 1058,
+      "faces": 878,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [],
+        "topology_constant": true,
+        "min_edge_ratio": 0.3655443582332855,
+        "max_edge_ratio": 1.7863075796761343,
+        "velocity_p95": 0.3535274659272082,
+        "acceleration_p95": 3.7872926043884103,
+        "jerk_p95": 92.65844704453384,
+        "centroid_velocity_p95": 0.2450051283305654,
+        "centroid_acceleration_p95": 4.306842109474347,
+        "centroid_jerk_p95": 71.8495143668955,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 122,
+        "rest_intersecting_pairs": 122
+      },
+      "l1": {
+        "flags": [],
+        "topology_constant": true,
+        "min_edge_ratio": 0.3655443582332857,
+        "max_edge_ratio": 1.7863075796761323,
+        "velocity_p95": 0.11352746794704763,
+        "acceleration_p95": 1.216204626769578,
+        "jerk_p95": 29.755195538435117,
+        "centroid_velocity_p95": 0.07867793745660123,
+        "centroid_acceleration_p95": 1.38304637308444,
+        "centroid_jerk_p95": 23.072870499341978,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 122,
+        "rest_intersecting_pairs": 122
+      },
+      "reprojection_p95_px": 5.1950451414806186e-05,
+      "conservation_max_m": 2.2929868617541516e-16,
+      "optical_flow_max_px": 4.30083166237794e-06,
+      "dense_flow_samples": 566305,
+      "dense_optical_max_px": 3.438846463246637e-06,
+      "dense_camera_max_m": 1.3314244847213828e-08,
+      "min_foreground_px": 8358,
+      "ray_checks": 512,
+      "ray_visible": 211,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.36736297607421875,
+      "motion_max_m": 0.17485368455263992
+    },
+    {
+      "id": "335cd677c2014ca19e89efd65c7ddc55",
+      "source": "Objaverse",
+      "creator": "nitwit.friends",
+      "title": "Animated Beating Heart",
+      "license": "CC-BY-4.0",
+      "sha256": "d61771073d20e111969ecd2d9fd42ef7115a115db26d87bfbde10c8d2485f80a",
+      "channels": [
+        "weights"
+      ],
+      "url": "https://sketchfab.com/3d-models/335cd677c2014ca19e89efd65c7ddc55",
+      "bones": 0,
+      "vertices": 1374,
+      "faces": 1571,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "skinning_tear",
+          "self_intersection_spike",
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.0,
+        "max_edge_ratio": 12.839985084337819,
+        "velocity_p95": 20.480260539387963,
+        "acceleration_p95": 263.79726133600053,
+        "jerk_p95": 5322.1200281876445,
+        "centroid_velocity_p95": 4.599827512481161,
+        "centroid_acceleration_p95": 65.13913423287367,
+        "centroid_jerk_p95": 1323.5589410375778,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 52.12814810946839,
+        "max_torn_edges": 127,
+        "peak_intersecting_pairs": 235,
+        "rest_intersecting_pairs": 171
+      },
+      "l1": {
+        "flags": [
+          "skinning_tear",
+          "self_intersection_spike"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.0,
+        "max_edge_ratio": 12.839985084337922,
+        "velocity_p95": 0.14390985412205692,
+        "acceleration_p95": 1.8536397680904075,
+        "jerk_p95": 37.39725456146233,
+        "centroid_velocity_p95": 0.03232187915944995,
+        "centroid_acceleration_p95": 0.45771699471616534,
+        "centroid_jerk_p95": 9.300329639872599,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 127,
+        "peak_intersecting_pairs": 235,
+        "rest_intersecting_pairs": 171
+      },
+      "reprojection_p95_px": 5.81650699821836e-05,
+      "conservation_max_m": 2.2929868617541516e-16,
+      "optical_flow_max_px": 6.505645515949602e-07,
+      "dense_flow_samples": 1019948,
+      "dense_optical_max_px": 5.991962627851294e-07,
+      "dense_camera_max_m": 1.8133159168361807e-09,
+      "min_foreground_px": 15327,
+      "ray_checks": 512,
+      "ray_visible": 168,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.3585357666015625,
+      "motion_max_m": 0.027788558820111428
+    },
+    {
+      "id": "01c7918e11c646b4886d43c45dc323a3",
+      "source": "Objaverse",
+      "creator": "Friendly Ninja 27",
+      "title": "Dart Board",
+      "license": "CC-BY-4.0",
+      "sha256": "a412cbf26beb4554611631414f2816010f3d096a246e625dff939563921a8e44",
+      "channels": [
+        "rotation",
+        "scale",
+        "translation"
+      ],
+      "url": "https://sketchfab.com/3d-models/01c7918e11c646b4886d43c45dc323a3",
+      "bones": 0,
+      "vertices": 1697,
+      "faces": 2356,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "self_intersection_spike",
+          "ground_penetration",
+          "teleport"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999998179061386,
+        "max_edge_ratio": 1.0000002239890553,
+        "velocity_p95": 4.263555791022808,
+        "acceleration_p95": 13.914540131760466,
+        "jerk_p95": 637.5233050102778,
+        "centroid_velocity_p95": 2.2260691656659315,
+        "centroid_acceleration_p95": 15.434141876831545,
+        "centroid_jerk_p95": 150.9179624814895,
+        "static_animation_flag": false,
+        "teleport_frames": [
+          2,
+          3
+        ],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 0.8274455179995174,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 600,
+        "rest_intersecting_pairs": 72
+      },
+      "l1": {
+        "flags": [
+          "self_intersection_spike",
+          "teleport"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999998179061683,
+        "max_edge_ratio": 1.0000002239890435,
+        "velocity_p95": 1.3103238619140434,
+        "acceleration_p95": 4.276372787379995,
+        "jerk_p95": 195.93082394750894,
+        "centroid_velocity_p95": 0.68414058335646,
+        "centroid_acceleration_p95": 4.743393866678563,
+        "centroid_jerk_p95": 46.381803622067636,
+        "static_animation_flag": false,
+        "teleport_frames": [
+          2,
+          3
+        ],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 600,
+        "rest_intersecting_pairs": 72
+      },
+      "reprojection_p95_px": 7.4878855460904e-05,
+      "conservation_max_m": 1.2417518519112547e-16,
+      "optical_flow_max_px": 1.0183679329234928e-05,
+      "dense_flow_samples": 380624,
+      "dense_optical_max_px": 4.657090923155679e-06,
+      "dense_camera_max_m": 2.265448703192979e-08,
+      "min_foreground_px": 4135,
+      "ray_checks": 512,
+      "ray_visible": 430,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.8098297119140625,
+      "motion_max_m": 0.28066141175698806
+    },
+    {
+      "id": "7a98759bc6fa427d8d0d29f668f9eb1a",
+      "source": "Objaverse",
+      "creator": "DjArun",
+      "title": "CurtainSet - Animated",
+      "license": "CC-BY-4.0",
+      "sha256": "685e83c953d0e42b39b1fd7d1c5770f17a4d5aad8df7d303d2ff89533290aae0",
+      "channels": [
+        "scale",
+        "translation",
+        "weights"
+      ],
+      "url": "https://sketchfab.com/3d-models/7a98759bc6fa427d8d0d29f668f9eb1a",
+      "bones": 0,
+      "vertices": 1898,
+      "faces": 3276,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.371144006746854,
+        "max_edge_ratio": 2.13844160238915,
+        "velocity_p95": 1.3446260991542716,
+        "acceleration_p95": 8.856794637030227,
+        "jerk_p95": 88.33498050131959,
+        "centroid_velocity_p95": 0.7344045927932032,
+        "centroid_acceleration_p95": 5.779270254411112,
+        "centroid_jerk_p95": 43.39328856737617,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.004138589892050959,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 159,
+        "rest_intersecting_pairs": 159
+      },
+      "l1": {
+        "flags": [],
+        "topology_constant": true,
+        "min_edge_ratio": 0.37114400674685405,
+        "max_edge_ratio": 2.1384416023891477,
+        "velocity_p95": 0.22410434985904537,
+        "acceleration_p95": 1.4761324395050357,
+        "jerk_p95": 14.722496750219962,
+        "centroid_velocity_p95": 0.12240076546553157,
+        "centroid_acceleration_p95": 0.9632117090683457,
+        "centroid_jerk_p95": 7.232214761227446,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 159,
+        "rest_intersecting_pairs": 159
+      },
+      "reprojection_p95_px": 4.58750116028573e-05,
+      "conservation_max_m": 2.482594761251414e-16,
+      "optical_flow_max_px": 7.918946127918411e-07,
+      "dense_flow_samples": 1058577,
+      "dense_optical_max_px": 4.844781060471611e-07,
+      "dense_camera_max_m": 1.9486689884491773e-09,
+      "min_foreground_px": 13628,
+      "ray_checks": 512,
+      "ray_visible": 225,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.4260711669921875,
+      "motion_max_m": 0.038216114191904564
+    },
+    {
+      "id": "c4253c08adca4b148ba3c5d3b3d69d07",
+      "source": "Objaverse",
+      "creator": "jonnymehraban2",
+      "title": "Mexico Flag",
+      "license": "CC-BY-4.0",
+      "sha256": "1a53beb5104d521942f73576d7b51894b6fd639601805240b9d06f7460f6e65d",
+      "channels": [
+        "rotation",
+        "translation"
+      ],
+      "url": "https://sketchfab.com/3d-models/c4253c08adca4b148ba3c5d3b3d69d07",
+      "bones": 11,
+      "vertices": 1978,
+      "faces": 2176,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "self_intersection_spike"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9883199112561533,
+        "max_edge_ratio": 1.0647015871731862,
+        "velocity_p95": 146.08155794664498,
+        "acceleration_p95": 619.1313037529175,
+        "jerk_p95": 4220.582242082432,
+        "centroid_velocity_p95": 35.19792677380024,
+        "centroid_acceleration_p95": 144.32558746483716,
+        "centroid_jerk_p95": 637.9012843615443,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          7,
+          8,
+          9
+        ],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 381,
+        "rest_intersecting_pairs": 367
+      },
+      "l1": {
+        "flags": [
+          "self_intersection_spike"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9883199112561534,
+        "max_edge_ratio": 1.064701587173186,
+        "velocity_p95": 0.09084270195760547,
+        "acceleration_p95": 0.3850147909840371,
+        "jerk_p95": 2.624623532869856,
+        "centroid_velocity_p95": 0.021888284985335234,
+        "centroid_acceleration_p95": 0.08975072905310469,
+        "centroid_jerk_p95": 0.3966871456479344,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          7,
+          8,
+          9
+        ],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 381,
+        "rest_intersecting_pairs": 367
+      },
+      "reprojection_p95_px": 5.165753205020317e-05,
+      "conservation_max_m": 3.330680367628952e-16,
+      "optical_flow_max_px": 1.2969724585799036e-06,
+      "dense_flow_samples": 165927,
+      "dense_optical_max_px": 7.421652302611555e-07,
+      "dense_camera_max_m": 2.9203275575566262e-09,
+      "min_foreground_px": 1447,
+      "ray_checks": 512,
+      "ray_visible": 274,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.48553466796875,
+      "motion_max_m": 0.03457481612003495
+    },
+    {
+      "id": "2c079bc491fb4bb4942c0f87927f8d87",
+      "source": "Objaverse",
+      "creator": "Mateus Schwaab",
+      "title": "Penguin",
+      "license": "CC-BY-4.0",
+      "sha256": "b422f717a0e0bf96cc6b250eafbcccc3582086053135cc82c33f3e876a6e8191",
+      "channels": [
+        "rotation",
+        "scale",
+        "translation"
+      ],
+      "url": "https://sketchfab.com/3d-models/2c079bc491fb4bb4942c0f87927f8d87",
+      "bones": 21,
+      "vertices": 1993,
+      "faces": 3408,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9286526252175369,
+        "max_edge_ratio": 1.074071402837335,
+        "velocity_p95": 12.632344725903158,
+        "acceleration_p95": 53.62556219582314,
+        "jerk_p95": 429.64049288657185,
+        "centroid_velocity_p95": 5.749962986666104,
+        "centroid_acceleration_p95": 24.460350910607232,
+        "centroid_jerk_p95": 197.73097027746306,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 24.135610857250185,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 276,
+        "rest_intersecting_pairs": 276
+      },
+      "l1": {
+        "flags": [],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9286526252175367,
+        "max_edge_ratio": 1.0740714028373353,
+        "velocity_p95": 0.026961624091683074,
+        "acceleration_p95": 0.11445478104029486,
+        "jerk_p95": 0.9169956738134657,
+        "centroid_velocity_p95": 0.012272332963625796,
+        "centroid_acceleration_p95": 0.052206522281677346,
+        "centroid_jerk_p95": 0.42202363912351076,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 276,
+        "rest_intersecting_pairs": 276
+      },
+      "reprojection_p95_px": 5.7883234058869327e-05,
+      "conservation_max_m": 2.2890463418088597e-16,
+      "optical_flow_max_px": 1.7709436936764753e-07,
+      "dense_flow_samples": 746722,
+      "dense_optical_max_px": 1.546036726596322e-07,
+      "dense_camera_max_m": 5.306857510484275e-10,
+      "min_foreground_px": 11643,
+      "ray_checks": 512,
+      "ray_visible": 224,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.387847900390625,
+      "motion_max_m": 0.008020735659906162
+    },
+    {
+      "id": "2943470a34b049a78e05898a920c1dd2",
+      "source": "Objaverse",
+      "creator": "Protec-KOGA",
+      "title": "Mouse",
+      "license": "CC-BY-4.0",
+      "sha256": "e6ea042f1c3fb87d90e05adf089d9bad68c84799e6880dafa330466082c2834a",
+      "channels": [
+        "rotation",
+        "translation"
+      ],
+      "url": "https://sketchfab.com/3d-models/2943470a34b049a78e05898a920c1dd2",
+      "bones": 25,
+      "vertices": 2396,
+      "faces": 3020,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "self_intersection_spike",
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.6434768030157139,
+        "max_edge_ratio": 1.5979228768108005,
+        "velocity_p95": 19.19475877056282,
+        "acceleration_p95": 144.1620442992106,
+        "jerk_p95": 2264.169495107393,
+        "centroid_velocity_p95": 4.656047087834106,
+        "centroid_acceleration_p95": 30.18031648415069,
+        "centroid_jerk_p95": 452.40988290861975,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          12,
+          13
+        ],
+        "max_penetration_m": 40.58839511513124,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 210,
+        "rest_intersecting_pairs": 208
+      },
+      "l1": {
+        "flags": [
+          "self_intersection_spike",
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.6434768030157132,
+        "max_edge_ratio": 1.597922876810803,
+        "velocity_p95": 0.1408764115403246,
+        "acceleration_p95": 1.0580508837827183,
+        "jerk_p95": 16.617456744440418,
+        "centroid_velocity_p95": 0.03417220364877932,
+        "centroid_acceleration_p95": 0.2215028975491569,
+        "centroid_jerk_p95": 3.3203793603956853,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          12,
+          13
+        ],
+        "max_penetration_m": 0.00019871762992701666,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 210,
+        "rest_intersecting_pairs": 208
+      },
+      "reprojection_p95_px": 4.996319634882414e-05,
+      "conservation_max_m": 1.2432050435751766e-16,
+      "optical_flow_max_px": 1.0816599024778824e-06,
+      "dense_flow_samples": 265982,
+      "dense_optical_max_px": 7.708907963224187e-07,
+      "dense_camera_max_m": 1.9088152449843785e-09,
+      "min_foreground_px": 2985,
+      "ray_checks": 512,
+      "ray_visible": 213,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.4095306396484375,
+      "motion_max_m": 0.029653438288104326
+    },
+    {
+      "id": "bb8b8dab8b4c4fc1ac6af310b70f1b6e",
+      "source": "Objaverse",
+      "creator": "Daniel Orozco",
+      "title": "Forklift with Rig",
+      "license": "CC-BY-4.0",
+      "sha256": "3ea567c1e21c7ff2a4e461ca7055b47ab129ed120eddd878112c44341fc7fe9a",
+      "channels": [
+        "rotation"
+      ],
+      "url": "https://sketchfab.com/3d-models/bb8b8dab8b4c4fc1ac6af310b70f1b6e",
+      "bones": 12,
+      "vertices": 7158,
+      "faces": 6812,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "self_intersection_spike",
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999900855838058,
+        "max_edge_ratio": 1.0000109312289351,
+        "velocity_p95": 0.3012275034667757,
+        "acceleration_p95": 0.4112549649483396,
+        "jerk_p95": 0.522163963462688,
+        "centroid_velocity_p95": 0.0008927923821893057,
+        "centroid_acceleration_p95": 0.0026219171623716665,
+        "centroid_jerk_p95": 0.027146183776356317,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 193.25813635088898,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 888,
+        "rest_intersecting_pairs": 854
+      },
+      "l1": {
+        "flags": [
+          "self_intersection_spike"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999900855837973,
+        "max_edge_ratio": 1.0000109312289316,
+        "velocity_p95": 0.08091319626796195,
+        "acceleration_p95": 0.11046784676722195,
+        "jerk_p95": 0.1402592883234833,
+        "centroid_velocity_p95": 0.00023981437408157366,
+        "centroid_acceleration_p95": 0.0007042773148349291,
+        "centroid_jerk_p95": 0.0072917795374504105,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 888,
+        "rest_intersecting_pairs": 857
+      },
+      "reprojection_p95_px": 4.989156076973645e-05,
+      "conservation_max_m": 1.1443916996305594e-16,
+      "optical_flow_max_px": 1.9554459217510638e-07,
+      "dense_flow_samples": 721681,
+      "dense_optical_max_px": 2.666048793806517e-07,
+      "dense_camera_max_m": 9.470203236661276e-10,
+      "min_foreground_px": 9489,
+      "ray_checks": 512,
+      "ray_visible": 117,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.26702117919921875,
+      "motion_max_m": 0.009943778680697088
+    },
+    {
+      "id": "6f6770b0a9e64d7d9ca99d722a9561f9",
+      "source": "Objaverse",
+      "creator": "shakiller",
+      "title": "Cow2",
+      "license": "CC-BY-4.0",
+      "sha256": "04db56923fc1f44215bcf522c5859483786ab0122343dba0f12676ae47f0bed0",
+      "channels": [
+        "rotation",
+        "scale",
+        "translation"
+      ],
+      "url": "https://sketchfab.com/3d-models/6f6770b0a9e64d7d9ca99d722a9561f9",
+      "bones": 46,
+      "vertices": 2704,
+      "faces": 4864,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "skinning_tear",
+          "self_intersection_spike",
+          "ground_penetration",
+          "teleport",
+          "jitter"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.2848028836221338,
+        "max_edge_ratio": 5.631375251381942,
+        "velocity_p95": 42.78767074963456,
+        "acceleration_p95": 353.8260981691857,
+        "jerk_p95": 5744.635956805901,
+        "centroid_velocity_p95": 16.711389491739254,
+        "centroid_acceleration_p95": 221.9330737988654,
+        "centroid_jerk_p95": 3574.6733437324096,
+        "static_animation_flag": false,
+        "teleport_frames": [
+          14
+        ],
+        "jitter_frames": [
+          1,
+          2,
+          3,
+          8,
+          9,
+          10
+        ],
+        "intersection_spikes": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 90.12756207645907,
+        "max_torn_edges": 10,
+        "peak_intersecting_pairs": 102,
+        "rest_intersecting_pairs": 21
+      },
+      "l1": {
+        "flags": [
+          "skinning_tear",
+          "self_intersection_spike",
+          "teleport",
+          "jitter"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.2848028836221358,
+        "max_edge_ratio": 5.63137525138195,
+        "velocity_p95": 0.19005082818275265,
+        "acceleration_p95": 1.5715962521820592,
+        "jerk_p95": 25.51606110058477,
+        "centroid_velocity_p95": 0.0742273032709235,
+        "centroid_acceleration_p95": 0.9857644442347686,
+        "centroid_jerk_p95": 15.877696017485334,
+        "static_animation_flag": false,
+        "teleport_frames": [
+          14
+        ],
+        "jitter_frames": [
+          1,
+          2,
+          3,
+          8,
+          9,
+          10
+        ],
+        "intersection_spikes": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 10,
+        "peak_intersecting_pairs": 102,
+        "rest_intersecting_pairs": 21
+      },
+      "reprojection_p95_px": 4.766811711870184e-05,
+      "conservation_max_m": 2.2247786310271853e-16,
+      "optical_flow_max_px": 8.770090916938965e-06,
+      "dense_flow_samples": 512932,
+      "dense_optical_max_px": 3.190302367857491e-06,
+      "dense_camera_max_m": 1.284100855254673e-08,
+      "min_foreground_px": 6997,
+      "ray_checks": 512,
+      "ray_visible": 210,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.42917633056640625,
+      "motion_max_m": 0.24444154617758737
+    },
+    {
+      "id": "e6b2c8a5be864ad6afba3bdfdde1aff2",
+      "source": "Objaverse",
+      "creator": "SusanKing",
+      "title": "Pirate Flag animated",
+      "license": "CC-BY-4.0",
+      "sha256": "ee6076005b4f7f2cda2b97baa832cb5b5d6a9eb7dc0df3423756d4c324cf38c8",
+      "channels": [
+        "weights"
+      ],
+      "url": "https://sketchfab.com/3d-models/e6b2c8a5be864ad6afba3bdfdde1aff2",
+      "bones": 0,
+      "vertices": 2840,
+      "faces": 5120,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "self_intersection_spike",
+          "ground_penetration",
+          "jitter"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.48074858169447154,
+        "max_edge_ratio": 2.1559800503072495,
+        "velocity_p95": 484.6040251575048,
+        "acceleration_p95": 8673.82393739641,
+        "jerk_p95": 165149.3043868398,
+        "centroid_velocity_p95": 106.04898736015964,
+        "centroid_acceleration_p95": 1077.6272396806733,
+        "centroid_jerk_p95": 18526.366105369674,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "intersection_spikes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 0.0061447607188976645,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 12,
+        "rest_intersecting_pairs": 0
+      },
+      "l1": {
+        "flags": [
+          "self_intersection_spike",
+          "jitter"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.48074858169447066,
+        "max_edge_ratio": 2.1559800503072606,
+        "velocity_p95": 0.9151043390083143,
+        "acceleration_p95": 16.37925710238545,
+        "jerk_p95": 311.8604823380953,
+        "centroid_velocity_p95": 0.2002581147549864,
+        "centroid_acceleration_p95": 2.0349425751155006,
+        "centroid_jerk_p95": 34.98435243819979,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "intersection_spikes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 12,
+        "rest_intersecting_pairs": 0
+      },
+      "reprojection_p95_px": 6.041031465664609e-05,
+      "conservation_max_m": 3.3422589073858084e-16,
+      "optical_flow_max_px": 9.194280190612687e-06,
+      "dense_flow_samples": 282073,
+      "dense_optical_max_px": 3.833916193177571e-06,
+      "dense_camera_max_m": 1.322724558852063e-08,
+      "min_foreground_px": 2552,
+      "ray_checks": 512,
+      "ray_visible": 412,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.7909927368164062,
+      "motion_max_m": 0.13895058858060683
+    },
+    {
+      "id": "5e892fc786db4ca1b36738ab5e40e64d",
+      "source": "Objaverse",
+      "creator": "KIFIR",
+      "title": "Old Gramophone",
+      "license": "CC-BY-4.0",
+      "sha256": "040e1df62ca766a711072979cf6a080d2df0db334e15852eb56848921ed01a5c",
+      "channels": [
+        "rotation"
+      ],
+      "url": "https://sketchfab.com/3d-models/5e892fc786db4ca1b36738ab5e40e64d",
+      "bones": 0,
+      "vertices": 3275,
+      "faces": 3838,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "self_intersection_spike",
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999993977736704,
+        "max_edge_ratio": 1.0000004810901466,
+        "velocity_p95": 1.5976035200862044,
+        "acceleration_p95": 5.283935805434185,
+        "jerk_p95": 22.64135841907185,
+        "centroid_velocity_p95": 0.08779026611627594,
+        "centroid_acceleration_p95": 0.4864601361687396,
+        "centroid_jerk_p95": 2.914384464159634,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 0.032855689615800446,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 721,
+        "rest_intersecting_pairs": 715
+      },
+      "l1": {
+        "flags": [
+          "self_intersection_spike"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999993977736706,
+        "max_edge_ratio": 1.0000004810901462,
+        "velocity_p95": 0.6917652767888801,
+        "acceleration_p95": 2.2879539691948287,
+        "jerk_p95": 9.803750039809985,
+        "centroid_velocity_p95": 0.03801334747684899,
+        "centroid_acceleration_p95": 0.21063813800618045,
+        "centroid_jerk_p95": 1.2619338591615732,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 721,
+        "rest_intersecting_pairs": 715
+      },
+      "reprojection_p95_px": 5.033995837425026e-05,
+      "conservation_max_m": 1.2415397860140698e-16,
+      "optical_flow_max_px": 2.0430033973368613e-06,
+      "dense_flow_samples": 974944,
+      "dense_optical_max_px": 1.1705988201527391e-06,
+      "dense_camera_max_m": 5.119008852365243e-09,
+      "min_foreground_px": 15232,
+      "ray_checks": 512,
+      "ray_visible": 128,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.28008270263671875,
+      "motion_max_m": 0.0626409014899607
+    },
+    {
+      "id": "f8ecf3f985d84be7b1cb5501f45bc688",
+      "source": "Objaverse",
+      "creator": "Miguelangelo Rosario",
+      "title": "Don't overlook the Hippo",
+      "license": "CC-BY-4.0",
+      "sha256": "0b9ab5dce71328e4c5c374f7e21f35a301c6676eb5851fc67ba8fb445b50b207",
+      "channels": [
+        "rotation",
+        "scale",
+        "translation"
+      ],
+      "url": "https://sketchfab.com/3d-models/f8ecf3f985d84be7b1cb5501f45bc688",
+      "bones": 42,
+      "vertices": 3443,
+      "faces": 5369,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "skinning_tear",
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.04847075640474078,
+        "max_edge_ratio": 63.71164430898214,
+        "velocity_p95": 99.76916885079694,
+        "acceleration_p95": 427.10589298766854,
+        "jerk_p95": 2726.3806914233123,
+        "centroid_velocity_p95": 45.896984319772194,
+        "centroid_acceleration_p95": 182.28367481163883,
+        "centroid_jerk_p95": 855.2903758040854,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.30312092378636635,
+        "max_torn_edges": 8,
+        "peak_intersecting_pairs": 678,
+        "rest_intersecting_pairs": 678
+      },
+      "l1": {
+        "flags": [
+          "skinning_tear",
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.04847075640473933,
+        "max_edge_ratio": 63.71164430898203,
+        "velocity_p95": 0.3382218193548394,
+        "acceleration_p95": 1.4479075434565891,
+        "jerk_p95": 9.242549059280167,
+        "centroid_velocity_p95": 0.1555927719789729,
+        "centroid_acceleration_p95": 0.617949581455246,
+        "centroid_jerk_p95": 2.8994715533205655,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 5.885592324418895e-05,
+        "max_torn_edges": 8,
+        "peak_intersecting_pairs": 678,
+        "rest_intersecting_pairs": 678
+      },
+      "reprojection_p95_px": 5.8136185015335145e-05,
+      "conservation_max_m": 2.237726045655905e-16,
+      "optical_flow_max_px": 1.7931660779573144e-06,
+      "dense_flow_samples": 717832,
+      "dense_optical_max_px": 9.017035519108614e-07,
+      "dense_camera_max_m": 2.7422143623674664e-09,
+      "min_foreground_px": 9974,
+      "ray_checks": 512,
+      "ray_visible": 187,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.31988525390625,
+      "motion_max_m": 0.03638553310505452
+    },
+    {
+      "id": "3f0a62dcb6a14eec8c2bad845cecd9dc",
+      "source": "Objaverse",
+      "creator": "Yanez Designs",
+      "title": "Low Poly Rigged Paper Dragon",
+      "license": "CC-BY-4.0",
+      "sha256": "d61e9e2fbce5af541db8f158beb0162203bc08136d8613171feffd69c8af04a6",
+      "channels": [
+        "rotation",
+        "translation"
+      ],
+      "url": "https://sketchfab.com/3d-models/3f0a62dcb6a14eec8c2bad845cecd9dc",
+      "bones": 20,
+      "vertices": 3698,
+      "faces": 2252,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "self_intersection_spike",
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.2444049611840176,
+        "max_edge_ratio": 2.0988423096623814,
+        "velocity_p95": 93.22684163816908,
+        "acceleration_p95": 763.5175441533454,
+        "jerk_p95": 6090.148744547896,
+        "centroid_velocity_p95": 80.56561448654767,
+        "centroid_acceleration_p95": 836.2398529519171,
+        "centroid_jerk_p95": 6884.438992235785,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 290.2310262277024,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 176,
+        "rest_intersecting_pairs": 143
+      },
+      "l1": {
+        "flags": [
+          "self_intersection_spike",
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.2444049611840176,
+        "max_edge_ratio": 2.0988423096623814,
+        "velocity_p95": 0.24396326570359556,
+        "acceleration_p95": 1.9980322214131019,
+        "jerk_p95": 15.937175927370088,
+        "centroid_velocity_p95": 0.21083037962219608,
+        "centroid_acceleration_p95": 2.1883376273693242,
+        "centroid_jerk_p95": 18.01573655795022,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 0.4220941755923151,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 176,
+        "rest_intersecting_pairs": 143
+      },
+      "reprojection_p95_px": 5.93308019760933e-05,
+      "conservation_max_m": 2.4827765763866867e-16,
+      "optical_flow_max_px": 1.0113675805849412e-05,
+      "dense_flow_samples": 216066,
+      "dense_optical_max_px": 6.151413701647602e-06,
+      "dense_camera_max_m": 2.8344440356581783e-08,
+      "min_foreground_px": 2471,
+      "ray_checks": 512,
+      "ray_visible": 209,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.4061279296875,
+      "motion_max_m": 0.36720647812578794
+    },
+    {
+      "id": "20a57636ec0c44c996e7f36313792cea",
+      "source": "Objaverse",
+      "creator": "Kapi777",
+      "title": "Giraffe+motions",
+      "license": "CC-BY-4.0",
+      "sha256": "7194c1a502f8c0c391d20da150536517c651e45fef6f3c74681d0efbae5e81a2",
+      "channels": [
+        "rotation",
+        "scale",
+        "translation"
+      ],
+      "url": "https://sketchfab.com/3d-models/20a57636ec0c44c996e7f36313792cea",
+      "bones": 39,
+      "vertices": 4989,
+      "faces": 8442,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "skinning_tear",
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.08405391417881374,
+        "max_edge_ratio": 3.8067918899822693,
+        "velocity_p95": 2.1813785883523518,
+        "acceleration_p95": 8.604362857137339,
+        "jerk_p95": 111.84199590424717,
+        "centroid_velocity_p95": 0.9191445143122903,
+        "centroid_acceleration_p95": 4.032304975884583,
+        "centroid_jerk_p95": 45.724834452617074,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.016973874571306915,
+        "max_torn_edges": 10,
+        "peak_intersecting_pairs": 527,
+        "rest_intersecting_pairs": 527
+      },
+      "l1": {
+        "flags": [
+          "skinning_tear",
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.08405391417881533,
+        "max_edge_ratio": 3.806791889982275,
+        "velocity_p95": 0.9695312097413401,
+        "acceleration_p95": 3.8242780847293822,
+        "jerk_p95": 49.70907212893928,
+        "centroid_velocity_p95": 0.4085211515537194,
+        "centroid_acceleration_p95": 1.7921902883755614,
+        "centroid_jerk_p95": 20.32276941691265,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.00557526932128211,
+        "max_torn_edges": 10,
+        "peak_intersecting_pairs": 527,
+        "rest_intersecting_pairs": 527
+      },
+      "reprojection_p95_px": 5.226957461075793e-05,
+      "conservation_max_m": 2.5438405243138006e-16,
+      "optical_flow_max_px": 1.5978629211761331e-06,
+      "dense_flow_samples": 561137,
+      "dense_optical_max_px": 2.3863212993548553e-06,
+      "dense_camera_max_m": 8.515567100925836e-09,
+      "min_foreground_px": 6552,
+      "ray_checks": 512,
+      "ray_visible": 191,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.40048980712890625,
+      "motion_max_m": 0.11296547851876002
+    },
+    {
+      "id": "161e0529cd064993984fe5eee42105dc",
+      "source": "Objaverse",
+      "creator": "1674143",
+      "title": "Turtle",
+      "license": "CC-BY-4.0",
+      "sha256": "0e258ce0bdca26488a650beff7f7755e92bd5f80147f5cd99dc91ce5800a62ef",
+      "channels": [
+        "rotation",
+        "scale",
+        "translation"
+      ],
+      "url": "https://sketchfab.com/3d-models/161e0529cd064993984fe5eee42105dc",
+      "bones": 42,
+      "vertices": 5560,
+      "faces": 9836,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "skinning_tear",
+          "self_intersection_spike"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.23681779505697792,
+        "max_edge_ratio": 8.16966898481947,
+        "velocity_p95": 0.08103891477634838,
+        "acceleration_p95": 0.12171793298143721,
+        "jerk_p95": 0.7033659694478104,
+        "centroid_velocity_p95": 0.010663134113930836,
+        "centroid_acceleration_p95": 0.05244549969841391,
+        "centroid_jerk_p95": 0.460933920945569,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 6,
+        "peak_intersecting_pairs": 781,
+        "rest_intersecting_pairs": 753
+      },
+      "l1": {
+        "flags": [
+          "skinning_tear",
+          "self_intersection_spike",
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.2368177950569838,
+        "max_edge_ratio": 8.169668984819538,
+        "velocity_p95": 0.07616581793490176,
+        "acceleration_p95": 0.11439869288059996,
+        "jerk_p95": 0.6610706043932066,
+        "centroid_velocity_p95": 0.01002193000459851,
+        "centroid_acceleration_p95": 0.049291804962582925,
+        "centroid_jerk_p95": 0.4332166737373327,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 0.010585626869490652,
+        "max_torn_edges": 6,
+        "peak_intersecting_pairs": 781,
+        "rest_intersecting_pairs": 753
+      },
+      "reprojection_p95_px": 5.0420513515819495e-05,
+      "conservation_max_m": 1.6653345369377348e-16,
+      "optical_flow_max_px": 2.4765686780339804e-07,
+      "dense_flow_samples": 365514,
+      "dense_optical_max_px": 2.4984297162297346e-07,
+      "dense_camera_max_m": 1.160797823154602e-09,
+      "min_foreground_px": 5251,
+      "ray_checks": 512,
+      "ray_visible": 156,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.3206634521484375,
+      "motion_max_m": 0.013744069441761729
+    },
+    {
+      "id": "4c3c3b9a064f4f89a867c6817ad0c9b0",
+      "source": "Objaverse",
+      "creator": "nicolefh",
+      "title": "Heron",
+      "license": "CC-BY-4.0",
+      "sha256": "0d3b99c9c6a298fc9e41ecffa5cf58e94fab59c52d9a1aafd0061545080f5c45",
+      "channels": [
+        "rotation",
+        "scale",
+        "translation"
+      ],
+      "url": "https://sketchfab.com/3d-models/4c3c3b9a064f4f89a867c6817ad0c9b0",
+      "bones": 26,
+      "vertices": 9422,
+      "faces": 10058,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "skinning_tear",
+          "self_intersection_spike",
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.0430379309384304,
+        "max_edge_ratio": 84.91343920817866,
+        "velocity_p95": 54.62861735313443,
+        "acceleration_p95": 260.95641200137754,
+        "jerk_p95": 2324.1605573347406,
+        "centroid_velocity_p95": 8.057908414244062,
+        "centroid_acceleration_p95": 60.71922639860057,
+        "centroid_jerk_p95": 491.6002415583132,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 15.653146707231617,
+        "max_torn_edges": 3856,
+        "peak_intersecting_pairs": 1145,
+        "rest_intersecting_pairs": 744
+      },
+      "l1": {
+        "flags": [
+          "skinning_tear",
+          "self_intersection_spike",
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.04303793093818605,
+        "max_edge_ratio": 84.91343920817485,
+        "velocity_p95": 4.849408340608032,
+        "acceleration_p95": 23.16522478894508,
+        "jerk_p95": 206.3168379092173,
+        "centroid_velocity_p95": 0.7153043618016637,
+        "centroid_acceleration_p95": 5.3900746019106265,
+        "centroid_jerk_p95": 43.639587219423085,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "max_penetration_m": 1.3887191443531948,
+        "max_torn_edges": 3856,
+        "peak_intersecting_pairs": 1145,
+        "rest_intersecting_pairs": 744
+      },
+      "reprojection_p95_px": 5.490071570996307e-05,
+      "conservation_max_m": 4.611102534756203e-16,
+      "optical_flow_max_px": 6.243735656808558e-06,
+      "dense_flow_samples": 59428,
+      "dense_optical_max_px": 4.184454396009514e-06,
+      "dense_camera_max_m": 5.4631172579828235e-08,
+      "min_foreground_px": 403,
+      "ray_checks": 512,
+      "ray_visible": 196,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.36832427978515625,
+      "motion_max_m": 0.7409569449385853
+    },
+    {
+      "id": "5fbd4c5fcfd9406da6acfaa0c938d1fe",
+      "source": "Objaverse",
+      "creator": "a855424",
+      "title": "31719斑馬",
+      "license": "CC-BY-4.0",
+      "sha256": "7bb40569aeb984185f1f21985df8e86f78293fad2024fcc6e3cf3d580bd95eff",
+      "channels": [
+        "weights"
+      ],
+      "url": "https://sketchfab.com/3d-models/5fbd4c5fcfd9406da6acfaa0c938d1fe",
+      "bones": 0,
+      "vertices": 7752,
+      "faces": 15118,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "skinning_tear",
+          "self_intersection_spike",
+          "ground_penetration",
+          "jitter"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.07665584216444903,
+        "max_edge_ratio": 4.472100939696837,
+        "velocity_p95": 2.8230265813479574,
+        "acceleration_p95": 25.836617979553193,
+        "jerk_p95": 413.36439872162816,
+        "centroid_velocity_p95": 0.4573931129423391,
+        "centroid_acceleration_p95": 7.28168922766678,
+        "centroid_jerk_p95": 126.535915838853,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [
+          1,
+          2
+        ],
+        "intersection_spikes": [
+          3,
+          11,
+          12,
+          13,
+          15
+        ],
+        "max_penetration_m": 1.5003694296763115,
+        "max_torn_edges": 5,
+        "peak_intersecting_pairs": 838,
+        "rest_intersecting_pairs": 805
+      },
+      "l1": {
+        "flags": [
+          "skinning_tear",
+          "self_intersection_spike",
+          "ground_penetration",
+          "jitter"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.0766558421644509,
+        "max_edge_ratio": 4.472100939696831,
+        "velocity_p95": 0.49029522654547236,
+        "acceleration_p95": 4.487230318392985,
+        "jerk_p95": 71.79195295436486,
+        "centroid_velocity_p95": 0.07943873480047811,
+        "centroid_acceleration_p95": 1.2646630722860128,
+        "centroid_jerk_p95": 21.97639793130284,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [
+          1,
+          2
+        ],
+        "intersection_spikes": [
+          3,
+          11,
+          12,
+          13,
+          15
+        ],
+        "max_penetration_m": 0.03160472279731027,
+        "max_torn_edges": 5,
+        "peak_intersecting_pairs": 838,
+        "rest_intersecting_pairs": 805
+      },
+      "reprojection_p95_px": 4.671893331374055e-05,
+      "conservation_max_m": 2.2929868617541516e-16,
+      "optical_flow_max_px": 2.597943215128147e-06,
+      "dense_flow_samples": 612218,
+      "dense_optical_max_px": 1.973393863152217e-06,
+      "dense_camera_max_m": 7.81261493803152e-09,
+      "min_foreground_px": 8887,
+      "ray_checks": 512,
+      "ray_visible": 195,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.38614654541015625,
+      "motion_max_m": 0.1239739636589366
+    },
+    {
+      "id": "pinwheel",
+      "source": "original",
+      "creator": "MeshForge contributors",
+      "title": "Pinwheel",
+      "license": "CC0-1.0",
+      "bones": 2,
+      "vertices": 196,
+      "faces": 352,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999991330432548,
+        "max_edge_ratio": 1.000001367718638,
+        "velocity_p95": 3.2075890269419634,
+        "acceleration_p95": 10.233876334573212,
+        "jerk_p95": 32.650646851049736,
+        "centroid_velocity_p95": 1.847597323366602e-08,
+        "centroid_acceleration_p95": 1.833941613395101e-07,
+        "centroid_jerk_p95": 3.5177995318524503e-06,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 1.25,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 26,
+        "rest_intersecting_pairs": 26
+      },
+      "l1": {
+        "flags": [],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999991330432537,
+        "max_edge_ratio": 1.0000013677186337,
+        "velocity_p95": 1.4319593809311315,
+        "acceleration_p95": 4.568694772769085,
+        "jerk_p95": 14.576181567875363,
+        "centroid_velocity_p95": 8.248205470104953e-09,
+        "centroid_acceleration_p95": 8.18723827886767e-08,
+        "centroid_jerk_p95": 1.570446458170432e-06,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 26,
+        "rest_intersecting_pairs": 26
+      },
+      "reprojection_p95_px": 5.497702019941368e-05,
+      "conservation_max_m": 2.2929868617541516e-16,
+      "optical_flow_max_px": 3.619684863841109e-06,
+      "dense_flow_samples": 711074,
+      "dense_optical_max_px": 4.4680555273074626e-06,
+      "dense_camera_max_m": 9.813657968289791e-09,
+      "min_foreground_px": 10245,
+      "ray_checks": 512,
+      "ray_visible": 206,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.41829681396484375,
+      "motion_max_m": 0.11913996916641013
+    },
+    {
+      "id": "pendulum",
+      "source": "original",
+      "creator": "MeshForge contributors",
+      "title": "Pendulum",
+      "license": "CC0-1.0",
+      "bones": 2,
+      "vertices": 222,
+      "faces": 420,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999975232810357,
+        "max_edge_ratio": 1.000003161643361,
+        "velocity_p95": 2.980015991412377,
+        "acceleration_p95": 14.955952418576276,
+        "jerk_p95": 104.06358394152501,
+        "centroid_velocity_p95": 0.9417666086476106,
+        "centroid_acceleration_p95": 4.5690229471277375,
+        "centroid_jerk_p95": 30.94418650512743,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 1.25,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 26,
+        "rest_intersecting_pairs": 26
+      },
+      "l1": {
+        "flags": [],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999975232810348,
+        "max_edge_ratio": 1.0000031616433611,
+        "velocity_p95": 2.121007821269707,
+        "acceleration_p95": 10.644805982837491,
+        "jerk_p95": 74.06660772471925,
+        "centroid_velocity_p95": 0.6702965180416756,
+        "centroid_acceleration_p95": 3.2519736250895805,
+        "centroid_jerk_p95": 22.024332013430378,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 26,
+        "rest_intersecting_pairs": 26
+      },
+      "reprojection_p95_px": 6.832571801616441e-05,
+      "conservation_max_m": 2.238801616996866e-16,
+      "optical_flow_max_px": 6.783500793126048e-06,
+      "dense_flow_samples": 709315,
+      "dense_optical_max_px": 4.115660773513629e-06,
+      "dense_camera_max_m": 1.5657022161117578e-08,
+      "min_foreground_px": 10237,
+      "ray_checks": 512,
+      "ray_visible": 205,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.4022979736328125,
+      "motion_max_m": 0.2186945052436222
+    },
+    {
+      "id": "seesaw",
+      "source": "original",
+      "creator": "MeshForge contributors",
+      "title": "Seesaw",
+      "license": "CC0-1.0",
+      "bones": 2,
+      "vertices": 288,
+      "faces": 548,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999969290694488,
+        "max_edge_ratio": 1.000003200702035,
+        "velocity_p95": 2.7738358910750507,
+        "acceleration_p95": 13.825502576131777,
+        "jerk_p95": 98.37334242339253,
+        "centroid_velocity_p95": 0.3298098141804149,
+        "centroid_acceleration_p95": 1.600086711278874,
+        "centroid_jerk_p95": 10.83676618613805,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 1.25,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 26,
+        "rest_intersecting_pairs": 26
+      },
+      "l1": {
+        "flags": [],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999969290694507,
+        "max_edge_ratio": 1.0000032007020359,
+        "velocity_p95": 1.4298122728147094,
+        "acceleration_p95": 7.126547509457442,
+        "jerk_p95": 50.707906970032326,
+        "centroid_velocity_p95": 0.17000505384157125,
+        "centroid_acceleration_p95": 0.8247869402496378,
+        "centroid_jerk_p95": 5.585961786856665,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 26,
+        "rest_intersecting_pairs": 26
+      },
+      "reprojection_p95_px": 4.84629678892963e-05,
+      "conservation_max_m": 4.449557262054371e-16,
+      "optical_flow_max_px": 4.0167674975552694e-06,
+      "dense_flow_samples": 517115,
+      "dense_optical_max_px": 5.237824692667075e-06,
+      "dense_camera_max_m": 1.4671818060039076e-08,
+      "min_foreground_px": 7690,
+      "ray_checks": 512,
+      "ray_visible": 215,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.41130828857421875,
+      "motion_max_m": 0.13745732980927766
+    },
+    {
+      "id": "clock",
+      "source": "original",
+      "creator": "MeshForge contributors",
+      "title": "Clock",
+      "license": "CC0-1.0",
+      "bones": 2,
+      "vertices": 318,
+      "faces": 564,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.999999187357685,
+        "max_edge_ratio": 1.0000008410758927,
+        "velocity_p95": 0.41407691896070703,
+        "acceleration_p95": 1.6486547942026666,
+        "jerk_p95": 6.564190833969717,
+        "centroid_velocity_p95": 0.027044214953876277,
+        "centroid_acceleration_p95": 0.10767721829310449,
+        "centroid_jerk_p95": 0.42872259138746094,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 1.25,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 147,
+        "rest_intersecting_pairs": 147
+      },
+      "l1": {
+        "flags": [],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999991873576813,
+        "max_edge_ratio": 1.0000008410758991,
+        "velocity_p95": 0.19170227496903458,
+        "acceleration_p95": 0.7632660991598275,
+        "jerk_p95": 3.0389772010506566,
+        "centroid_velocity_p95": 0.01252046973403671,
+        "centroid_acceleration_p95": 0.04985056341934796,
+        "centroid_jerk_p95": 0.19848267878925932,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 147,
+        "rest_intersecting_pairs": 147
+      },
+      "reprojection_p95_px": 6.152747293089832e-05,
+      "conservation_max_m": 2.2247786310271853e-16,
+      "optical_flow_max_px": 2.673745458492335e-06,
+      "dense_flow_samples": 1290049,
+      "dense_optical_max_px": 2.6489337285791356e-06,
+      "dense_camera_max_m": 7.967780629252091e-09,
+      "min_foreground_px": 17764,
+      "ray_checks": 512,
+      "ray_visible": 227,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.397308349609375,
+      "motion_max_m": 0.10685748020391687
+    },
+    {
+      "id": "crane",
+      "source": "original",
+      "creator": "MeshForge contributors",
+      "title": "Crane",
+      "license": "CC0-1.0",
+      "bones": 2,
+      "vertices": 230,
+      "faces": 432,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999910206212842,
+        "max_edge_ratio": 1.0000120782147341,
+        "velocity_p95": 3.213428955604843,
+        "acceleration_p95": 16.020032374329116,
+        "jerk_p95": 99.10787245082724,
+        "centroid_velocity_p95": 0.9708510737707122,
+        "centroid_acceleration_p95": 4.705213386492833,
+        "centroid_jerk_p95": 28.397217321037406,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 1.25,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 86,
+        "rest_intersecting_pairs": 86
+      },
+      "l1": {
+        "flags": [],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999910206212841,
+        "max_edge_ratio": 1.0000120782147286,
+        "velocity_p95": 1.5720890920851038,
+        "acceleration_p95": 7.837396904825189,
+        "jerk_p95": 48.48602765838372,
+        "centroid_velocity_p95": 0.47496440848706134,
+        "centroid_acceleration_p95": 2.301907010558318,
+        "centroid_jerk_p95": 13.892622557628794,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 86,
+        "rest_intersecting_pairs": 86
+      },
+      "reprojection_p95_px": 5.5398707366443205e-05,
+      "conservation_max_m": 4.449557262054371e-16,
+      "optical_flow_max_px": 6.085118173996741e-06,
+      "dense_flow_samples": 317110,
+      "dense_optical_max_px": 3.0840672462222384e-06,
+      "dense_camera_max_m": 1.4792185758084119e-08,
+      "min_foreground_px": 3986,
+      "ray_checks": 512,
+      "ray_visible": 214,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.40351104736328125,
+      "motion_max_m": 0.15264967031000148
+    },
+    {
+      "id": "signal",
+      "source": "original",
+      "creator": "MeshForge contributors",
+      "title": "Signal",
+      "license": "CC0-1.0",
+      "bones": 2,
+      "vertices": 164,
+      "faces": 304,
+      "smoothed_frames": [],
+      "rolled_back": false,
+      "l0": {
+        "flags": [
+          "ground_penetration"
+        ],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999991047989146,
+        "max_edge_ratio": 1.0000011292405167,
+        "velocity_p95": 1.0786786842912501,
+        "acceleration_p95": 8.880167001926118,
+        "jerk_p95": 38.03422569132686,
+        "centroid_velocity_p95": 0.17154935604387778,
+        "centroid_acceleration_p95": 0.8322794338271804,
+        "centroid_jerk_p95": 5.636728131948349,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 1.25,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 30,
+        "rest_intersecting_pairs": 30
+      },
+      "l1": {
+        "flags": [],
+        "topology_constant": true,
+        "min_edge_ratio": 0.9999991047989173,
+        "max_edge_ratio": 1.0000011292405153,
+        "velocity_p95": 0.5675682332890636,
+        "acceleration_p95": 4.672476400983729,
+        "jerk_p95": 20.012463947341367,
+        "centroid_velocity_p95": 0.09026410399096278,
+        "centroid_acceleration_p95": 0.4379203693734769,
+        "centroid_jerk_p95": 2.9658765617343805,
+        "static_animation_flag": false,
+        "teleport_frames": [],
+        "jitter_frames": [],
+        "intersection_spikes": [],
+        "max_penetration_m": 0.0,
+        "max_torn_edges": 0,
+        "peak_intersecting_pairs": 30,
+        "rest_intersecting_pairs": 30
+      },
+      "reprojection_p95_px": 5.522861221960697e-05,
+      "conservation_max_m": 4.440892098500626e-16,
+      "optical_flow_max_px": 2.1414017175080336e-06,
+      "dense_flow_samples": 396463,
+      "dense_optical_max_px": 3.067260720104181e-06,
+      "dense_camera_max_m": 1.4592898471612956e-08,
+      "min_foreground_px": 5651,
+      "ray_checks": 512,
+      "ray_visible": 212,
+      "ray_disagreements": 0,
+      "visible_fraction": 0.4338836669921875,
+      "motion_max_m": 0.15498637530639947
+    }
+  ]
+}

@@ -1,10 +1,10 @@
-"""MeshForge 3D data curation and 4D counterfactual replay."""
+"""MeshForge 3D and 4D data curation, simulation and evaluation."""
 
 from importlib import import_module
 
 from meshforge.contracts import AssetRecord, AssetSource, SalvageTier
 
-__version__ = "1.5.0"
+__version__ = "2.0.0"
 __all__ = [
     "AssetRecord",
     "AssetSource",
@@ -15,6 +15,7 @@ __all__ = [
     "ad_worldmodel",
     "annotate",
     "coding_ops",
+    "dynamic4d",
     "geometry",
     "parametric",
     "streaming",
@@ -34,6 +35,7 @@ def __getattr__(name: str):
         "lakehouse",
         "curation",
         "coding_ops",
+        "dynamic4d",
         "parametric",
         "streaming",
     }:

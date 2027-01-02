@@ -29,7 +29,7 @@ from meshforge.recipe import (
     run_recipe,
 )
 
-app = typer.Typer(no_args_is_help=True, help="Declarative 3D asset curation.")
+app = typer.Typer(no_args_is_help=True, help="Curate 3D assets, simulate 4D scenes and evaluate data.")
 
 _CORE = ("pydantic", "pyyaml", "numpy", "pillow", "trimesh", "scipy", "typer", "rich")
 _OPTIONAL = (
@@ -48,7 +48,15 @@ _OPTIONAL = (
 def _command_errors():
     try:
         yield
-    except (OSError, KeyError, RuntimeError, ValueError, ImportError, yaml.YAMLError) as error:
+    except (
+        OSError,
+        KeyError,
+        RuntimeError,
+        ValueError,
+        ImportError,
+        yaml.YAMLError,
+        subprocess.SubprocessError,
+    ) as error:
         typer.echo(f"Error: {error}", err=True)
         raise typer.Exit(1) from error
 
@@ -725,6 +733,198 @@ def ad_worldmodel_qc(
                 "strata": [{"stratum": k, "count": v} for k, v in sorted(recipe.strata.items())],
             }
         )
+
+
+@app.command("dynamic4d-export")
+def dynamic4d_export(
+    source: Annotated[Path, typer.Argument(exists=True, dir_okay=False, help="Embedded GLB.")],
+    rights: Annotated[Path, typer.Option(exists=True, dir_okay=False, help="RightsRecord JSON.")],
+    output: Annotated[Path, typer.Option("--output", "-o", help="New bundle directory.")],
+    frames: Annotated[int, typer.Option(min=2)] = 16,
+    fps: float = 12.0,
+    start_s: float = 0.0,
+    loop: bool = False,
+    keep_scale: Annotated[bool, typer.Option(help="Keep source scale when grounding.")] = False,
+    views: Annotated[int, typer.Option(min=1)] = 4,
+    resolution: Annotated[int, typer.Option(min=8)] = 288,
+    points: Annotated[int, typer.Option(min=1)] = 2048,
+    seed: Annotated[int, typer.Option(min=0)] = 0,
+    samples: Annotated[int, typer.Option(min=1)] = 16,
+    backend: Annotated[str, typer.Option(help="CPU or OPTIX.")] = "CPU",
+    blender_bin: str | None = None,
+):
+    """Audit and clean an animated GLB, then export synchronized tracks, masks and flow."""
+    with _command_errors():
+        from meshforge.dynamic4d import asset_pipeline as assets
+        from meshforge.sequence import RightsRecord
+        from meshforge.sequence.sanitizer_v11 import public_record_allowed
+
+        record = RightsRecord.from_dict(json.loads(rights.read_bytes()))
+        if not public_record_allowed({"rights": record.to_dict()}):
+            raise ValueError("Explicit public export rights with a supported license are required")
+        if output.exists():
+            raise FileExistsError(output)
+        if backend.upper() not in {"CPU", "OPTIX"}:
+            raise ValueError("Choose CPU or OPTIX")
+        blender = blender_bin or os.environ.get("BLENDER_EXECUTABLE") or "blender"
+        asset = assets.load_animated_glb(
+            source,
+            frame_count=frames,
+            fps=fps,
+            start_s=start_s,
+            loop=loop,
+            rights=record,
+            blender_path=blender,
+        )
+        before = assets.audit_dynamic_4d_asset(asset)
+        cleaned = assets.clean_dynamic_4d_asset(asset, target_size_m=None if keep_scale else 1.0)
+        after = assets.audit_dynamic_4d_asset(cleaned)
+        bundle = assets.export_dynamic_4d_bundle(
+            cleaned,
+            output,
+            views=views,
+            resolution=resolution,
+            points=points,
+            seed=seed,
+            samples=samples,
+            backend=backend.upper(),
+            blender_path=blender,
+        )
+        _emit_json(
+            {
+                "manifest": str(bundle.manifest),
+                "source_flags": before.flags,
+                "cleaned_flags": after.flags,
+                "smoothed_frames": cleaned.smoothed_frames,
+                "rolled_back": cleaned.rolled_back,
+                "reprojection_p95_px": bundle.reprojection_p95_px,
+                "conservation_max_m": bundle.conservation_max_m,
+                "optical_flow_max_px": bundle.optical_flow_max_px,
+            }
+        )
+
+
+@app.command("scene4d-gen")
+def scene4d_gen(
+    archetype: Annotated[str, typer.Argument(help="Scene name from scene_factory.ARCHETYPES.")],
+    output: Annotated[
+        Path, typer.Option("--output", "-o", help="New directory or blueprint file.")
+    ],
+    blueprint: Annotated[
+        bool, typer.Option(help="Write a JSON plan without running Blender.")
+    ] = False,
+    seed: Annotated[int, typer.Option(min=0)] = 0,
+    frames: Annotated[int, typer.Option(min=3)] = 16,
+    fps: Annotated[int, typer.Option(min=1, help="Must divide 480 Hz.")] = 5,
+    rig: Annotated[str | None, typer.Option(help="orbit, chase or vehicle_3cam.")] = None,
+    width: Annotated[int, typer.Option(min=16)] = 512,
+    height: Annotated[int, typer.Option(min=16)] = 288,
+    samples: Annotated[int, typer.Option(min=1)] = 12,
+    hdri: Annotated[Path | None, typer.Option(exists=True, dir_okay=False)] = None,
+    gpu: Annotated[int | None, typer.Option(min=0, help="OptiX device. Omit for CPU.")] = None,
+    blender_bin: str | None = None,
+):
+    """Generate a metric embodied or road scene with Bullet and Cycles."""
+    with _command_errors():
+        from meshforge.dynamic4d import scene_factory as scenes
+
+        if output.exists():
+            raise FileExistsError(output)
+        if archetype not in scenes.ARCHETYPES:
+            raise ValueError("Choose one of " + ", ".join(scenes.ARCHETYPES))
+        scene = scenes.build_scene(
+            archetype, seed, frames=frames, fps=fps, rig=rig, resolution=(width, height)
+        )
+        if blueprint:
+            if gpu is not None or hdri is not None or blender_bin is not None:
+                raise ValueError("Rendering options cannot be used with --blueprint")
+            with atomic_output(output) as stream:
+                json.dump(scene.to_dict(), stream, allow_nan=False, indent=2)
+            _emit_json({"blueprint": str(output), "domain": scene.domain, "simulated": False})
+            return
+        blender = blender_bin or os.environ.get("BLENDER_EXECUTABLE") or "blender"
+        _emit_json(
+            scenes.export_scene(
+                scene,
+                output,
+                blender=blender,
+                gpu=gpu,
+                samples=samples,
+                hdri_path=hdri,
+            )
+        )
+
+
+def _replay_4d(source: Path, output: Path | None, rebuild):
+    """Check the recomputed bytes before publishing a copy or printing a digest."""
+    import hashlib
+
+    if output and output.resolve() == source.resolve():
+        raise ValueError("Choose a separate output to preserve the ledger")
+    try:
+        data = rebuild(source)
+    except (TypeError, AttributeError, IndexError, KeyError) as exc:
+        raise ValueError("Invalid 4D ledger") from exc
+    if data != source.read_bytes():
+        raise ValueError("Offline replay differs from ledger")
+    if output:
+        with atomic_output(output, mode="wb") as stream:
+            stream.write(data)
+    doc = json.loads(data)
+    _emit_json(
+        {
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "summary": doc["summary"]["paired"] if "summary" in doc else doc["protocol"]["counts"],
+        }
+    )
+
+
+@app.command("meta-eval-4d")
+def meta_eval_4d(
+    replay: Annotated[Path | None, typer.Option(exists=True, dir_okay=False)] = None,
+    output: Annotated[Path | None, typer.Option("--output", "-o")] = None,
+    cdd: Path | None = None,
+    models: Path | None = None,
+    volumes: Annotated[
+        tuple[Path, Path] | None, typer.Option(help="Temporary and work volumes.")
+    ] = None,
+):
+    """Replay a 4D judge calibration offline or score local data and weights on one GPU."""
+    with _command_errors():
+        from meshforge.dynamic4d import meta_eval_4d as judges
+
+        if replay:
+            if cdd or models or volumes:
+                raise ValueError("Use --replay alone or with --output")
+            _replay_4d(replay, output, judges.replay)
+            return
+        if not (cdd and models and volumes and output):
+            raise ValueError("Supply --replay or --cdd, --models, --volumes and --output")
+        data = judges.public_metrics(judges.run_inference(cdd, models, list(volumes)))
+        with atomic_output(output, mode="wb") as stream:
+            stream.write(data)
+
+
+@app.command("recipe4d-eval")
+def recipe4d_eval(
+    replay: Annotated[Path | None, typer.Option(exists=True, dir_okay=False)] = None,
+    output: Annotated[Path | None, typer.Option("--output", "-o")] = None,
+    renders: Path | None = None,
+    source: Path | None = None,
+    model: Path | None = None,
+):
+    """Replay paired 4D recipe intervals offline or fit all training arms on one GPU."""
+    with _command_errors():
+        from meshforge.dynamic4d import downstream_recipe_4d as study
+
+        if replay:
+            if renders or source or model:
+                raise ValueError("Use --replay alone or with --output")
+            _replay_4d(replay, output, lambda path: study.replay(json.loads(path.read_bytes())))
+            return
+        if not (renders and source and model and output):
+            raise ValueError("Supply --replay or --renders, --source, --model and --output")
+        study.train(renders, source, model, output)
 
 
 @app.command("prod-v1")

@@ -1,5 +1,16 @@
 # Changelog
 
+## [v2.0.0](https://github.com/sjmshsh/MeshForge/releases/tag/v2.0.0)
+
+The [3D + 4D Data-Centric Playbook](README.md) ties decisions about repair, supervision and synthetic coverage to results on each target task.
+
+- `dynamic4d-export` audits and cleans an animated GLB with explicit source rights. All 30 clips passed the track and flow checks, with 0/15,360 visibility disagreements. Seventeen still had geometry or motion warnings.
+- `meta-eval-4d` calibrates nine judges across six interventions. Five targeted checks detected 540/540 injected physical and visual faults with 0/108 benign alerts. Qwen changed its preference on 173/216 order swaps.
+- `scene4d-gen` builds six embodied and driving interactions. The 24 scenes produced 41,088 tracks, 1,080 dense flow maps and 380 sampled contact transitions. Use `--blueprint` to write an unsimulated scene graph without Blender.
+- `recipe4d-eval` compares four pools across three seeds. On 26 unseen rendered drives, restoring ten training clips reduced mean flow error by 12.0% to 1.064 m. Adding four synthetic clips had an uncertain overall effect and raised vehicle-pixel error by 0.272 m [0.086, 0.470].
+
+The two evaluation commands accept `--replay` for offline CPU verification. [Technical report and credits](docs/TECHNICAL_REPORT_V2_0.md) · [Score files](docs/benchmarks/v2_0/) · [Reproducible figures](scripts/generate_v20_figures.py)
+
 ## [v1.5.0](https://github.com/sjmshsh/MeshForge/releases/tag/v1.5.0)
 
 - `ad-gs-audit` checks PLY and splat conventions, tracks and silhouettes. All 60 damaged procedural assets were grounded. The 15 cyclist resizes rolled back and a second pass retained their input scale.
